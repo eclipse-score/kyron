@@ -12,10 +12,13 @@
    # SPDX-License-Identifier: Apache-2.0
    # *******************************************************************************
 
-Kyron
-=============================
+.. _kyron_documentation:
 
-This documentation describes the **Kyron** - the functional safety async runtime for Rust
+Kyron
+=====
+
+This documentation describes **Kyron**, an async runtime for Rust designed for functional
+safety.
 
 .. contents:: Table of Contents
    :depth: 2
@@ -24,18 +27,21 @@ This documentation describes the **Kyron** - the functional safety async runtime
 Overview
 --------
 
-This repository provides a standardized setup for projects using **C++** or **Rust** and **Bazel** as a build system.
-It integrates best practices for build, test, CI/CD and documentation.
+Kyron is an ``async/await`` runtime for Rust, built with Bazel and Cargo. Its configurable
+execution engines give fine-grained control over scheduling, thread management and
+workload isolation.
 
 Requirements
 ------------
 
-- TODO add linkage once it works
+The feature requirements of the orchestration executor are maintained in the
+`S-CORE platform <https://eclipse-score.github.io/score/main/features/index.html>`_.
+Kyron does not document component requirements yet.
 
 Quick Start
 -----------
 
-To build the module for host platform:
+To build the module for the host platform:
 
 .. code-block:: bash
 
@@ -47,7 +53,13 @@ To build the module for QNX8:
 
    ./scripts/build_qnx8.sh
 
-To run component tests:
+To run the unit tests:
+
+.. code-block:: bash
+
+   bazel test //:unit_tests
+
+To run the component integration tests:
 
 .. code-block:: bash
 
