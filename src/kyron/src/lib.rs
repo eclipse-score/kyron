@@ -78,6 +78,7 @@ pub use crate::scheduler::join_handle::JoinResult;
 
 // req-Id: real_arc_int_op__kyron_runtime__spawn
 // req-Id: comp_req__kyron_runtime__async_task_exec
+// req-Id: comp_req__kyron_runtime__no_task_prio
 ///
 /// Spawns a given `future` into runtime and let it execute on any of configured workers
 /// This function allocates a `future` dynamically using [`Box`]

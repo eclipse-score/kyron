@@ -283,6 +283,7 @@ impl ExecutionEngineBuilder {
     }
 
     // req-Id: real_arc_int_op__kyron_runtime__eb_queue_size
+    // req-Id: comp_req__kyron_runtime__task_queue_size
     ///
     /// Configure queue size with `size` for each async worker.
     /// >ATTENTION: `size` has to be power of two
@@ -298,6 +299,7 @@ impl ExecutionEngineBuilder {
     }
 
     // req-Id: real_arc_int_op__kyron_runtime__eb_thr_prio
+    // req-Id: comp_req__kyron_runtime__worker_prio
     /// Configures thread priority for the async workers.
     /// Ensure to configure scheduler type also.
     /// If priority or scheduler type is `None`, then both attributes will be inherited from parent thread.
@@ -307,6 +309,7 @@ impl ExecutionEngineBuilder {
     }
 
     // req-Id: real_arc_int_op__kyron_runtime__eb_thr_aff
+    // req-Id: comp_req__kyron_runtime__worker_affinity
     /// Configures thread affinity for the async workers.
     /// Input is an array of CPU core ids that the thread can run on.
     pub fn thread_affinity(mut self, affinity: &[usize]) -> Self {
@@ -315,6 +318,7 @@ impl ExecutionEngineBuilder {
     }
 
     // req-Id: real_arc_int_op__kyron_runtime__eb_thr_sched
+    // req-Id: comp_req__kyron_runtime__worker_prio
     /// Configures the scheduler type for the async workers.
     /// Ensure to configure priority also.
     /// If priority or scheduler type is `None`, then both attributes will be inherited from parent thread.

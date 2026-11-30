@@ -274,6 +274,7 @@ impl WorkerInner {
         (None, false)
     }
 
+    // req-Id: comp_req__kyron_runtime__fifo_task_queue
     fn next_task(&mut self) -> (Option<TaskRef>, bool) {
         let mut should_notify = false;
         //TODO: Remove hardcoded values into global config

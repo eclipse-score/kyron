@@ -81,6 +81,7 @@ where
         tb = tb.inherit_scheduling_attributes(false);
     }
 
+    // req-Id: comp_req__kyron_runtime__worker_prio
     if let Some(priority) = thread_params.priority {
         tb = tb.priority(priority);
     }
@@ -89,6 +90,7 @@ where
         tb = tb.scheduler(scheduler_type.into());
     }
 
+    // req-Id: comp_req__kyron_runtime__worker_affinity
     if let Some(affinity) = &thread_params.affinity {
         tb = tb.affinity(affinity);
     }

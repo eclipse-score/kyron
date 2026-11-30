@@ -13,6 +13,7 @@
 from typing import Any
 
 import pytest
+from cit_properties import add_test_properties
 from cit_scenario import CitScenario
 from result_code import ResultCode
 from testing_utils import ScenarioResult
@@ -42,7 +43,13 @@ class TestQueueOverflow(CitScenario):
     def expect_command_failure(self) -> bool:
         return True
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__task_queue_overflow"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_queue_overflow(self, results: ScenarioResult) -> None:
+        """Verify that spawning into full local and global task queues is reported with a panic."""
         # SIGKILL is raised intermittently.
         # Behavior to be clarified.
         assert results.return_code in (ResultCode.SIGABRT, ResultCode.SIGKILL)
