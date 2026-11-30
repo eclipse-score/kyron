@@ -1,0 +1,262 @@
+[
+  {
+    "repo": {
+      "name": "local_repo",
+      "hash": "",
+      "url": ""
+    },
+    "needs": [
+      {
+        "need": "comp_req__kyron_runtime__yield_now",
+        "links": {
+          "CodeLinks": [
+            {
+              "file": "src/kyron/src/futures/yield_now.rs",
+              "line": 18,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__yield_now",
+              "full_line": "// req-Id: comp_req__kyron_runtime__yield_now"
+            }
+          ],
+          "TestLinks": []
+        }
+      },
+      {
+        "need": "comp_req__kyron_runtime__async_task_exec",
+        "links": {
+          "CodeLinks": [
+            {
+              "file": "src/kyron/src/lib.rs",
+              "line": 79,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__async_task_exec",
+              "full_line": "// req-Id: comp_req__kyron_runtime__async_task_exec"
+            },
+            {
+              "file": "src/kyron/src/scheduler/workers/worker.rs",
+              "line": 219,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__async_task_exec",
+              "full_line": "// req-Id: comp_req__kyron_runtime__async_task_exec"
+            }
+          ],
+          "TestLinks": []
+        }
+      },
+      {
+        "need": "comp_req__kyron_runtime__no_task_prio",
+        "links": {
+          "CodeLinks": [
+            {
+              "file": "src/kyron/src/lib.rs",
+              "line": 80,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__no_task_prio",
+              "full_line": "// req-Id: comp_req__kyron_runtime__no_task_prio"
+            }
+          ],
+          "TestLinks": []
+        }
+      },
+      {
+        "need": "comp_req__kyron_runtime__multi_engine",
+        "links": {
+          "CodeLinks": [
+            {
+              "file": "src/kyron/src/runtime/runtime_impl.rs",
+              "line": 47,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__multi_engine",
+              "full_line": "// req-Id: comp_req__kyron_runtime__multi_engine"
+            },
+            {
+              "file": "src/kyron/src/runtime/runtime_impl.rs",
+              "line": 126,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__multi_engine",
+              "full_line": "// req-Id: comp_req__kyron_runtime__multi_engine"
+            }
+          ],
+          "TestLinks": []
+        }
+      },
+      {
+        "need": "comp_req__kyron_runtime__dedicated_unknown_id",
+        "links": {
+          "CodeLinks": [
+            {
+              "file": "src/kyron/src/scheduler/context.rs",
+              "line": 282,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__dedicated_unknown_id",
+              "full_line": "// req-Id: comp_req__kyron_runtime__dedicated_unknown_id"
+            },
+            {
+              "file": "src/kyron/src/scheduler/context.rs",
+              "line": 317,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__dedicated_unknown_id",
+              "full_line": "// req-Id: comp_req__kyron_runtime__dedicated_unknown_id"
+            }
+          ],
+          "TestLinks": []
+        }
+      },
+      {
+        "need": "comp_req__kyron_runtime__fixed_worker_pool",
+        "links": {
+          "CodeLinks": [
+            {
+              "file": "src/kyron/src/scheduler/execution_engine.rs",
+              "line": 264,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__fixed_worker_pool",
+              "full_line": "// req-Id: comp_req__kyron_runtime__fixed_worker_pool"
+            }
+          ],
+          "TestLinks": []
+        }
+      },
+      {
+        "need": "comp_req__kyron_runtime__task_queue_size",
+        "links": {
+          "CodeLinks": [
+            {
+              "file": "src/kyron/src/scheduler/execution_engine.rs",
+              "line": 280,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__task_queue_size",
+              "full_line": "// req-Id: comp_req__kyron_runtime__task_queue_size"
+            }
+          ],
+          "TestLinks": []
+        }
+      },
+      {
+        "need": "comp_req__kyron_runtime__worker_prio",
+        "links": {
+          "CodeLinks": [
+            {
+              "file": "src/kyron/src/scheduler/execution_engine.rs",
+              "line": 295,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__worker_prio",
+              "full_line": "// req-Id: comp_req__kyron_runtime__worker_prio"
+            },
+            {
+              "file": "src/kyron/src/scheduler/execution_engine.rs",
+              "line": 312,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__worker_prio",
+              "full_line": "// req-Id: comp_req__kyron_runtime__worker_prio"
+            },
+            {
+              "file": "src/kyron/src/scheduler/workers/mod.rs",
+              "line": 84,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__worker_prio",
+              "full_line": "// req-Id: comp_req__kyron_runtime__worker_prio"
+            }
+          ],
+          "TestLinks": []
+        }
+      },
+      {
+        "need": "comp_req__kyron_runtime__worker_affinity",
+        "links": {
+          "CodeLinks": [
+            {
+              "file": "src/kyron/src/scheduler/execution_engine.rs",
+              "line": 304,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__worker_affinity",
+              "full_line": "// req-Id: comp_req__kyron_runtime__worker_affinity"
+            },
+            {
+              "file": "src/kyron/src/scheduler/workers/mod.rs",
+              "line": 93,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__worker_affinity",
+              "full_line": "// req-Id: comp_req__kyron_runtime__worker_affinity"
+            }
+          ],
+          "TestLinks": []
+        }
+      },
+      {
+        "need": "comp_req__kyron_runtime__dedicated_worker",
+        "links": {
+          "CodeLinks": [
+            {
+              "file": "src/kyron/src/scheduler/execution_engine.rs",
+              "line": 356,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__dedicated_worker",
+              "full_line": "// req-Id: comp_req__kyron_runtime__dedicated_worker"
+            },
+            {
+              "file": "src/kyron/src/scheduler/workers/dedicated_worker.rs",
+              "line": 43,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__dedicated_worker",
+              "full_line": "// req-Id: comp_req__kyron_runtime__dedicated_worker"
+            }
+          ],
+          "TestLinks": []
+        }
+      },
+      {
+        "need": "comp_req__kyron_runtime__task_queue_overflow",
+        "links": {
+          "CodeLinks": [
+            {
+              "file": "src/kyron/src/scheduler/scheduler_mt.rs",
+              "line": 78,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__task_queue_overflow",
+              "full_line": "// req-Id: comp_req__kyron_runtime__task_queue_overflow"
+            }
+          ],
+          "TestLinks": []
+        }
+      },
+      {
+        "need": "comp_req__kyron_runtime__dedicated_locality",
+        "links": {
+          "CodeLinks": [
+            {
+              "file": "src/kyron/src/scheduler/scheduler_mt.rs",
+              "line": 258,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__dedicated_locality",
+              "full_line": "// req-Id: comp_req__kyron_runtime__dedicated_locality"
+            }
+          ],
+          "TestLinks": []
+        }
+      },
+      {
+        "need": "comp_req__kyron_runtime__fifo_task_queue",
+        "links": {
+          "CodeLinks": [
+            {
+              "file": "src/kyron/src/scheduler/workers/worker.rs",
+              "line": 277,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__fifo_task_queue",
+              "full_line": "// req-Id: comp_req__kyron_runtime__fifo_task_queue"
+            },
+            {
+              "file": "src/kyron-foundation/src/containers/spmc_queue.rs",
+              "line": 354,
+              "tag": "// req-Id:",
+              "need": "comp_req__kyron_runtime__fifo_task_queue",
+              "full_line": "// req-Id: comp_req__kyron_runtime__fifo_task_queue"
+            }
+          ],
+          "TestLinks": []
+        }
+      }
+    ]
+  }
+]
