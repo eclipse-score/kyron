@@ -23,8 +23,12 @@
 # 4. a maintainer reviews and publishes the draft; publishing deploys the versioned
 #    documentation (docs.yml)
 #
+# The release is built from the head of the branch given as input (default: main). Start the
+# workflow from that branch ("Use workflow from"): the reusable workflows always build the
+# commit the run was started from, so the precheck rejects a mismatch.
+#
 # A dry run (the default) runs everything, uploads the assets as a workflow artifact and
-# creates neither tag nor release. Dry runs may start from any branch.
+# creates neither tag nor release.
 name: Release
 
 on:
@@ -34,6 +38,11 @@ on:
         description: "Release tag (e.g. v0.1.7)"
         required: true
         type: string
+      branch:
+        description: "Branch to release from; start the workflow from the same branch"
+        required: false
+        type: string
+        default: main
       dry_run:
         description: "Dry run: verify and collect the assets without creating tag or release"
         required: false
@@ -57,14 +66,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ inputs.tag }}
-          DRY_RUN: ${{ inputs.dry_run }}
           REF: ${{ github.ref }}
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          BRANCH: ${{ inputs.branch }}
         run: |
           set -euo pipefail
-          # Compare the full ref: a tag named like the default branch has the same ref_name.
-          if [[ "$DRY_RUN" != "true" && "$REF" != "refs/heads/$DEFAULT_BRANCH" ]]; then
-            echo "::error::Releases must run on 'refs/heads/$DEFAULT_BRANCH', not '$REF'. Use a dry run."
+          # The reusable workflows build the commit the run was started from (github.sha), so the
+          # run must start from the branch to be released. Compare the full ref: a tag named like
+          # the branch has the same ref_name.
+          if [[ "$REF" != "refs/heads/$BRANCH" ]]; then
+            echo "::error::The release branch is '$BRANCH', but the workflow was started from '$REF'. Start it from '$BRANCH' (Use workflow from)."
             exit 1
           fi
           if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
@@ -146,6 +156,7 @@ jobs:
       contents: write # create the tag and the draft release
     env:
       TAG: ${{ inputs.tag }}
+      BRANCH: ${{ inputs.branch }}
       REPO_NAME: ${{ github.event.repository.name }}
       DOCS_ARTIFACT: ${{ needs.docs.outputs.artifact-name }}
     steps:
@@ -195,7 +206,7 @@ jobs:
         run: |
           set -euo pipefail
           {
-            echo "Kyron $TAG, built from $SHA."
+            echo "Kyron $TAG, built from $BRANCH at $SHA."
             echo
             echo "Release note: \`docs/module/release/release_note.rst\` and the documentation of this version."
             echo

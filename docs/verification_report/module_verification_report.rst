@@ -122,7 +122,8 @@ Results
 
 * **Pull requests and main:** each workflow writes its results to the summary of its CI run
   and uploads them as a workflow artifact.
-* **Releases:** ``release.yml`` verifies the commit of ``main`` to be released. The QNX 8
+* **Releases:** ``release.yml`` verifies the head of the release branch (``main`` by
+  default) to be released. The QNX 8
   build, the Cargo tests, Miri, Loom, the component integration tests, the documentation
   build, the static analysis and the vulnerability scan must pass. Only then does it create
   the tag and a draft release with the evidence as assets: the coverage archive (including
