@@ -51,7 +51,7 @@ components:
 
 * :need:`comp__kyron_runtime`: ``src/kyron`` (engines, scheduler and workers, safety worker,
   I/O driver, TCP/UDP networking, time, channels, futures and ``select!``, iceoryx2 IPC) and
-  ``src/kyron-macros`` (``#[kyron::main]`` and ``#[kyron::test]``).
+  ``src/kyron-macros`` (the ``#[kyron::main]`` attribute macro).
 * :need:`comp__kyron_foundation`: ``src/kyron-foundation`` (containers, synchronisation and
   threading primitives).
 
