@@ -127,5 +127,8 @@ Known Limitations
 * The Rust unit tests are not linked to requirements. Requirement-based verification is done
   by the component integration tests.
 * The number of public interfaces per component is not measured yet.
+* Ignored vulnerability advisories are listed with their justification in
+  ``.cargo/audit.toml`` (cargo-audit) and ``osv-scanner.toml`` (SBOM scan). The SBOM scan
+  ignores expire, so the scan fails again unless the justification is renewed.
 * The iceoryx2 crates are built from the ``score_crates`` git source. Their package URLs in
   the SBOM point to crates.io, so the SBOM scan cannot match advisories for them.
