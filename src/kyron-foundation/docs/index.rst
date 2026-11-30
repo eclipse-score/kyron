@@ -21,7 +21,7 @@ Kyron Foundation
    :id: doc__kyron_foundation
    :status: draft
    :version: 1
-   :safety: ASIL_B
+   :safety: QM
    :security: YES
    :realizes: wp__cmpt_request[version==1]
 

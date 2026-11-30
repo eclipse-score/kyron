@@ -19,7 +19,7 @@ Kyron Runtime Security Assumptions of Use
    :id: doc__kyron_runtime_security_aou
    :status: draft
    :version: 1
-   :safety: ASIL_B
+   :safety: QM
    :security: YES
    :realizes: wp__requirements_comp_aou
 

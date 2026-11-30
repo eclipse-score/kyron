@@ -18,6 +18,4 @@ Kyron Runtime Safety Analysis
 .. toctree::
    :titlesonly:
 
-   fmea
-   dfa
    aou_requirements

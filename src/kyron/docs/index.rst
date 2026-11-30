@@ -21,7 +21,7 @@ Kyron Runtime
    :id: doc__kyron_runtime
    :status: draft
    :version: 1
-   :safety: ASIL_B
+   :safety: QM
    :security: YES
    :realizes: wp__cmpt_request[version==1]
 

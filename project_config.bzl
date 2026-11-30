@@ -12,6 +12,7 @@
 # *******************************************************************************
 # project_config.bzl
 PROJECT_CONFIG = {
-    "asil_level": "ASIL_B",
+    # Current release classification; the design targets ASIL_B (see the module safety plan).
+    "asil_level": "QM",
     "source_code": ["rust"],
 }

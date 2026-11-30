@@ -21,12 +21,13 @@ Kyron Module
    :id: mod__kyron
    :version: 1
    :security: YES
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :maturity: preview
    :includes: comp__kyron_runtime[version==1], comp__kyron_foundation[version==1]
 
-``safety`` follows the current platform classification of the orchestration executor.
+Kyron is classified **QM** in the current release and is designed for a later ASIL B
+qualification (see :ref:`kyron_safety_plan`).
 ``security`` is ``YES`` because the runtime exposes TCP/UDP networking and iceoryx2 IPC.
 
 Module View

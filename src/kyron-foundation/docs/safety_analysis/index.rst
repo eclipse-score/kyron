@@ -18,6 +18,4 @@ Kyron Foundation Safety Analysis
 .. toctree::
    :titlesonly:
 
-   fmea
-   dfa
    aou_requirements

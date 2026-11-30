@@ -21,7 +21,7 @@ Kyron Foundation Component Architecture
    :id: doc__kyron_foundation_architecture
    :status: draft
    :version: 1
-   :safety: ASIL_B
+   :safety: QM
    :security: YES
    :realizes: wp__component_arch[version==1]
 
@@ -33,7 +33,7 @@ Kyron Foundation Component Architecture
 .. comp:: Kyron Foundation
    :id: comp__kyron_foundation
    :security: YES
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :version: 1
    :belongs_to: feat__orchestration[version==1]

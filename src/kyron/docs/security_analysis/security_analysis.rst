@@ -19,7 +19,7 @@ Kyron Runtime Security Analysis
    :id: doc__kyron_runtime_security_analysis
    :status: draft
    :version: 1
-   :safety: ASIL_B
+   :safety: QM
    :security: YES
    :realizes: wp__sw_component_security_analysis
 

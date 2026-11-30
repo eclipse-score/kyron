@@ -19,7 +19,7 @@ Kyron Security Package Formal Review
    :id: doc__kyron_sec_pkg_fdr
    :status: draft
    :version: 1
-   :safety: ASIL_B
+   :safety: QM
    :security: YES
    :realizes: wp__fdr_reports_security
 

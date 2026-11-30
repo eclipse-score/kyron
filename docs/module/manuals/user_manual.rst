@@ -21,7 +21,7 @@ Kyron User Manual
    :id: doc__kyron_user_manual
    :status: draft
    :version: 1
-   :safety: ASIL_B
+   :safety: QM
    :security: YES
    :realizes: wp__module_user_manual[version==1]
 

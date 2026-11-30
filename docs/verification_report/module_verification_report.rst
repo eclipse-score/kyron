@@ -21,7 +21,7 @@ Kyron Module Verification Report
    :id: doc__kyron_verification_report
    :status: draft
    :version: 1
-   :safety: ASIL_B
+   :safety: QM
    :security: YES
    :realizes: wp__verification_module_ver_report
    :belongs_to: mod__kyron[version==1]

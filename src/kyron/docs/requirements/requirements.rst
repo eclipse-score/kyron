@@ -21,7 +21,7 @@ Kyron Runtime Component Requirements
    :id: doc__kyron_runtime_requirements
    :status: draft
    :version: 1
-   :safety: ASIL_B
+   :safety: QM
    :security: YES
    :realizes: wp__requirements_comp[version==1]
 
@@ -29,14 +29,3 @@ Kyron Runtime Component Requirements
 
    Placeholder. This document only establishes the S-CORE process folder structure.
    Its content follows in a later pull request.
-
-.. comp_req:: Structure placeholder
-   :id: comp_req__kyron_runtime__placeholder
-   :reqtype: Functional
-   :security: NO
-   :safety: ASIL_B
-   :status: invalid
-   :satisfied_by: comp__kyron_runtime
-
-   Placeholder that keeps the documentation build consistent while the component carries a
-   non-QM ``safety`` attribute. It is removed when the component requirements are added.
