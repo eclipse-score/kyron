@@ -131,5 +131,10 @@
   {
     "version": "pr-192",
     "url": "https://eclipse-score.github.io/kyron/pr-192/"
+  },
+  {
+    "version": "pr-193",
+    "url": "https://eclipse-score.github.io/kyron/pr-193/",
+    "name": "pr-193 (6968eeb)"
   }
 ]
