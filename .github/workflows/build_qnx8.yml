@@ -17,6 +17,8 @@ on:
     types: [opened, reopened, synchronize]
   merge_group:
     types: [checks_requested]
+  # Release gate (release.yml). The QNX credentials come with `secrets: inherit`.
+  workflow_call:
 jobs:
   qnx-build:
     uses: eclipse-score/cicd-workflows/.github/workflows/qnx-build.yml@37eaadadfefc263d94a858d25665735659e916fa

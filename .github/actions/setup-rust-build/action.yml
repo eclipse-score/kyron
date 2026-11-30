@@ -42,11 +42,3 @@ runs:
         key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
         restore-keys: |
           ${{ runner.os }}-cargo-
-    - name: Install cargo-tarpaulin if not already installed
-      run: |
-        if ! command -v cargo-tarpaulin > /dev/null; then
-          cargo install cargo-tarpaulin --version 0.32.7 --locked
-        else
-          echo "cargo-tarpaulin is already installed"
-        fi
-      shell: bash
