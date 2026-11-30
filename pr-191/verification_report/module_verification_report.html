@@ -454,7 +454,7 @@
                   
   <section id="kyron-module-verification-report">
 <span id="kyron-verification-report"></span><h1>Kyron Module Verification Report<a class="headerlink" href="#kyron-module-verification-report" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-7e5356fa">
+<div class="need_container docutils container" id="SNCB-6f1572d6">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__kyron_verification_report">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -1336,6 +1336,9 @@ and the product SBOM (SPDX 2.3 and CycloneDX 1.6, <code class="docutils literal 
 <li><p>The Rust unit tests are not linked to requirements. Requirement-based verification is done
 by the component integration tests.</p></li>
 <li><p>The number of public interfaces per component is not measured yet.</p></li>
+<li><p>Ignored vulnerability advisories are listed with their justification in
+<code class="docutils literal notranslate"><span class="pre">.cargo/audit.toml</span></code> (cargo-audit) and <code class="docutils literal notranslate"><span class="pre">osv-scanner.toml</span></code> (SBOM scan). The SBOM scan
+ignores expire, so the scan fails again unless the justification is renewed.</p></li>
 <li><p>The iceoryx2 crates are built from the <code class="docutils literal notranslate"><span class="pre">score_crates</span></code> git source. Their package URLs in
 the SBOM point to crates.io, so the SBOM scan cannot match advisories for them.</p></li>
 </ul>
