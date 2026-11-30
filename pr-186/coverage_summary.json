@@ -2,31 +2,31 @@
   "coverage_summaries": [
     {
       "branches": {
-        "percent": null,
-        "total": null
+        "percent": 91,
+        "total": 140
       },
       "files": {
-        "measured": 0,
+        "measured": 14,
         "total": 21
       },
       "lines": {
-        "percent": null,
-        "total": null
+        "percent": 96,
+        "total": 2019
       },
       "primary_need_id": "comp__kyron_foundation"
     },
     {
       "branches": {
-        "percent": null,
-        "total": null
+        "percent": 61,
+        "total": 434
       },
       "files": {
-        "measured": 0,
+        "measured": 52,
         "total": 66
       },
       "lines": {
-        "percent": null,
-        "total": null
+        "percent": 72,
+        "total": 7743
       },
       "primary_need_id": "comp__kyron_runtime"
     }
