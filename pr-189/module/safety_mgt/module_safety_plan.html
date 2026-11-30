@@ -476,7 +476,7 @@
                   
   <section id="kyron-safety-plan">
 <span id="id1"></span><h1>Kyron Safety Plan<a class="headerlink" href="#kyron-safety-plan" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-b134c768">
+<div class="need_container docutils container" id="SNCB-f62a358f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__kyron_safety_plan">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -534,9 +534,13 @@ it are documented in <a class="reference internal" href="#kyron-safety-package-d
 and ASIL B is the long-term target, but the current release makes no ASIL claim. This
 includes the safety worker and every other feature designed for safety use: an integrator
 must not rely on them to achieve a safety goal.</p>
-<p>The platform architecture classifies the executor (<code class="docutils literal notranslate"><span class="pre">comp__orch_executor</span></code>) as ASIL_B. Its
-alignment to QM is requested by a change request in eclipse-score/score (component
-modification of <code class="docutils literal notranslate"><span class="pre">comp__orch_executor</span></code>).</p>
+<p>Kyron implements the executor of the orchestration feature. The platform architecture listed
+it as the ASIL_B component <code class="docutils literal notranslate"><span class="pre">comp__orch_executor</span></code> of <code class="docutils literal notranslate"><span class="pre">mod__orchestrator</span></code>. The change request
+<a class="reference external" href="https://github.com/eclipse-score/score/issues/3552">eclipse-score/score#3552</a> removes that
+component from the platform architecture
+(<a class="reference external" href="https://github.com/eclipse-score/score/pull/3554">eclipse-score/score#3554</a>): the executor
+is documented here as <a class="reference internal" href="../index.html#mod__kyron" title="mod__kyron"><em class="xref need">Kyron Module (mod__kyron)</em></a>, classified QM. Its requirements derive from the
+executor feature requirements of <code class="docutils literal notranslate"><span class="pre">feat__orchestration</span></code>, which stay in the platform.</p>
 </section>
 <section id="functional-safety-management-scope">
 <h1>Functional Safety Management Scope<a class="headerlink" href="#functional-safety-management-scope" title="Link to this heading">#</a></h1>
@@ -556,10 +560,10 @@ about the current state:</p>
 <ul class="simple">
 <li><p>Every <code class="docutils literal notranslate"><span class="pre">unsafe</span></code> block, function and implementation carries a <code class="docutils literal notranslate"><span class="pre">SAFETY</span></code> justification.
 Today many of them do not.</p></li>
-<li><p>Complexity is reported against both the QM and the ASIL B limits in the module
-verification report.</p></li>
 <li><p>The component architecture includes dynamic views of the scheduler and the safety worker.</p></li>
 </ul>
+<p>The complexity analysis already reports against both the QM and the ASIL B limits, see the
+module verification report.</p>
 </section>
 <section id="functional-safety-management-roles">
 <h1>Functional Safety Management Roles<a class="headerlink" href="#functional-safety-management-roles" title="Link to this heading">#</a></h1>
@@ -586,9 +590,12 @@ verification report.</p></li>
 <p>In addition to the tailoring of the SW platform project in <a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_management/safety_management_workproducts.html#wp__platform_safety_plan">wp__platform_safety_plan</a>,
 the following tailoring applies at module level.</p>
 <p>Kyron is a QM element in the current release. The work products below support an ASIL claim
-only, so they are <strong>deferred until Kyron is qualified for ASIL B</strong>, not dropped. A change
-request to qualify Kyron for ASIL B, agreed with the Safety Manager, re-activates them. This
-safety plan is then updated first and schedules each deferred work product.</p>
+only, so they are <strong>deferred until Kyron is qualified for ASIL B</strong>, not dropped. Kyron reaches
+ASIL B either by further development of its components with the deferred work products, or by
+qualifying the existing software based on a software component classification
+(<a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/safety_management/safety_management_workproducts.html#wp__sw_component_class">wp__sw_component_class</a>). Either route is requested through a new component change
+request, agreed with the Safety Manager. This safety plan is then updated first and schedules
+each deferred work product.</p>
 <ul class="simple">
 <li><p>Excluded for this module are additionally the following work products (and their related
 requirements):</p>
@@ -672,7 +679,7 @@ qualified for safety while Kyron makes no ASIL claim.</p></li>
 <tr class="row-odd"><td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/verification/verification_workproducts.html#wp__verification_module_ver_report">wp__verification_module_ver_report</a></p></td>
 <td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/verification/guidance/verification_report_template.html#gd_temp__mod_ver_report">gd_temp__mod_ver_report</a></p></td>
 <td><p>valid</p></td>
-<td><p><a class="reference internal" href="../../verification_report/module_verification_report.html#doc__kyron_verification_report" title="doc__kyron_verification_report"><em class="xref need">Kyron Module Verification R... (doc__kyron_verification_report)</em></a> (placeholder, content not written yet)</p></td>
+<td><p><a class="reference internal" href="../../verification_report/module_verification_report.html#doc__kyron_verification_report" title="doc__kyron_verification_report"><em class="xref need">Kyron Module Verification R... (doc__kyron_verification_report)</em></a></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/release_management/release_workproducts.html#wp__module_sw_release_note">wp__module_sw_release_note</a></p></td>
 <td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/release_management/guidance/release_templates.html#gd_temp__rel_mod_rel_note">gd_temp__rel_mod_rel_note</a></p></td>
