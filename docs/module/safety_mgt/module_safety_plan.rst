@@ -39,9 +39,13 @@ and ASIL B is the long-term target, but the current release makes no ASIL claim.
 includes the safety worker and every other feature designed for safety use: an integrator
 must not rely on them to achieve a safety goal.
 
-The platform architecture classifies the executor (``comp__orch_executor``) as ASIL_B. Its
-alignment to QM is requested by a change request in eclipse-score/score (component
-modification of ``comp__orch_executor``).
+Kyron implements the executor of the orchestration feature. The platform architecture listed
+it as the ASIL_B component ``comp__orch_executor`` of ``mod__orchestrator``. The change request
+`eclipse-score/score#3552 <https://github.com/eclipse-score/score/issues/3552>`_ removes that
+component from the platform architecture
+(`eclipse-score/score#3554 <https://github.com/eclipse-score/score/pull/3554>`_): the executor
+is documented here as :need:`mod__kyron`, classified QM. Its requirements derive from the
+executor feature requirements of ``feat__orchestration``, which stay in the platform.
 
 Functional Safety Management Scope
 ==================================
@@ -63,9 +67,10 @@ about the current state:
 
 * Every ``unsafe`` block, function and implementation carries a ``SAFETY`` justification.
   Today many of them do not.
-* Complexity is reported against both the QM and the ASIL B limits in the module
-  verification report.
 * The component architecture includes dynamic views of the scheduler and the safety worker.
+
+The complexity analysis already reports against both the QM and the ASIL B limits, see the
+module verification report.
 
 Functional Safety Management Roles
 ==================================
@@ -91,9 +96,12 @@ In addition to the tailoring of the SW platform project in :need:`wp__platform_s
 the following tailoring applies at module level.
 
 Kyron is a QM element in the current release. The work products below support an ASIL claim
-only, so they are **deferred until Kyron is qualified for ASIL B**, not dropped. A change
-request to qualify Kyron for ASIL B, agreed with the Safety Manager, re-activates them. This
-safety plan is then updated first and schedules each deferred work product.
+only, so they are **deferred until Kyron is qualified for ASIL B**, not dropped. Kyron reaches
+ASIL B either by further development of its components with the deferred work products, or by
+qualifying the existing software based on a software component classification
+(:need:`wp__sw_component_class`). Either route is requested through a new component change
+request, agreed with the Safety Manager. This safety plan is then updated first and schedules
+each deferred work product.
 
 - Excluded for this module are additionally the following work products (and their related
   requirements):
@@ -170,12 +178,12 @@ Module Work products List
    * - :need:`wp__verification_module_ver_report`
      - :need:`gd_temp__mod_ver_report`
      - :ndf:`copy('status', need_id='gd_temp__mod_ver_report')`
-     - :need:`doc__kyron_verification_report` (placeholder, content not written yet)
+     - :need:`doc__kyron_verification_report`
 
    * - :need:`wp__module_sw_release_note`
      - :need:`gd_temp__rel_mod_rel_note`
      - :ndf:`copy('status', need_id='gd_temp__rel_mod_rel_note')`
-     - :need:`doc__kyron_release_note` (placeholder, content not written yet)
+     - :need:`doc__kyron_release_note`
 
    * - :need:`wp__module_user_manual`
      - :need:`gd_temp__rel_mod_user_manual`
