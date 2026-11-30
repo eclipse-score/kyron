@@ -43,6 +43,10 @@ Verification Methods
      - Tool
      - CI workflow
      - Result handling
+   * - Build for all supported targets
+     - Bazel: Linux x86_64 (Ferrocene), QNX 8 x86_64 and aarch64
+     - ``build.yml``, ``build_qnx8.yml``
+     - must pass
    * - Unit tests
      - Rust ``#[test]`` (Bazel ``//:unit_tests``, Cargo)
      - ``tests.yml``, ``cargo_required.yml``
@@ -54,7 +58,8 @@ Verification Methods
    * - Concurrency and undefined-behaviour checks
      - Loom (atomics), Miri
      - ``cargo_required.yml``
-     - must pass; Miri runs on pull requests that are not drafts
+     - must pass; skipped on draft pull requests. Miri skips four multi-threaded queue tests,
+       which are listed in its report
    * - Structural coverage
      - LLVM source-based coverage (``@score_coverage``), lines and branches
      - ``rust_coverage.yml`` (gate), ``coverage_report.yml`` (archive for documentation and
@@ -117,9 +122,12 @@ Results
 
 * **Pull requests and main:** each workflow writes its results to the summary of its CI run
   and uploads them as a workflow artifact.
-* **Releases:** ``release.yml`` attaches the results to the GitHub release: the coverage
-  archive, the static analysis report (clippy and complexity), the vulnerability scan results
-  and the product SBOM (SPDX 2.3 and CycloneDX 1.6, ``//:sbom_product``).
+* **Releases:** ``release.yml`` verifies the release tag. The QNX 8 build, the component
+  integration tests, the Cargo tests, Miri and Loom must pass. It then attaches to the GitHub
+  release: the coverage archive (including the unit test results), the component integration
+  test results, the Miri report, the static analysis report (clippy and complexity), the
+  vulnerability scan results, the product SBOM (SPDX 2.3 and CycloneDX 1.6,
+  ``//:sbom_product``) and SHA256 checksums.
 
 Known Limitations
 -----------------
