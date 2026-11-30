@@ -55,9 +55,9 @@ jobs:
         run: |
           set -euo pipefail
           # Same toolchain as the clippy gate in lint_fmt_clippy.yml.
-          rustup toolchain install 1.87.0 --profile minimal --component clippy
+          rustup toolchain install 1.90.0 --profile minimal --component clippy
           # Report only: findings must not stop the report.
-          cargo +1.87.0 clippy --features tracing --all-targets --workspace --message-format=json \
+          cargo +1.90.0 clippy --features tracing --all-targets --workspace --message-format=json \
             > static_analysis_report/clippy.json || true
           python3 - <<'PY' | tee static_analysis_report/clippy_report.md >> "$GITHUB_STEP_SUMMARY"
           import collections, json

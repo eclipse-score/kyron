@@ -16,6 +16,15 @@ module(name = "score_kyron")
 bazel_dep(name = "rules_python", version = "1.9.0")
 bazel_dep(name = "bazel_skylib", version = "1.9.2")
 bazel_dep(name = "rules_rust", version = "0.68.2-score")
+
+# Default Rust toolchain for builds without a platform config, aligned with
+# rust-toolchain.toml. The platform configs in .bazelrc select the Ferrocene toolchains.
+rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
+rust.toolchain(
+    edition = "2021",
+    versions = ["1.90.0"],
+)
+
 bazel_dep(name = "rules_cc", version = "0.2.26")
 bazel_dep(name = "aspect_rules_lint", version = "2.5.0")
 bazel_dep(name = "buildifier_prebuilt", version = "8.5.1")

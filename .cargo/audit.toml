@@ -15,11 +15,4 @@
 # justification and the condition that removes it.
 
 [advisories]
-ignore = [
-    # time 0.3.44: denial of service via stack exhaustion. Only logging_tracing uses it
-    # (through tracing-appender), a test and tooling crate that is not part of the released
-    # product (kyron, kyron-foundation, kyron-macros). Every patched release (>= 0.3.47)
-    # requires rustc 1.88, but the clippy gate uses 1.87. Remove this entry when the
-    # clippy gate toolchain is raised to rust-toolchain.toml (1.90) and time is updated.
-    "RUSTSEC-2026-0009",
-]
+ignore = []
