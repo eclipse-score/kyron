@@ -32,7 +32,7 @@ Kyron Runtime Component Architecture
    :status: valid
    :version: 1
    :belongs_to: feat__orchestration[version==1]
-   :implements: real_arc_int_op__kyron_runtime__rtb_new[version==1],real_arc_int_op__kyron_runtime__rtb_with_eng[version==1],real_arc_int_op__kyron_runtime__rtb_build[version==1],real_arc_int_op__kyron_runtime__eb_new[version==1],real_arc_int_op__kyron_runtime__eb_workers[version==1],real_arc_int_op__kyron_runtime__eb_queue_size[version==1],real_arc_int_op__kyron_runtime__eb_thr_prio[version==1],real_arc_int_op__kyron_runtime__eb_thr_aff[version==1],real_arc_int_op__kyron_runtime__eb_thr_sched[version==1],real_arc_int_op__kyron_runtime__eb_thr_stack[version==1],real_arc_int_op__kyron_runtime__eb_safety[version==1],real_arc_int_op__kyron_runtime__eb_safety_q[version==1],real_arc_int_op__kyron_runtime__eb_dedicated[version==1],real_arc_int_op__kyron_runtime__rt_block_on[version==1],real_arc_int_op__kyron_runtime__rt_block_eng[version==1],real_arc_int_op__kyron_runtime__rt_spawn[version==1],real_arc_int_op__kyron_runtime__rt_spawn_eng[version==1],real_arc_int_op__kyron_runtime__rt_shutdown[version==1],real_arc_int_op__kyron_runtime__spawn[version==1],real_arc_int_op__kyron_runtime__spawn_boxed[version==1],real_arc_int_op__kyron_runtime__spawn_reuse[version==1],real_arc_int_op__kyron_runtime__spawn_ded[version==1],real_arc_int_op__kyron_runtime__spawn_ded_box[version==1],real_arc_int_op__kyron_runtime__spawn_ded_reu[version==1],real_arc_int_op__kyron_runtime__jh_poll[version==1],real_arc_int_op__kyron_runtime__jh_abort[version==1]
+   :implements: real_arc_int_op__kyron_runtime__rtb_new[version==1],real_arc_int_op__kyron_runtime__rtb_with_eng[version==1],real_arc_int_op__kyron_runtime__rtb_build[version==1],real_arc_int_op__kyron_runtime__eb_new[version==1],real_arc_int_op__kyron_runtime__eb_workers[version==1],real_arc_int_op__kyron_runtime__eb_queue_size[version==1],real_arc_int_op__kyron_runtime__eb_thr_prio[version==1],real_arc_int_op__kyron_runtime__eb_thr_aff[version==1],real_arc_int_op__kyron_runtime__eb_thr_sched[version==1],real_arc_int_op__kyron_runtime__eb_thr_stack[version==1],real_arc_int_op__kyron_runtime__eb_safety[version==1],real_arc_int_op__kyron_runtime__eb_safety_q[version==1],real_arc_int_op__kyron_runtime__eb_dedicated[version==1],real_arc_int_op__kyron_runtime__rt_block_on[version==1],real_arc_int_op__kyron_runtime__rt_block_eng[version==1],real_arc_int_op__kyron_runtime__rt_spawn[version==1],real_arc_int_op__kyron_runtime__rt_spawn_eng[version==1],real_arc_int_op__kyron_runtime__rt_shutdown[version==1],real_arc_int_op__kyron_runtime__spawn[version==1],real_arc_int_op__kyron_runtime__spawn_boxed[version==1],real_arc_int_op__kyron_runtime__spawn_reuse[version==1],real_arc_int_op__kyron_runtime__spawn_ded[version==1],real_arc_int_op__kyron_runtime__spawn_ded_box[version==1],real_arc_int_op__kyron_runtime__spawn_ded_reu[version==1],real_arc_int_op__kyron_runtime__jh_poll[version==1],real_arc_int_op__kyron_runtime__jh_abort[version==1],real_arc_int_op__kyron_runtime__yield_now[version==1]
 
 Overview
 --------
@@ -54,7 +54,7 @@ Static Architecture
    :status: valid
    :version: 1
    :belongs_to: comp__kyron_runtime[version==1]
-   :fulfils: comp_req__kyron_runtime__async_task_exec[version==1],comp_req__kyron_runtime__fixed_worker_pool[version==1],comp_req__kyron_runtime__multi_engine[version==1],comp_req__kyron_runtime__dedicated_worker[version==1],comp_req__kyron_runtime__dedicated_locality[version==1],comp_req__kyron_runtime__dedicated_unknown_id[version==1]
+   :fulfils: comp_req__kyron_runtime__async_task_exec[version==1],comp_req__kyron_runtime__fixed_worker_pool[version==1],comp_req__kyron_runtime__multi_engine[version==1],comp_req__kyron_runtime__dedicated_worker[version==1],comp_req__kyron_runtime__dedicated_locality[version==1],comp_req__kyron_runtime__dedicated_unknown_id[version==1],comp_req__kyron_runtime__worker_prio[version==1],comp_req__kyron_runtime__worker_affinity[version==1],comp_req__kyron_runtime__no_task_prio[version==1],comp_req__kyron_runtime__fifo_task_queue[version==1],comp_req__kyron_runtime__task_queue_size[version==1],comp_req__kyron_runtime__task_queue_overflow[version==1],comp_req__kyron_runtime__yield_now[version==1]
 
    .. needarch::
       :scale: 50
@@ -96,7 +96,7 @@ Interfaces
    :status: valid
    :version: 1
    :language: rust
-   :fulfils: comp_req__kyron_runtime__async_task_exec[version==1],comp_req__kyron_runtime__fixed_worker_pool[version==1],comp_req__kyron_runtime__multi_engine[version==1],comp_req__kyron_runtime__dedicated_worker[version==1],comp_req__kyron_runtime__dedicated_locality[version==1],comp_req__kyron_runtime__dedicated_unknown_id[version==1]
+   :fulfils: comp_req__kyron_runtime__async_task_exec[version==1],comp_req__kyron_runtime__fixed_worker_pool[version==1],comp_req__kyron_runtime__multi_engine[version==1],comp_req__kyron_runtime__dedicated_worker[version==1],comp_req__kyron_runtime__dedicated_locality[version==1],comp_req__kyron_runtime__dedicated_unknown_id[version==1],comp_req__kyron_runtime__worker_prio[version==1],comp_req__kyron_runtime__worker_affinity[version==1],comp_req__kyron_runtime__no_task_prio[version==1],comp_req__kyron_runtime__fifo_task_queue[version==1],comp_req__kyron_runtime__task_queue_size[version==1],comp_req__kyron_runtime__task_queue_overflow[version==1],comp_req__kyron_runtime__yield_now[version==1]
 
    The public Rust API of the runtime for building engines and runtimes, entering the runtime
    and spawning tasks.
@@ -360,6 +360,18 @@ Interfaces
    :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
 
    Abort a spawned task cooperatively. Defined in ``src/kyron/src/scheduler/join_handle.rs`` as ``JoinHandle::abort``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::futures::yield_now::yield_now
+   :id: real_arc_int_op__kyron_runtime__yield_now
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Give control back to the worker so that other queued tasks run first. Defined in
+   ``src/kyron/src/futures/yield_now.rs`` as ``yield_now``; the contract is documented in its
+   rustdoc.
 
 Interface Operations Without Code Link
 --------------------------------------
