@@ -24,6 +24,14 @@ safety.
    :depth: 2
    :local:
 
+.. toctree::
+   :maxdepth: 1
+   :hidden:
+
+   module/index
+   components/index
+   verification_report/module_verification_report
+
 Overview
 --------
 
@@ -31,12 +39,33 @@ Kyron is an ``async/await`` runtime for Rust, built with Bazel and Cargo. Its co
 execution engines give fine-grained control over scheduling, thread management and
 workload isolation.
 
-Requirements
-------------
+Module Documentation
+--------------------
 
-The feature requirements of the orchestration executor are maintained in the
-`S-CORE platform <https://eclipse-score.github.io/score/main/features/index.html>`_.
-Kyron does not document component requirements yet.
+The module view, the manuals, the release note and the safety and security management
+documents are described in :ref:`kyron_module`.
+
+.. needtable::
+   :filter: docname is not None and docname.startswith("module/")
+   :style: table
+   :types: document
+   :columns: title;id;safety;security;status
+   :colwidths: 25,35,15,15,15
+   :sort: title
+
+Component Documentation
+-----------------------
+
+Requirements, architecture, detailed design and the safety and security analyses are
+documented per component in :ref:`kyron_components`.
+
+.. needtable::
+   :filter: docname is not None and docname.startswith("components/")
+   :style: table
+   :types: document
+   :columns: title;id;safety;security;status
+   :colwidths: 25,35,15,15,15
+   :sort: title
 
 Quick Start
 -----------

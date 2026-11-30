@@ -82,6 +82,16 @@ exports_files([
 # Creates all documentation targets:
 # - `:docs` for building documentation at build-time
 docs(
+    bundles = [
+        {
+            "bundle": "//src/kyron:docs",
+            "mount_at": "components/kyron_runtime",
+        },
+        {
+            "bundle": "//src/kyron-foundation:docs",
+            "mount_at": "components/kyron_foundation",
+        },
+    ],
     external_needs = [
         "@score_platform//:needs_json_file",
         "@score_process_description//:needs_json_file",
