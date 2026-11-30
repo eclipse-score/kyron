@@ -800,7 +800,7 @@ mod tests {
                 i += 1;
             }
 
-            if i % 1000 == 0 {
+            if i.is_multiple_of(1000) {
                 thread::yield_now();
             }
         }
@@ -881,7 +881,7 @@ mod tests {
                 i += 1;
             }
 
-            if i % 12000 == 0 {
+            if i.is_multiple_of(12000) {
                 thread::yield_now();
             }
         }
