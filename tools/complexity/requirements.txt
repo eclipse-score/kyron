@@ -1,0 +1,2 @@
+# Pinned tool for tools/complexity/complexity_report.py
+lizard==1.26.1

@@ -1,0 +1,92 @@
+# *******************************************************************************
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0
+#
+# SPDX-License-Identifier: Apache-2.0
+# *******************************************************************************
+
+# Static analysis report for the module verification report: clippy findings and the
+# complexity analysis (gd_req__impl_complexity_analysis). Report only; the clippy gate is
+# lint_fmt_clippy.yml.
+name: Static Analysis Report
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+  workflow_call:
+    outputs:
+      artifact-name:
+        description: Artifact with the clippy and complexity reports.
+        value: ${{ jobs.static-analysis-report.outputs.artifact-name }}
+
+permissions:
+  contents: read
+
+jobs:
+  static-analysis-report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ARTIFACT_NAME: ${{ github.event.repository.name }}_static_analysis_report
+    outputs:
+      artifact-name: ${{ env.ARTIFACT_NAME }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Complexity analysis
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user -r tools/complexity/requirements.txt
+          python3 tools/complexity/complexity_report.py --output-dir static_analysis_report
+          cat static_analysis_report/complexity_report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Clippy report
+        run: |
+          set -euo pipefail
+          # Same toolchain as the clippy gate in lint_fmt_clippy.yml.
+          rustup toolchain install 1.87.0 --profile minimal --component clippy
+          # Report only: findings must not stop the report.
+          cargo +1.87.0 clippy --features tracing --all-targets --workspace --message-format=json \
+            > static_analysis_report/clippy.json || true
+          python3 - <<'PY' | tee static_analysis_report/clippy_report.md >> "$GITHUB_STEP_SUMMARY"
+          import collections, json
+          counts = collections.Counter()
+          seen = set()
+          for line in open("static_analysis_report/clippy.json"):
+              msg = json.loads(line)
+              if msg.get("reason") != "compiler-message":
+                  continue
+              m = msg["message"]
+              if m.get("level") not in ("warning", "error") or not m.get("spans"):
+                  continue
+              key = (m.get("rendered"),)
+              if key in seen:
+                  continue
+              seen.add(key)
+              counts[(m["level"], (m.get("code") or {}).get("code", "-"))] += 1
+          print("# Clippy Report\n")
+          print(f"{sum(counts.values())} distinct findings.\n")
+          if counts:
+              print("| Level | Lint | Count |\n| --- | --- | --- |")
+              for (level, code), n in sorted(counts.items()):
+                  print(f"| {level} | {code} | {n} |")
+          PY
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.ARTIFACT_NAME }}
+          path: static_analysis_report/
+          retention-days: 10

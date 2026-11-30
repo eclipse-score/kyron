@@ -13,30 +13,46 @@
 
 name: Documentation Build
 
-permissions:
-  contents: write
-  pages: write
-  pull-requests: write
-  id-token: write
-
 on:
-  pull_request_target:
-    types: [opened, reopened, synchronize] # Allows forks to trigger the docs build
+  pull_request:
+    types: [opened, reopened, synchronize]
   push:
     branches:
       - main
+  merge_group:
+    types: [checks_requested]
   release:
-    types: [created]
+    types: [published]
+  # Reusable by other workflows; a called run builds the docs but does not publish them.
+  workflow_call:
+    outputs:
+      artifact-name:
+        description: Artifact with the built documentation.
+        value: ${{ jobs.docs.outputs.artifact-name }}
+
+permissions:
+  contents: read
 
 jobs:
-  build-docs:
-    uses: eclipse-score/cicd-workflows/.github/workflows/docs.yml@93aac16ada7d247bbb6ae926509ddea74cf5213a # v0.0.2
+  cit-tests:
     permissions:
-      contents: write
-      pages: write
-      pull-requests: write
-      id-token: write
+      contents: read
+      actions: write
+    uses: ./.github/workflows/component_integration_tests_bazel.yml
 
+  coverage:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/coverage_report.yml
+
+  docs:
+    # Test results and coverage feed the traceability and the module verification report.
+    needs: [cit-tests, coverage]
+    uses: eclipse-score/cicd-workflows/.github/workflows/docs.yml@32d0b258660d17e749a41760d4e40f3991bec0a2 # main (2026-11-27)
+    permissions:
+      contents: read
     with:
       bazel-target: "--lockfile_mode=error //:docs"
       retention-days: 3
+      tests-report-artifact: ${{ needs.cit-tests.outputs.artifact-name }}
+      coverage-report-artifact: ${{ needs.coverage.outputs.artifact-name }}
