@@ -1,7 +1,8 @@
 [
   {
     "version": "main",
-    "url": "https://eclipse-score.github.io/kyron/main/"
+    "url": "https://eclipse-score.github.io/kyron/main/",
+    "name": "main (6fef2db)"
   },
   {
     "version": "pr-111",
