@@ -10,83 +10,72 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
-name: Release Verification
+
+# Attaches the verification evidence of a release to the GitHub release: coverage archive,
+# static analysis report (clippy, complexity), vulnerability scan results and the product
+# SBOM. The module verification report (docs.yml) refers to these assets.
+name: Release Verification Assets
 
 on:
   release:
     types: [created]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to attach the assets to (e.g. v0.1.7)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
 
 jobs:
-  archive-report:
+  coverage:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/coverage_report.yml
+
+  static-analysis:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/static_analysis_report.yml
+
+  vulnerability-scan:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/vulnerability_scan.yml
+
+  attach-assets:
+    # Attach whatever was produced, also when a scan reports findings.
+    if: ${{ !cancelled() }}
+    needs: [coverage, static-analysis, vulnerability-scan]
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
       contents: write # required to upload release assets
-
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      REPO_NAME: ${{ github.event.repository.name }}
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4.2.2
-
-      - name: Setup Bazel with shared caching
-        uses: bazel-contrib/setup-bazel@0.15.0
+      - name: Download verification artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          disk-cache: true
-          repository-cache: true
-          bazelisk-cache: true
+          path: artifacts
 
-      - name: Bazel info (discover paths)
-        id: bazel-info
-        run: |
-          echo "BAZEL_OUTPUT_BASE=$(bazel info output_base)" >> $GITHUB_ENV
-          echo "BAZEL_USER_ROOT=$(bazel info output_user_root)" >> $GITHUB_ENV
-          echo "BAZEL_REPO_CACHE=$(bazel info repository_cache)" >> $GITHUB_ENV
-          bazel info
-
-      - name: Cache Bazel output base
-        uses: actions/cache@v4
-        with:
-          path: |
-            ${{ env.BAZEL_OUTPUT_BASE }}/action_cache
-            ${{ env.BAZEL_OUTPUT_BASE }}/bazel-out
-            ${{ env.BAZEL_OUTPUT_BASE }}/external
-            ${{ env.BAZEL_OUTPUT_BASE }}/execroot
-          key: bazel-ob-v2-${{ runner.os }}-${{ hashFiles('.bazelversion', 'MODULE.bazel', 'MODULE.bazel.lock', '**/*.bzl', 'Cargo.lock') }}
-          restore-keys: |
-            bazel-ob-v2-${{ runner.os }}-
-
-      - name: Build via Bazel
-        run: |
-          echo "Running: bazel build --lockfile_mode=error //src/..."
-          bazel build --lockfile_mode=error --config=x86_64-linux //src/...
-
-      - name: Run Unit Tests via Bazel
-        run: |
-          echo "Running: bazel test --lockfile_mode=error //:unit_tests"
-          bazel test --lockfile_mode=error --config=x86_64-linux --config=ferrocene-coverage \
-            --nocache_test_results \
-            //src/...
-
-      - name: Generate Ferrocene coverage reports
+      - name: Archive artifacts
         run: |
           set -euo pipefail
-          bazel run --lockfile_mode=error //:rust_coverage
+          mkdir -p assets
+          for dir in artifacts/*/; do
+            name=$(basename "$dir")
+            (cd "$dir" && zip -qr "$GITHUB_WORKSPACE/assets/${name}.zip" .)
+          done
+          # The SBOM files are also attached unzipped.
+          cp artifacts/${REPO_NAME}_vulnerability_scan/sbom_product.*.json assets/ || true
+          (cd assets && sha256sum * > SHA256SUMS)
+          ls -l assets
 
-      - name: Create archive of test report
-        run: |
-          mkdir -p artifacts
-          find bazel-testlogs/src -name 'test.xml' -print0 | xargs -0 -I{} cp --parents {} artifacts/
-          cp -r $(bazel info --lockfile_mode=error bazel-bin)/coverage/rust-tests artifacts/
-          zip -r ${{ github.event.repository.name }}_coverage_report.zip artifacts/
-        shell: bash
-
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ github.event.repository.name }}_coverage_report.zip
-          path: ${{ github.event.repository.name }}_coverage_report.zip
-
-      - name: Upload release asset (attach ZIP to GitHub Release)
-        uses: softprops/action-gh-release@v2.5.0
-        with:
-          files: ${{ github.event.repository.name }}_coverage_report.zip
+      - name: Upload release assets
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "$TAG" assets/* --clobber --repo "$GITHUB_REPOSITORY"

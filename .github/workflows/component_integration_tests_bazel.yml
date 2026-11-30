@@ -20,6 +20,11 @@ on:
     types: [opened, ready_for_review, reopened, synchronize]
   schedule:
     - cron: '15 1 * * *' # This runs every day at 1:15 UTC
+  workflow_call:
+    outputs:
+      artifact-name:
+        description: Name of the uploaded test report artifact for downstream jobs (docs traceability).
+        value: ${{ jobs.build.outputs.artifact-name }}
 
 permissions:
   contents: read
@@ -39,3 +44,5 @@ jobs:
       bazel-configs: x86_64-linux
       test-args: ${{ github.event_name == 'schedule' && '--test_timeout=1200' || '' }}
       cache-key: cit
+      # docs.yml downloads these test results through the artifact-name output above.
+      artifact-name: tests-report

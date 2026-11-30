@@ -11,6 +11,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 load("@score_docs_as_code//:docs.bzl", "docs")
+load("@score_sbom//:defs.bzl", "sbom")
 load("@score_tooling//:defs.bzl", "copyright_checker", "dash_license_checker", "setup_starpls")
 load("@score_tooling//third_party/format:macros.bzl", "use_format_targets")
 load("//:project_config.bzl", "PROJECT_CONFIG")
@@ -100,6 +101,20 @@ docs(
     project_url = "https://eclipse-score.github.io/kyron/",
     source_dir = "docs",
     test_sources = ["tests/test_cases"],
+)
+
+# Product SBOM (SPDX 2.3 + CycloneDX 1.6) of the released crates.
+# Rust crate licenses and suppliers come from the crates.io API (network access at build time).
+sbom(
+    name = "sbom_product",
+    component_name = "score_kyron",
+    module_lockfiles = [":MODULE.bazel.lock"],
+    targets = [
+        "//src/kyron:libkyron",
+        "//src/kyron-foundation:libkyron_foundation",
+        "//src/kyron-macros:runtime_macros",
+    ],
+    visibility = ["//visibility:public"],
 )
 
 # Test suites

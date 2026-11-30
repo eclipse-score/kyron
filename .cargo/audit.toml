@@ -1,0 +1,25 @@
+# *******************************************************************************
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0
+#
+# SPDX-License-Identifier: Apache-2.0
+# *******************************************************************************
+
+# cargo-audit configuration (vulnerability_scan.yml). Every ignored advisory needs a
+# justification and the condition that removes it.
+
+[advisories]
+ignore = [
+    # time 0.3.44: denial of service via stack exhaustion. Only logging_tracing uses it
+    # (through tracing-appender), a test and tooling crate that is not part of the released
+    # product (kyron, kyron-foundation, kyron-macros). Every patched release (>= 0.3.47)
+    # requires rustc 1.88, but the clippy gate uses 1.87. Remove this entry when the
+    # clippy gate toolchain is raised to rust-toolchain.toml (1.90) and time is updated.
+    "RUSTSEC-2026-0009",
+]
