@@ -30,6 +30,12 @@ bazel_dep(name = "score_tooling", version = "2.2.1")
 # successor of @score_tooling//coverage. See tools/coverage/.
 bazel_dep(name = "score_coverage", version = "0.3.1", dev_dependency = True)
 
+# Product SBOM (SPDX 2.3 + CycloneDX 1.6) for the release, see //:sbom_product.
+bazel_dep(name = "score_sbom", version = "0.1.1", dev_dependency = True)
+
+sbom_ext = use_extension("@score_sbom//:extensions.bzl", "sbom_metadata", dev_dependency = True)
+use_repo(sbom_ext, "sbom_metadata")
+
 bazel_dep(name = "score_rust_policies", version = "0.0.5")
 
 # Process and platform needs (work products, feature requirements) referenced by the docs
