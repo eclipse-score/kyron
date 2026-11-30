@@ -122,12 +122,15 @@ Results
 
 * **Pull requests and main:** each workflow writes its results to the summary of its CI run
   and uploads them as a workflow artifact.
-* **Releases:** ``release.yml`` verifies the release tag. The QNX 8 build, the component
-  integration tests, the Cargo tests, Miri and Loom must pass. It then attaches to the GitHub
-  release: the coverage archive (including the unit test results), the component integration
-  test results, the Miri report, the static analysis report (clippy and complexity), the
-  vulnerability scan results, the product SBOM (SPDX 2.3 and CycloneDX 1.6,
-  ``//:sbom_product``) and SHA256 checksums.
+* **Releases:** ``release.yml`` verifies the head of the release branch (``main`` by
+  default) to be released. The QNX 8
+  build, the Cargo tests, Miri, Loom, the component integration tests, the documentation
+  build, the static analysis and the vulnerability scan must pass. Only then does it create
+  the tag and a draft release with the evidence as assets: the coverage archive (including
+  the unit test results), the component integration test results, the Miri report, the static
+  analysis report (clippy and complexity), the vulnerability scan results, the product SBOM
+  (SPDX 2.3 and CycloneDX 1.6, ``//:sbom_product``), the documentation and SHA256 checksums.
+  A maintainer reviews and publishes the draft.
 
 Known Limitations
 -----------------
