@@ -482,7 +482,7 @@
                   
   <section id="kyron-user-manual">
 <span id="id1"></span><h1>Kyron User Manual<a class="headerlink" href="#kyron-user-manual" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-ed383e0e">
+<div class="need_container docutils container" id="SNCB-abb020dc">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__kyron_user_manual">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -539,11 +539,14 @@ networking, timers and sleep, channels, <code class="docutils literal notranslat
 <section id="environment-needs">
 <h1>Environment Needs<a class="headerlink" href="#environment-needs" title="Link to this heading">#</a></h1>
 <ul class="simple">
-<li><p><strong>Rust</strong>: toolchain 1.90.0 for Cargo builds (<code class="docutils literal notranslate"><span class="pre">rust-toolchain.toml</span></code>). Bazel builds use the
-Ferrocene toolchains from <code class="docutils literal notranslate"><span class="pre">score_toolchains_rust</span></code>.</p></li>
+<li><p><strong>Rust</strong>: Kyron needs Rust 1.87.0 or newer and is tested with 1.90.0. Cargo builds and Bazel
+builds without a platform configuration use 1.90.0 (<code class="docutils literal notranslate"><span class="pre">rust-toolchain.toml</span></code>,
+<code class="docutils literal notranslate"><span class="pre">MODULE.bazel</span></code>). The Bazel platform configurations use the Ferrocene toolchains from
+<code class="docutils literal notranslate"><span class="pre">score_toolchains_rust</span></code>.</p></li>
 <li><p><strong>Build system</strong>: Bazel 8.8.2 (<code class="docutils literal notranslate"><span class="pre">.bazelversion</span></code>) or Cargo.</p></li>
 <li><p><strong>Operating systems</strong>: Linux (x86_64) and QNX 8 (x86_64, aarch64). The Bazel configurations
-are <code class="docutils literal notranslate"><span class="pre">x86_64-linux</span></code>, <code class="docutils literal notranslate"><span class="pre">x86_64-qnx</span></code> and <code class="docutils literal notranslate"><span class="pre">arm64-qnx</span></code> in <code class="docutils literal notranslate"><span class="pre">.bazelrc</span></code>.</p></li>
+are <code class="docutils literal notranslate"><span class="pre">x86_64-linux</span></code>, <code class="docutils literal notranslate"><span class="pre">x86_64-qnx</span></code> and <code class="docutils literal notranslate"><span class="pre">arm64-qnx</span></code> in <code class="docutils literal notranslate"><span class="pre">.bazelrc</span></code>. QNX builds use QNX
+SDP 8.0.5; see the README for the GitHub token and the QNX license they need.</p></li>
 </ul>
 <section id="dependencies">
 <h2>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading">#</a></h2>
