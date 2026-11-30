@@ -28,7 +28,7 @@
     "broken_references": []
   },
   "verification_metrics": {
-    "comp__os_ebclfsa": {
+    "comp__orch_design_impl": {
       "requirements": {
         "status": {
           "valid": 0,
@@ -80,7 +80,7 @@
         }
       }
     },
-    "comp__os_libc": {
+    "comp__tracing": {
       "requirements": {
         "status": {
           "valid": 0,
@@ -106,44 +106,44 @@
         }
       }
     },
-    "comp__orchestrator": {
+    "comp__os_ebclfsa": {
       "requirements": {
         "status": {
-          "valid": 2,
+          "valid": 0,
           "valid_inspected": 0,
           "invalid": 0
         },
         "coverage": {
           "fully_covered": 0,
           "partially_covered": 0,
-          "not_covered": 2
+          "not_covered": 0
         }
       },
       "architecture": {
         "status": {
-          "valid": 1,
+          "valid": 0,
           "valid_inspected": 0,
           "invalid": 0
+        },
+        "coverage": {
+          "fully_covered": 0,
+          "partially_covered": 0,
+          "not_covered": 0
+        }
+      }
+    },
+    "comp__kyron_foundation": {
+      "requirements": {
+        "status": {
+          "valid": 0,
+          "valid_inspected": 0,
+          "invalid": 1
         },
         "coverage": {
           "fully_covered": 0,
           "partially_covered": 0,
           "not_covered": 1
         }
-      }
-    },
-    "comp__orch_executor": {
-      "requirements": {
-        "status": {
-          "valid": 0,
-          "valid_inspected": 0,
-          "invalid": 0
-        },
-        "coverage": {
-          "fully_covered": 0,
-          "partially_covered": 0,
-          "not_covered": 0
-        }
       },
       "architecture": {
         "status": {
@@ -158,7 +158,7 @@
         }
       }
     },
-    "comp__tracing": {
+    "comp__orch_deployment_impl": {
       "requirements": {
         "status": {
           "valid": 0,
@@ -210,7 +210,7 @@
         }
       }
     },
-    "comp__orch_design_impl": {
+    "comp__os_libc": {
       "requirements": {
         "status": {
           "valid": 0,
@@ -236,7 +236,7 @@
         }
       }
     },
-    "comp__orch_deployment_impl": {
+    "comp__os_autosd": {
       "requirements": {
         "status": {
           "valid": 0,
@@ -259,6 +259,32 @@
           "fully_covered": 0,
           "partially_covered": 0,
           "not_covered": 0
+        }
+      }
+    },
+    "comp__orchestrator": {
+      "requirements": {
+        "status": {
+          "valid": 2,
+          "valid_inspected": 0,
+          "invalid": 0
+        },
+        "coverage": {
+          "fully_covered": 0,
+          "partially_covered": 0,
+          "not_covered": 2
+        }
+      },
+      "architecture": {
+        "status": {
+          "valid": 1,
+          "valid_inspected": 0,
+          "invalid": 0
+        },
+        "coverage": {
+          "fully_covered": 0,
+          "partially_covered": 0,
+          "not_covered": 1
         }
       }
     },
@@ -288,7 +314,7 @@
         }
       }
     },
-    "comp__os_autosd": {
+    "comp__orch_executor": {
       "requirements": {
         "status": {
           "valid": 0,
@@ -325,32 +351,6 @@
           "fully_covered": 0,
           "partially_covered": 0,
           "not_covered": 0
-        }
-      },
-      "architecture": {
-        "status": {
-          "valid": 0,
-          "valid_inspected": 0,
-          "invalid": 0
-        },
-        "coverage": {
-          "fully_covered": 0,
-          "partially_covered": 0,
-          "not_covered": 0
-        }
-      }
-    },
-    "comp__kyron_foundation": {
-      "requirements": {
-        "status": {
-          "valid": 0,
-          "valid_inspected": 0,
-          "invalid": 1
-        },
-        "coverage": {
-          "fully_covered": 0,
-          "partially_covered": 0,
-          "not_covered": 1
         }
       },
       "architecture": {
