@@ -454,7 +454,7 @@
                   
   <section id="kyron-module-verification-report">
 <span id="kyron-verification-report"></span><h1>Kyron Module Verification Report<a class="headerlink" href="#kyron-module-verification-report" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-1fe35d59">
+<div class="need_container docutils container" id="SNCB-5c2d9e7f">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__kyron_verification_report">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -689,7 +689,7 @@ status have not yet been inspected.</p>
 <h4>Test Coverage<a class="headerlink" href="#test-coverage" title="Link to this heading">#</a></h4>
 <div class="score-coverage-report docutils container">
 <p>Coverage measurements available for 52/66 selected source files. Green: covered; red: not covered. Percentages describe the available measurements.</p>
-<img alt="Kyron Runtime Coverage — Line Coverage: covered 72%, not covered 28%; Branch Coverage: covered 62%, not covered 38%" class="score-report-bars" src="../_images/score_coverage_bars_ffaa0a1bd6.svg" />
+<img alt="Kyron Runtime Coverage — Line Coverage: covered 72%, not covered 28%; Branch Coverage: covered 61%, not covered 39%" class="score-report-bars" src="../_images/score_coverage_bars_6a2a2cd6c4.svg" />
 </div>
 </section>
 <section id="verification-safety-analysis-documents">
@@ -1329,12 +1329,15 @@ includes the unit tests that are part of these source files.</p>
 <ul class="simple">
 <li><p><strong>Pull requests and main:</strong> each workflow writes its results to the summary of its CI run
 and uploads them as a workflow artifact.</p></li>
-<li><p><strong>Releases:</strong> <code class="docutils literal notranslate"><span class="pre">release.yml</span></code> verifies the release tag. The QNX 8 build, the component
-integration tests, the Cargo tests, Miri and Loom must pass. It then attaches to the GitHub
-release: the coverage archive (including the unit test results), the component integration
-test results, the Miri report, the static analysis report (clippy and complexity), the
-vulnerability scan results, the product SBOM (SPDX 2.3 and CycloneDX 1.6,
-<code class="docutils literal notranslate"><span class="pre">//:sbom_product</span></code>) and SHA256 checksums.</p></li>
+<li><p><strong>Releases:</strong> <code class="docutils literal notranslate"><span class="pre">release.yml</span></code> verifies the head of the release branch (<code class="docutils literal notranslate"><span class="pre">main</span></code> by
+default) to be released. The QNX 8
+build, the Cargo tests, Miri, Loom, the component integration tests, the documentation
+build, the static analysis and the vulnerability scan must pass. Only then does it create
+the tag and a draft release with the evidence as assets: the coverage archive (including
+the unit test results), the component integration test results, the Miri report, the static
+analysis report (clippy and complexity), the vulnerability scan results, the product SBOM
+(SPDX 2.3 and CycloneDX 1.6, <code class="docutils literal notranslate"><span class="pre">//:sbom_product</span></code>), the documentation and SHA256 checksums.
+A maintainer reviews and publishes the draft.</p></li>
 </ul>
 </section>
 <section id="known-limitations">
