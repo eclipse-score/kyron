@@ -2,7 +2,7 @@
   "coverage_summaries": [
     {
       "branches": {
-        "percent": 90,
+        "percent": 91,
         "total": 140
       },
       "files": {
@@ -17,7 +17,7 @@
     },
     {
       "branches": {
-        "percent": 61,
+        "percent": 62,
         "total": 434
       },
       "files": {

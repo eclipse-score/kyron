@@ -454,7 +454,7 @@
                   
   <section id="kyron-module-verification-report">
 <span id="kyron-verification-report"></span><h1>Kyron Module Verification Report<a class="headerlink" href="#kyron-module-verification-report" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-ab013c8e">
+<div class="need_container docutils container" id="SNCB-1fe35d59">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__kyron_verification_report">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -689,7 +689,7 @@ status have not yet been inspected.</p>
 <h4>Test Coverage<a class="headerlink" href="#test-coverage" title="Link to this heading">#</a></h4>
 <div class="score-coverage-report docutils container">
 <p>Coverage measurements available for 52/66 selected source files. Green: covered; red: not covered. Percentages describe the available measurements.</p>
-<img alt="Kyron Runtime Coverage — Line Coverage: covered 72%, not covered 28%; Branch Coverage: covered 61%, not covered 39%" class="score-report-bars" src="../_images/score_coverage_bars_6a2a2cd6c4.svg" />
+<img alt="Kyron Runtime Coverage — Line Coverage: covered 72%, not covered 28%; Branch Coverage: covered 62%, not covered 38%" class="score-report-bars" src="../_images/score_coverage_bars_ffaa0a1bd6.svg" />
 </div>
 </section>
 <section id="verification-safety-analysis-documents">
@@ -993,7 +993,7 @@ status have not yet been inspected.</p>
 <h4>Test Coverage<a class="headerlink" href="#id9" title="Link to this heading">#</a></h4>
 <div class="score-coverage-report docutils container">
 <p>Coverage measurements available for 14/21 selected source files. Green: covered; red: not covered. Percentages describe the available measurements.</p>
-<img alt="Kyron Foundation Coverage — Line Coverage: covered 95%, not covered 5%; Branch Coverage: covered 90%, not covered 10%" class="score-report-bars" src="../_images/score_coverage_bars_290b76e783.svg" />
+<img alt="Kyron Foundation Coverage — Line Coverage: covered 95%, not covered 5%; Branch Coverage: covered 91%, not covered 9%" class="score-report-bars" src="../_images/score_coverage_bars_51dbbd1324.svg" />
 </div>
 </section>
 <section id="id10">
@@ -1227,39 +1227,45 @@ this component. A dash (<code class="docutils literal notranslate"><span class="
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Unit tests</p></td>
+<tr class="row-even"><td><p>Build for all supported targets</p></td>
+<td><p>Bazel: Linux x86_64 (Ferrocene), QNX 8 x86_64 and aarch64</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">build.yml</span></code>, <code class="docutils literal notranslate"><span class="pre">build_qnx8.yml</span></code></p></td>
+<td><p>must pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>Unit tests</p></td>
 <td><p>Rust <code class="docutils literal notranslate"><span class="pre">#[test]</span></code> (Bazel <code class="docutils literal notranslate"><span class="pre">//:unit_tests</span></code>, Cargo)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">tests.yml</span></code>, <code class="docutils literal notranslate"><span class="pre">cargo_required.yml</span></code></p></td>
 <td><p>must pass</p></td>
 </tr>
-<tr class="row-odd"><td><p>Component integration tests</p></td>
+<tr class="row-even"><td><p>Component integration tests</p></td>
 <td><p>pytest scenarios in <code class="docutils literal notranslate"><span class="pre">tests/test_cases</span></code>, driving Rust test scenarios</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">component_integration_tests_bazel.yml</span></code></p></td>
 <td><p>must pass; results are linked to the requirements in this report</p></td>
 </tr>
-<tr class="row-even"><td><p>Concurrency and undefined-behaviour checks</p></td>
+<tr class="row-odd"><td><p>Concurrency and undefined-behaviour checks</p></td>
 <td><p>Loom (atomics), Miri</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">cargo_required.yml</span></code></p></td>
-<td><p>must pass; Miri runs on pull requests that are not drafts</p></td>
+<td><p>must pass; skipped on draft pull requests. Miri skips four multi-threaded queue tests,
+which are listed in its report</p></td>
 </tr>
-<tr class="row-odd"><td><p>Structural coverage</p></td>
+<tr class="row-even"><td><p>Structural coverage</p></td>
 <td><p>LLVM source-based coverage (<code class="docutils literal notranslate"><span class="pre">&#64;score_coverage</span></code>), lines and branches</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">rust_coverage.yml</span></code> (gate), <code class="docutils literal notranslate"><span class="pre">coverage_report.yml</span></code> (archive for documentation and
 release)</p></td>
 <td><p>line coverage gate of 44 %, with justifications in
 <code class="docutils literal notranslate"><span class="pre">tools/coverage/coverage_justifications.yaml</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Static code analysis</p></td>
+<tr class="row-odd"><td><p>Static code analysis</p></td>
 <td><p>clippy (<code class="docutils literal notranslate"><span class="pre">-D</span> <span class="pre">warnings</span></code>), rustfmt</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">lint_fmt_clippy.yml</span></code> (gate), <code class="docutils literal notranslate"><span class="pre">static_analysis_report.yml</span></code> (report)</p></td>
 <td><p>must pass</p></td>
 </tr>
-<tr class="row-odd"><td><p>Complexity analysis</p></td>
+<tr class="row-even"><td><p>Complexity analysis</p></td>
 <td><p>lizard, with the limits below</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">static_analysis_report.yml</span></code></p></td>
 <td><p>reported, not gated</p></td>
 </tr>
-<tr class="row-even"><td><p>Vulnerability scan</p></td>
+<tr class="row-odd"><td><p>Vulnerability scan</p></td>
 <td><p>cargo-audit (RustSec) on <code class="docutils literal notranslate"><span class="pre">Cargo.lock</span></code>; osv-scanner on the product SBOM</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">vulnerability_scan.yml</span></code></p></td>
 <td><p>fails on a known vulnerability</p></td>
@@ -1323,9 +1329,12 @@ includes the unit tests that are part of these source files.</p>
 <ul class="simple">
 <li><p><strong>Pull requests and main:</strong> each workflow writes its results to the summary of its CI run
 and uploads them as a workflow artifact.</p></li>
-<li><p><strong>Releases:</strong> <code class="docutils literal notranslate"><span class="pre">release.yml</span></code> attaches the results to the GitHub release: the coverage
-archive, the static analysis report (clippy and complexity), the vulnerability scan results
-and the product SBOM (SPDX 2.3 and CycloneDX 1.6, <code class="docutils literal notranslate"><span class="pre">//:sbom_product</span></code>).</p></li>
+<li><p><strong>Releases:</strong> <code class="docutils literal notranslate"><span class="pre">release.yml</span></code> verifies the release tag. The QNX 8 build, the component
+integration tests, the Cargo tests, Miri and Loom must pass. It then attaches to the GitHub
+release: the coverage archive (including the unit test results), the component integration
+test results, the Miri report, the static analysis report (clippy and complexity), the
+vulnerability scan results, the product SBOM (SPDX 2.3 and CycloneDX 1.6,
+<code class="docutils literal notranslate"><span class="pre">//:sbom_product</span></code>) and SHA256 checksums.</p></li>
 </ul>
 </section>
 <section id="known-limitations">
