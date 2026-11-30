@@ -1,0 +1,150 @@
+[
+  {
+    "need": "comp_req__kyron_runtime__async_task_exec",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/lib.rs",
+          "line": 79,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__async_task_exec",
+          "full_line": "// req-Id: comp_req__kyron_runtime__async_task_exec",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "file": "src/kyron/src/scheduler/workers/worker.rs",
+          "line": 219,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__async_task_exec",
+          "full_line": "// req-Id: comp_req__kyron_runtime__async_task_exec",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "comp_req__kyron_runtime__multi_engine",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/runtime/runtime_impl.rs",
+          "line": 47,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__multi_engine",
+          "full_line": "// req-Id: comp_req__kyron_runtime__multi_engine",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "file": "src/kyron/src/runtime/runtime_impl.rs",
+          "line": 126,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__multi_engine",
+          "full_line": "// req-Id: comp_req__kyron_runtime__multi_engine",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "comp_req__kyron_runtime__dedicated_unknown_id",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/context.rs",
+          "line": 282,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__dedicated_unknown_id",
+          "full_line": "// req-Id: comp_req__kyron_runtime__dedicated_unknown_id",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "file": "src/kyron/src/scheduler/context.rs",
+          "line": 317,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__dedicated_unknown_id",
+          "full_line": "// req-Id: comp_req__kyron_runtime__dedicated_unknown_id",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "comp_req__kyron_runtime__fixed_worker_pool",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/execution_engine.rs",
+          "line": 264,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__fixed_worker_pool",
+          "full_line": "// req-Id: comp_req__kyron_runtime__fixed_worker_pool",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "comp_req__kyron_runtime__dedicated_worker",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/execution_engine.rs",
+          "line": 352,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__dedicated_worker",
+          "full_line": "// req-Id: comp_req__kyron_runtime__dedicated_worker",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "file": "src/kyron/src/scheduler/workers/dedicated_worker.rs",
+          "line": 43,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__dedicated_worker",
+          "full_line": "// req-Id: comp_req__kyron_runtime__dedicated_worker",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "comp_req__kyron_runtime__dedicated_locality",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/scheduler_mt.rs",
+          "line": 257,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__dedicated_locality",
+          "full_line": "// req-Id: comp_req__kyron_runtime__dedicated_locality",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  }
+]
