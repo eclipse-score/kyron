@@ -34,8 +34,13 @@ build:_common --extra_toolchains=@score_toolchains_rust//toolchains/ferrocene:fe
 
 # -------------------------------------------------------------------------------
 # Config dedicated to target platform CPU:arm64 and OS:QNX
+# The QNX toolchains use QNX SDP 8.0.5 (sdp_version in MODULE.bazel). "sdp_8.0.0" in the platform
+# and toolchain names is the QNX 8.0 platform version: score_bazel_cpp_toolchains maps every SDP
+# 8.0.x to it, and score_bazel_platforms defines no other QNX 8.0 platform.
 # -------------------------------------------------------------------------------
 build:arm64-qnx --config=_common
+# The QNX toolchain keeps its configuration in /var/tmp/.qnx.
+build:arm64-qnx --sandbox_writable_path=/var/tmp
 build:arm64-qnx --platforms=@score_bazel_platforms//:aarch64-qnx-sdp_8.0.0-posix
 build:arm64-qnx --extra_toolchains=@score_qcc_aarch64_toolchain//:aarch64-qnx-sdp_8.0.0
 build:arm64-qnx --extra_toolchains=@score_toolchains_rust//toolchains/ferrocene:ferrocene_aarch64_unknown_nto_qnx800
@@ -44,6 +49,8 @@ build:arm64-qnx --extra_toolchains=@score_toolchains_rust//toolchains/ferrocene:
 # Config dedicated to target platform CPU:x86_64 and OS:QNX
 # -------------------------------------------------------------------------------
 build:x86_64-qnx --config=_common
+# The QNX toolchain keeps its configuration in /var/tmp/.qnx.
+build:x86_64-qnx --sandbox_writable_path=/var/tmp
 build:x86_64-qnx --platforms=@score_bazel_platforms//:x86_64-qnx-sdp_8.0.0-posix
 build:x86_64-qnx --extra_toolchains=@score_qcc_x86_64_toolchain//:x86_64-qnx-sdp_8.0.0
 build:x86_64-qnx --extra_toolchains=@score_toolchains_rust//toolchains/ferrocene:ferrocene_x86_64_pc_nto_qnx800

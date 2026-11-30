@@ -11,35 +11,56 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
+# QNX 8 build (QNX SDP 8.0.5) for x86_64 and aarch64.
+# The SDP 8.0.5 package is a private GitHub release asset (eclipse-score/qnx_sdp_pkg), fetched
+# with the SCORE_BOT_QNX_PKG_PAT token; the QNX license comes from the SCORE_QNX_* secrets.
+# Only builds: no tests run on QNX.
 name: QNX8 Build
+
 on:
   pull_request_target:
     types: [opened, reopened, synchronize]
   merge_group:
     types: [checks_requested]
-  # Release gate (release.yml). The QNX credentials come with `secrets: inherit`.
+  # Release gate (release.yml). The secrets come with `secrets: inherit`.
   workflow_call:
+
+permissions:
+  contents: read
+
+# A new PR revision cancels pending approval or execution of the previous one.
+# Called runs (release) finish instead.
+concurrency:
+  group: qnx-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request_target' }}
+
 jobs:
   qnx-build:
-    uses: eclipse-score/cicd-workflows/.github/workflows/qnx-build.yml@37eaadadfefc263d94a858d25665735659e916fa
+    name: Build ${{ matrix.bazel-config }}
+    strategy:
+      fail-fast: false
+      matrix:
+        bazel-config: [arm64-qnx, x86_64-qnx]
+    # As in eclipse-score/baselibs: qnx-build.yml passes qnx-sdp-github-token to the build as
+    # GH_TOKEN, which the SDP 8.0.5 download reads. Fork PRs require approval in the
+    # workflow-approval environment.
+    uses: eclipse-score/cicd-workflows/.github/workflows/qnx-build.yml@f606cc0c3fccd3e85dcc6d112f3f1f9aed7efdb8 # main on 2026-11-06
     permissions:
       contents: read
       pull-requests: read
-    strategy:
-      matrix:
-        config: ['arm64-qnx', 'x86_64-qnx']
     with:
-      bazel-target: '//src/...'
-      bazel-config: ${{ matrix.config }}
-      extra-bazel-flags: '--lockfile_mode=error'
+      bazel-target: //src/...
+      bazel-config: ${{ matrix.bazel-config }}
+      extra-bazel-flags: --lockfile_mode=error
+      credential-helper: scripts/internal/qnx_creds.py
+      bazel-disk-cache: qnx-${{ matrix.bazel-config }}
       # Pin the runner: iceoryx2-pal-posix-qnx8 runs bindgen against the
       # runner's system libclang, and clang >= 19 rejects the
       # '*-nto-qnx800' target triple ("version 'qnx800' ... is invalid").
       # Ubuntu 24.04 ships clang 16-18; ubuntu-latest no longer does.
       runner-labels: '"ubuntu-24.04"'
-      credential-helper: 'scripts/internal/qnx_creds.py'
-      environment-name: 'workflow-approval'
     secrets:
       score-qnx-license: ${{ secrets.SCORE_QNX_LICENSE }}
       score-qnx-user: ${{ secrets.SCORE_QNX_USER }}
       score-qnx-password: ${{ secrets.SCORE_QNX_PASSWORD }}
+      qnx-sdp-github-token: ${{ secrets.SCORE_BOT_QNX_PKG_PAT }}
