@@ -205,7 +205,7 @@ Component Kyron Runtime Work products List
    * - :need:`wp__requirements_comp`
      - :need:`gd_temp__req_comp_req`
      - :ndf:`copy('status', need_id='gd_temp__req_comp_req')`
-     - :need:`doc__kyron_runtime_requirements` (no component requirements yet)
+     - :need:`doc__kyron_runtime_requirements` (executor core requirements; further areas pending)
 
    * - :need:`wp__requirements_comp_aou`
      - :need:`gd_temp__req_aou_req`
@@ -220,7 +220,7 @@ Component Kyron Runtime Work products List
    * - :need:`wp__component_arch`
      - :need:`gd_temp__arch_comp`
      - :ndf:`copy('status', need_id='gd_temp__arch_comp')`
-     - :need:`doc__kyron_runtime_architecture` (component need only, no static view yet)
+     - :need:`doc__kyron_runtime_architecture` (static view and runtime API interface for the executor core; further areas pending)
 
    * - :need:`wp__sw_arch_verification`
      - :need:`gd_chklst__arch_inspection_checklist`
@@ -245,7 +245,7 @@ Component Kyron Runtime Work products List
    * - :need:`wp__verification_sw_unit_test`
      - :need:`gd_guidl__verification_guide`
      - :ndf:`copy('status', need_id='gd_guidl__verification_guide')`
-     - Rust unit tests in ``src/kyron`` and ``src/kyron-macros`` (not yet linked to requirements)
+     - Rust unit tests in ``src/kyron`` and ``src/kyron-macros`` (not linked to requirements; requirement-based verification is done by the component integration tests)
 
    * - :need:`wp__sw_implementation_inspection`
      - :need:`gd_chklst__impl_inspection_checklist`
@@ -255,7 +255,7 @@ Component Kyron Runtime Work products List
    * - :need:`wp__verification_comp_int_test`
      - :need:`gd_guidl__verification_guide`
      - :ndf:`copy('status', need_id='gd_guidl__verification_guide')`
-     - component integration tests in ``tests/test_cases`` (not yet linked to requirements)
+     - component integration tests in ``tests/test_cases`` (executor core tests linked to requirements; further areas pending)
 
    * - :need:`wp__sw_component_class`
      - :need:`gd_guidl__component_classification`
