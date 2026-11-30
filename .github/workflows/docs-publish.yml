@@ -33,6 +33,5 @@ jobs:
     concurrency:
       group: docs-publish
       cancel-in-progress: false
-    with:
-      # GitHub Pages of this repository publish from the gh-pages branch.
-      deployment_type: legacy
+    # deployment_type stays at its default, "workflow": the site is deployed with
+    # actions/deploy-pages from the gh-pages content, as the previous docs workflow did.
