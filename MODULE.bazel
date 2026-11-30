@@ -52,7 +52,7 @@ bazel_dep(name = "score_process_description", version = "2.2.5")
 bazel_dep(name = "score_platform", version = "0.7.7")  # This is main score repo
 
 # Toolchains and extensions
-bazel_dep(name = "score_bazel_cpp_toolchains", version = "0.5.4", dev_dependency = True)
+bazel_dep(name = "score_bazel_cpp_toolchains", version = "1.1.0", dev_dependency = True)
 bazel_dep(name = "score_toolchains_rust", version = "0.10.0", dev_dependency = True)
 
 # Others
@@ -95,7 +95,7 @@ gcc.toolchain(
 )
 gcc.toolchain(
     name = "score_qcc_x86_64_toolchain",
-    sdp_version = "8.0.4",
+    sdp_version = "8.0.5",
     target_cpu = "x86_64",
     target_os = "qnx",
     use_default_package = True,
@@ -103,7 +103,7 @@ gcc.toolchain(
 )
 gcc.toolchain(
     name = "score_qcc_aarch64_toolchain",
-    sdp_version = "8.0.4",
+    sdp_version = "8.0.5",
     target_cpu = "aarch64",
     target_os = "qnx",
     use_default_package = True,
