@@ -147,5 +147,10 @@
     "version": "pr-195",
     "url": "https://eclipse-score.github.io/kyron/pr-195/",
     "name": "pr-195 (db2e775)"
+  },
+  {
+    "version": "pr-199",
+    "url": "https://eclipse-score.github.io/kyron/pr-199/",
+    "name": "pr-199 (2e56eac)"
   }
 ]
