@@ -37,6 +37,8 @@ impl Default for RuntimeBuilder {
 }
 
 impl RuntimeBuilder {
+    // req-Id: real_arc_int_op__kyron_runtime__rtb_new
+    /// Creates a runtime builder without execution engines. Add them with [`Self::with_engine`].
     pub fn new() -> Self {
         Self {
             engine_builders: GrowableVec::<ExecutionEngineBuilder>::new(1),
@@ -44,6 +46,7 @@ impl RuntimeBuilder {
         }
     }
 
+    // req-Id: real_arc_int_op__kyron_runtime__rtb_with_eng
     // req-Id: comp_req__kyron_runtime__multi_engine
     ///
     /// Adds engine to the runtime using `builder` configured by caller.
@@ -56,6 +59,9 @@ impl RuntimeBuilder {
         (self, id)
     }
 
+    // req-Id: real_arc_int_op__kyron_runtime__rtb_build
+    /// Builds the runtime from the added execution engines, in the order they were added.
+    /// Currently it never returns an error.
     #[allow(clippy::result_unit_err)]
     pub fn build(mut self) -> Result<Runtime, ()> {
         let mut engines = GrowableVec::<ExecutionEngine>::new(1);
@@ -85,6 +91,7 @@ pub struct Runtime {
 }
 
 impl Runtime {
+    // req-Id: real_arc_int_op__kyron_runtime__rt_block_on
     /// Runs the given future to completion on the default engine, blocking the current thread.
     ///
     /// Returns the result of the future
@@ -95,6 +102,7 @@ impl Runtime {
         self.engines.get_mut(0).unwrap().block_on(future)
     }
 
+    // req-Id: real_arc_int_op__kyron_runtime__rt_block_eng
     /// Runs the given future to completion on the specified engine, blocking the current thread.
     ///
     /// Returns the result of the future or an error if the engine is not available.
@@ -113,6 +121,7 @@ impl Runtime {
             .block_on(future))
     }
 
+    // req-Id: real_arc_int_op__kyron_runtime__rt_spawn
     /// Starts the given future asynchronously on the default engine.
     ///
     /// Returns [`JoinHandle`] that can be used to retrieve result
@@ -123,6 +132,7 @@ impl Runtime {
         self.spawn_in_engine(0, future).unwrap() // Cannot fail as the engine 0 is always present
     }
 
+    // req-Id: real_arc_int_op__kyron_runtime__rt_spawn_eng
     // req-Id: comp_req__kyron_runtime__multi_engine
     /// Starts the given future asynchronously on the specified engine.
     ///
@@ -142,6 +152,7 @@ impl Runtime {
             .run_in_engine(future))
     }
 
+    // req-Id: real_arc_int_op__kyron_runtime__rt_shutdown
     /// Stops all engines and their worker threads. This is forceful call that will abort after currently
     /// running task in each worker will cooperatively yield execution to worker (via returning Ready or Pending)
     pub fn shutdown(&mut self) {

@@ -32,7 +32,7 @@ Kyron Runtime Component Architecture
    :status: valid
    :version: 1
    :belongs_to: feat__orchestration[version==1]
-   :implements: real_arc_int_op__kyron_runtime__rt_builder[version==1],real_arc_int_op__kyron_runtime__eng_builder[version==1],real_arc_int_op__kyron_runtime__block_on[version==1],real_arc_int_op__kyron_runtime__spawn[version==1],real_arc_int_op__kyron_runtime__spawn_ded[version==1],real_arc_int_op__kyron_runtime__join_handle[version==1]
+   :implements: real_arc_int_op__kyron_runtime__rtb_new[version==1],real_arc_int_op__kyron_runtime__rtb_with_eng[version==1],real_arc_int_op__kyron_runtime__rtb_build[version==1],real_arc_int_op__kyron_runtime__eb_new[version==1],real_arc_int_op__kyron_runtime__eb_workers[version==1],real_arc_int_op__kyron_runtime__eb_queue_size[version==1],real_arc_int_op__kyron_runtime__eb_thr_prio[version==1],real_arc_int_op__kyron_runtime__eb_thr_aff[version==1],real_arc_int_op__kyron_runtime__eb_thr_sched[version==1],real_arc_int_op__kyron_runtime__eb_thr_stack[version==1],real_arc_int_op__kyron_runtime__eb_safety[version==1],real_arc_int_op__kyron_runtime__eb_safety_q[version==1],real_arc_int_op__kyron_runtime__eb_dedicated[version==1],real_arc_int_op__kyron_runtime__rt_block_on[version==1],real_arc_int_op__kyron_runtime__rt_block_eng[version==1],real_arc_int_op__kyron_runtime__rt_spawn[version==1],real_arc_int_op__kyron_runtime__rt_spawn_eng[version==1],real_arc_int_op__kyron_runtime__rt_shutdown[version==1],real_arc_int_op__kyron_runtime__spawn[version==1],real_arc_int_op__kyron_runtime__spawn_boxed[version==1],real_arc_int_op__kyron_runtime__spawn_reuse[version==1],real_arc_int_op__kyron_runtime__spawn_ded[version==1],real_arc_int_op__kyron_runtime__spawn_ded_box[version==1],real_arc_int_op__kyron_runtime__spawn_ded_reu[version==1],real_arc_int_op__kyron_runtime__jh_poll[version==1],real_arc_int_op__kyron_runtime__jh_abort[version==1]
 
 Overview
 --------
@@ -101,37 +101,187 @@ Interfaces
    The public Rust API of the runtime for building engines and runtimes, entering the runtime
    and spawning tasks.
 
-.. real_arc_int_op:: RuntimeBuilder
-   :id: real_arc_int_op__kyron_runtime__rt_builder
+.. real_arc_int_op:: kyron::runtime::RuntimeBuilder::new
+   :id: real_arc_int_op__kyron_runtime__rtb_new
    :security: NO
    :safety: QM
    :status: valid
    :version: 1
    :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
 
-   ``RuntimeBuilder::new``, ``RuntimeBuilder::with_engine`` and ``RuntimeBuilder::build``: build a runtime from one or more execution engines.
+   Create a runtime builder without engines. Defined in ``src/kyron/src/runtime/runtime_impl.rs`` as ``RuntimeBuilder::new``; the contract is documented in its rustdoc.
 
-.. real_arc_int_op:: ExecutionEngineBuilder
-   :id: real_arc_int_op__kyron_runtime__eng_builder
+.. real_arc_int_op:: kyron::runtime::RuntimeBuilder::with_engine
+   :id: real_arc_int_op__kyron_runtime__rtb_with_eng
    :security: NO
    :safety: QM
    :status: valid
    :version: 1
    :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
 
-   ``ExecutionEngineBuilder``: configure an execution engine (``workers``, ``task_queue_size``, thread parameters, ``with_dedicated_worker``, ``enable_safety_worker``).
+   Add an execution engine to the runtime. Defined in ``src/kyron/src/runtime/runtime_impl.rs`` as ``RuntimeBuilder::with_engine``; the contract is documented in its rustdoc.
 
-.. real_arc_int_op:: Runtime::block_on
-   :id: real_arc_int_op__kyron_runtime__block_on
+.. real_arc_int_op:: kyron::runtime::RuntimeBuilder::build
+   :id: real_arc_int_op__kyron_runtime__rtb_build
    :security: NO
    :safety: QM
    :status: valid
    :version: 1
    :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
 
-   ``Runtime::block_on`` and ``Runtime::block_on_engine``: run a future to completion inside the runtime.
+   Build the runtime from its execution engines. Defined in ``src/kyron/src/runtime/runtime_impl.rs`` as ``RuntimeBuilder::build``; the contract is documented in its rustdoc.
 
-.. real_arc_int_op:: spawn
+.. real_arc_int_op:: kyron::runtime::ExecutionEngineBuilder::new
+   :id: real_arc_int_op__kyron_runtime__eb_new
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Create an execution engine configuration. Defined in ``src/kyron/src/scheduler/execution_engine.rs`` as ``ExecutionEngineBuilder::new``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::runtime::ExecutionEngineBuilder::workers
+   :id: real_arc_int_op__kyron_runtime__eb_workers
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Set the number of async workers. Defined in ``src/kyron/src/scheduler/execution_engine.rs`` as ``ExecutionEngineBuilder::workers``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::runtime::ExecutionEngineBuilder::task_queue_size
+   :id: real_arc_int_op__kyron_runtime__eb_queue_size
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Set the size of the task queue of each async worker. Defined in ``src/kyron/src/scheduler/execution_engine.rs`` as ``ExecutionEngineBuilder::task_queue_size``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::runtime::ExecutionEngineBuilder::thread_priority
+   :id: real_arc_int_op__kyron_runtime__eb_thr_prio
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Set the OS priority of the async workers. Defined in ``src/kyron/src/scheduler/execution_engine.rs`` as ``ExecutionEngineBuilder::thread_priority``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::runtime::ExecutionEngineBuilder::thread_affinity
+   :id: real_arc_int_op__kyron_runtime__eb_thr_aff
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Set the CPU affinity of the async workers. Defined in ``src/kyron/src/scheduler/execution_engine.rs`` as ``ExecutionEngineBuilder::thread_affinity``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::runtime::ExecutionEngineBuilder::thread_scheduler
+   :id: real_arc_int_op__kyron_runtime__eb_thr_sched
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Set the OS scheduler type of the async workers. Defined in ``src/kyron/src/scheduler/execution_engine.rs`` as ``ExecutionEngineBuilder::thread_scheduler``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::runtime::ExecutionEngineBuilder::thread_stack_size
+   :id: real_arc_int_op__kyron_runtime__eb_thr_stack
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Set the stack size of the async workers. Defined in ``src/kyron/src/scheduler/execution_engine.rs`` as ``ExecutionEngineBuilder::thread_stack_size``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::runtime::ExecutionEngineBuilder::enable_safety_worker
+   :id: real_arc_int_op__kyron_runtime__eb_safety
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Enable the safety worker of the engine. Defined in ``src/kyron/src/scheduler/execution_engine.rs`` as ``ExecutionEngineBuilder::enable_safety_worker``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::runtime::ExecutionEngineBuilder::safety_worker_task_queue_size
+   :id: real_arc_int_op__kyron_runtime__eb_safety_q
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Set the task queue size of the safety worker. Defined in ``src/kyron/src/scheduler/execution_engine.rs`` as ``ExecutionEngineBuilder::safety_worker_task_queue_size``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::runtime::ExecutionEngineBuilder::with_dedicated_worker
+   :id: real_arc_int_op__kyron_runtime__eb_dedicated
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Add a dedicated worker to the engine. Defined in ``src/kyron/src/scheduler/execution_engine.rs`` as ``ExecutionEngineBuilder::with_dedicated_worker``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::runtime::Runtime::block_on
+   :id: real_arc_int_op__kyron_runtime__rt_block_on
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Run a future to completion on the default engine, blocking the current thread. Defined in ``src/kyron/src/runtime/runtime_impl.rs`` as ``Runtime::block_on``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::runtime::Runtime::block_on_engine
+   :id: real_arc_int_op__kyron_runtime__rt_block_eng
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Run a future to completion on a specified engine, blocking the current thread. Defined in ``src/kyron/src/runtime/runtime_impl.rs`` as ``Runtime::block_on_engine``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::runtime::Runtime::spawn
+   :id: real_arc_int_op__kyron_runtime__rt_spawn
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Start a future asynchronously on the default engine. Defined in ``src/kyron/src/runtime/runtime_impl.rs`` as ``Runtime::spawn``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::runtime::Runtime::spawn_in_engine
+   :id: real_arc_int_op__kyron_runtime__rt_spawn_eng
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Start a future asynchronously on a specified engine. Defined in ``src/kyron/src/runtime/runtime_impl.rs`` as ``Runtime::spawn_in_engine``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::runtime::Runtime::shutdown
+   :id: real_arc_int_op__kyron_runtime__rt_shutdown
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Stop all engines and their worker threads. Defined in ``src/kyron/src/runtime/runtime_impl.rs`` as ``Runtime::shutdown``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::spawn
    :id: real_arc_int_op__kyron_runtime__spawn
    :security: NO
    :safety: QM
@@ -139,9 +289,29 @@ Interfaces
    :version: 1
    :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
 
-   ``kyron::spawn``, ``spawn_from_boxed``, ``spawn_from_reusable`` and ``Runtime::spawn_in_engine``: spawn a task on the async workers.
+   Spawn a task on the async workers. Defined in ``src/kyron/src/lib.rs`` as ``spawn``; the contract is documented in its rustdoc.
 
-.. real_arc_int_op:: spawn_on_dedicated
+.. real_arc_int_op:: kyron::spawn_from_boxed
+   :id: real_arc_int_op__kyron_runtime__spawn_boxed
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Spawn an already boxed task on the async workers. Defined in ``src/kyron/src/lib.rs`` as ``spawn_from_boxed``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::spawn_from_reusable
+   :id: real_arc_int_op__kyron_runtime__spawn_reuse
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Spawn a reusable task on the async workers. Defined in ``src/kyron/src/lib.rs`` as ``spawn_from_reusable``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::spawn_on_dedicated
    :id: real_arc_int_op__kyron_runtime__spawn_ded
    :security: NO
    :safety: QM
@@ -149,17 +319,60 @@ Interfaces
    :version: 1
    :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
 
-   ``kyron::spawn_on_dedicated``, ``spawn_from_boxed_on_dedicated`` and ``spawn_from_reusable_on_dedicated``: spawn a task on a dedicated worker.
+   Spawn a task on a dedicated worker. Defined in ``src/kyron/src/lib.rs`` as ``spawn_on_dedicated``; the contract is documented in its rustdoc.
 
-.. real_arc_int_op:: JoinHandle
-   :id: real_arc_int_op__kyron_runtime__join_handle
+.. real_arc_int_op:: kyron::spawn_from_boxed_on_dedicated
+   :id: real_arc_int_op__kyron_runtime__spawn_ded_box
    :security: NO
    :safety: QM
    :status: valid
    :version: 1
    :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
 
-   ``JoinHandle``: await the completion and the result of a spawned task.
+   Spawn an already boxed task on a dedicated worker. Defined in ``src/kyron/src/lib.rs`` as ``spawn_from_boxed_on_dedicated``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::spawn_from_reusable_on_dedicated
+   :id: real_arc_int_op__kyron_runtime__spawn_ded_reu
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Spawn a reusable task on a dedicated worker. Defined in ``src/kyron/src/lib.rs`` as ``spawn_from_reusable_on_dedicated``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::JoinHandle (Future)
+   :id: real_arc_int_op__kyron_runtime__jh_poll
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Await the completion and the result of a spawned task. Defined in ``src/kyron/src/scheduler/join_handle.rs`` as ``Future for JoinHandle::poll``; the contract is documented in its rustdoc.
+
+.. real_arc_int_op:: kyron::JoinHandle::abort
+   :id: real_arc_int_op__kyron_runtime__jh_abort
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :included_by: real_arc_int__kyron_runtime__runtime_api[version==1]
+
+   Abort a spawned task cooperatively. Defined in ``src/kyron/src/scheduler/join_handle.rs`` as ``JoinHandle::abort``; the contract is documented in its rustdoc.
+
+Interface Operations Without Code Link
+--------------------------------------
+
+Every interface operation is linked to its implementation by a ``req-Id`` tag in the code. The
+table lists the operations whose tag is missing; it is empty when the architecture and the
+code are consistent.
+
+.. needtable::
+   :types: real_arc_int_op
+   :filter: "kyron_runtime" in id and not source_code_link
+   :columns: id;title
+   :style: table
 
 Requirements Linked to Component Architecture
 ---------------------------------------------

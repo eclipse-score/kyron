@@ -39,6 +39,7 @@ impl<T: Send + 'static> JoinHandle<T> {
 }
 
 impl<T: Send + 'static> JoinHandle<T> {
+    // req-Id: real_arc_int_op__kyron_runtime__jh_abort
     ///
     /// Aborts the task. This does `cooperative` abort, meaning that if running task does not return control to runtime, it cannot be aborted.
     /// Currently we don't support `remote` aborts.
@@ -55,6 +56,7 @@ impl<T: Send + 'static> JoinHandle<T> {
 impl<T: Send + 'static> Future for JoinHandle<T> {
     type Output = JoinResult<T>;
 
+    // req-Id: real_arc_int_op__kyron_runtime__jh_poll
     ///
     /// Pools a future.
     ///

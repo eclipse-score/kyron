@@ -245,6 +245,10 @@ impl Default for ExecutionEngineBuilder {
 }
 
 impl ExecutionEngineBuilder {
+    // req-Id: real_arc_int_op__kyron_runtime__eb_new
+    /// Creates an execution engine configuration: one async worker, a task queue size of 256 per
+    /// async worker, no dedicated workers, no safety worker (task queue size 64 when enabled) and
+    /// thread parameters inherited from the parent thread.
     pub fn new() -> Self {
         Self {
             async_workers_cnt: 1,
@@ -261,6 +265,7 @@ impl ExecutionEngineBuilder {
         self.id = id;
         self
     }
+    // req-Id: real_arc_int_op__kyron_runtime__eb_workers
     // req-Id: comp_req__kyron_runtime__fixed_worker_pool
     ///
     /// Will create engine with `cnt` async workers. It has to be in range [1, 128]
@@ -277,6 +282,7 @@ impl ExecutionEngineBuilder {
         self
     }
 
+    // req-Id: real_arc_int_op__kyron_runtime__eb_queue_size
     ///
     /// Configure queue size with `size` for each async worker.
     /// >ATTENTION: `size` has to be power of two
@@ -291,6 +297,7 @@ impl ExecutionEngineBuilder {
         self
     }
 
+    // req-Id: real_arc_int_op__kyron_runtime__eb_thr_prio
     /// Configures thread priority for the async workers.
     /// Ensure to configure scheduler type also.
     /// If priority or scheduler type is `None`, then both attributes will be inherited from parent thread.
@@ -299,6 +306,7 @@ impl ExecutionEngineBuilder {
         self
     }
 
+    // req-Id: real_arc_int_op__kyron_runtime__eb_thr_aff
     /// Configures thread affinity for the async workers.
     /// Input is an array of CPU core ids that the thread can run on.
     pub fn thread_affinity(mut self, affinity: &[usize]) -> Self {
@@ -306,6 +314,7 @@ impl ExecutionEngineBuilder {
         self
     }
 
+    // req-Id: real_arc_int_op__kyron_runtime__eb_thr_sched
     /// Configures the scheduler type for the async workers.
     /// Ensure to configure priority also.
     /// If priority or scheduler type is `None`, then both attributes will be inherited from parent thread.
@@ -314,6 +323,7 @@ impl ExecutionEngineBuilder {
         self
     }
 
+    // req-Id: real_arc_int_op__kyron_runtime__eb_thr_stack
     /// Configures the stack size for the async workers. Min is `Limit::MinStackSizeOfThread.value()`
     /// which is OS and platform dependent.
     pub fn thread_stack_size(mut self, thread_stack_size: u64) -> Self {
@@ -321,6 +331,7 @@ impl ExecutionEngineBuilder {
         self
     }
 
+    // req-Id: real_arc_int_op__kyron_runtime__eb_safety
     /// Enables the safety worker with the given thread parameters `params`.
     /// If priority or scheduler type is `None`, then both attributes will be inherited from parent thread.
     pub fn enable_safety_worker(mut self, params: ThreadParameters) -> Self {
@@ -331,6 +342,7 @@ impl ExecutionEngineBuilder {
         self
     }
 
+    // req-Id: real_arc_int_op__kyron_runtime__eb_safety_q
     ///
     /// Configure safety worker task queue size with `size`.
     /// >ATTENTION: `size` has to be power of two and safety worker shall be enabled prior to queue size configuration.
@@ -349,6 +361,7 @@ impl ExecutionEngineBuilder {
         self
     }
 
+    // req-Id: real_arc_int_op__kyron_runtime__eb_dedicated
     // req-Id: comp_req__kyron_runtime__dedicated_worker
     ///
     /// Adds new dedicated worker identified by `id` to the engine with given thread parameters `params`.
