@@ -162,5 +162,9 @@
     "version": "pr-200",
     "url": "https://eclipse-score.github.io/kyron/pr-200/",
     "name": "pr-200 (695da77)"
+  },
+  {
+    "version": "v0.2.0",
+    "url": "https://eclipse-score.github.io/kyron/v0.2.0/"
   }
 ]
