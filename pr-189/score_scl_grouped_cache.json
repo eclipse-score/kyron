@@ -1,11 +1,29 @@
 [
   {
-    "need": "comp_req__kyron_runtime__async_task_exec",
+    "need": "real_arc_int_op__kyron_runtime__spawn",
     "links": {
       "CodeLinks": [
         {
           "file": "src/kyron/src/lib.rs",
           "line": 79,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__spawn",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__spawn",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "comp_req__kyron_runtime__async_task_exec",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/lib.rs",
+          "line": 80,
           "tag": "// req-Id:",
           "need": "comp_req__kyron_runtime__async_task_exec",
           "full_line": "// req-Id: comp_req__kyron_runtime__async_task_exec",
@@ -137,12 +155,138 @@
     }
   },
   {
+    "need": "real_arc_int_op__kyron_runtime__spawn_boxed",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/lib.rs",
+          "line": 94,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__spawn_boxed",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__spawn_boxed",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__spawn_reuse",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/lib.rs",
+          "line": 109,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__spawn_reuse",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__spawn_reuse",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__spawn_ded",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/lib.rs",
+          "line": 124,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__spawn_ded",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__spawn_ded",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__spawn_ded_box",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/lib.rs",
+          "line": 138,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__spawn_ded_box",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__spawn_ded_box",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__spawn_ded_reu",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/lib.rs",
+          "line": 153,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__spawn_ded_reu",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__spawn_ded_reu",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__rtb_new",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/runtime/runtime_impl.rs",
+          "line": 40,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__rtb_new",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__rtb_new",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__rtb_with_eng",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/runtime/runtime_impl.rs",
+          "line": 49,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__rtb_with_eng",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__rtb_with_eng",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
     "need": "comp_req__kyron_runtime__multi_engine",
     "links": {
       "CodeLinks": [
         {
           "file": "src/kyron/src/runtime/runtime_impl.rs",
-          "line": 47,
+          "line": 50,
           "tag": "// req-Id:",
           "need": "comp_req__kyron_runtime__multi_engine",
           "full_line": "// req-Id: comp_req__kyron_runtime__multi_engine",
@@ -152,7 +296,7 @@
         },
         {
           "file": "src/kyron/src/runtime/runtime_impl.rs",
-          "line": 126,
+          "line": 136,
           "tag": "// req-Id:",
           "need": "comp_req__kyron_runtime__multi_engine",
           "full_line": "// req-Id: comp_req__kyron_runtime__multi_engine",
@@ -187,6 +331,114 @@
           "url": ""
         }
       ]
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__rtb_build",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/runtime/runtime_impl.rs",
+          "line": 62,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__rtb_build",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__rtb_build",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__rt_block_on",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/runtime/runtime_impl.rs",
+          "line": 94,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__rt_block_on",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__rt_block_on",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__rt_block_eng",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/runtime/runtime_impl.rs",
+          "line": 105,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__rt_block_eng",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__rt_block_eng",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__rt_spawn",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/runtime/runtime_impl.rs",
+          "line": 124,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__rt_spawn",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__rt_spawn",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__rt_spawn_eng",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/runtime/runtime_impl.rs",
+          "line": 135,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__rt_spawn_eng",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__rt_spawn_eng",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__rt_shutdown",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/runtime/runtime_impl.rs",
+          "line": 155,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__rt_shutdown",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__rt_shutdown",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
     }
   },
   {
@@ -243,12 +495,48 @@
     }
   },
   {
+    "need": "real_arc_int_op__kyron_runtime__eb_new",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/execution_engine.rs",
+          "line": 248,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__eb_new",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_new",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__eb_workers",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/execution_engine.rs",
+          "line": 268,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__eb_workers",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_workers",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
     "need": "comp_req__kyron_runtime__fixed_worker_pool",
     "links": {
       "CodeLinks": [
         {
           "file": "src/kyron/src/scheduler/execution_engine.rs",
-          "line": 264,
+          "line": 269,
           "tag": "// req-Id:",
           "need": "comp_req__kyron_runtime__fixed_worker_pool",
           "full_line": "// req-Id: comp_req__kyron_runtime__fixed_worker_pool",
@@ -358,12 +646,156 @@
     }
   },
   {
+    "need": "real_arc_int_op__kyron_runtime__eb_queue_size",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/execution_engine.rs",
+          "line": 285,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__eb_queue_size",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_queue_size",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__eb_thr_prio",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/execution_engine.rs",
+          "line": 300,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__eb_thr_prio",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_thr_prio",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__eb_thr_aff",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/execution_engine.rs",
+          "line": 309,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__eb_thr_aff",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_thr_aff",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__eb_thr_sched",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/execution_engine.rs",
+          "line": 317,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__eb_thr_sched",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_thr_sched",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__eb_thr_stack",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/execution_engine.rs",
+          "line": 326,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__eb_thr_stack",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_thr_stack",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__eb_safety",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/execution_engine.rs",
+          "line": 334,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__eb_safety",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_safety",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__eb_safety_q",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/execution_engine.rs",
+          "line": 345,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__eb_safety_q",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_safety_q",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__eb_dedicated",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/execution_engine.rs",
+          "line": 364,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__eb_dedicated",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_dedicated",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
     "need": "comp_req__kyron_runtime__dedicated_worker",
     "links": {
       "CodeLinks": [
         {
           "file": "src/kyron/src/scheduler/execution_engine.rs",
-          "line": 352,
+          "line": 365,
           "tag": "// req-Id:",
           "need": "comp_req__kyron_runtime__dedicated_worker",
           "full_line": "// req-Id: comp_req__kyron_runtime__dedicated_worker",
@@ -468,6 +900,42 @@
           "url": ""
         }
       ]
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__jh_abort",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/join_handle.rs",
+          "line": 42,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__jh_abort",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__jh_abort",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "real_arc_int_op__kyron_runtime__jh_poll",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/join_handle.rs",
+          "line": 59,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__jh_poll",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__jh_poll",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
     }
   },
   {

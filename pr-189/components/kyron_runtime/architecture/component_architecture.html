@@ -477,7 +477,7 @@
                   
   <section id="kyron-runtime-component-architecture">
 <span id="kyron-runtime-architecture"></span><h1>Kyron Runtime Component Architecture<a class="headerlink" href="#kyron-runtime-component-architecture" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-f402e1ae">
+<div class="need_container docutils container" id="SNCB-4e82549c">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__kyron_runtime_architecture">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -520,7 +520,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-57049697">
+<div class="need_container docutils container" id="SNCB-da742576">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp table" id="comp__kyron_runtime">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -546,10 +546,10 @@
 <div class="line"><span><div class="line">belongs to: <span class="belongs_to"><span><a class="external_link reference external" href="https://eclipse-score.github.io/score/main/features/orchestration/architecture/index.html#feat__orchestration">feat__orchestration</a></span></span></div>
 <div class="line">has: <span class="belongs_to"><span><a class="reference internal" href="#comp_arc_sta__kyron_runtime__static_view" title="comp__kyron_runtime">comp_arc_sta__kyron_runtime__static_view</a></span></span></div>
 <div class="line">satisfies: <span class="satisfied_by"><span><a class="reference internal" href="../requirements/requirements.html#comp_req__kyron_runtime__async_task_exec" title="comp__kyron_runtime">comp_req__kyron_runtime__async_task_exec</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__kyron_runtime__dedicated_locality" title="comp__kyron_runtime">comp_req__kyron_runtime__dedicated_locality</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__kyron_runtime__dedicated_unknown_id" title="comp__kyron_runtime">comp_req__kyron_runtime__dedicated_unknown_id</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__kyron_runtime__dedicated_worker" title="comp__kyron_runtime">comp_req__kyron_runtime__dedicated_worker</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__kyron_runtime__fixed_worker_pool" title="comp__kyron_runtime">comp_req__kyron_runtime__fixed_worker_pool</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__kyron_runtime__multi_engine" title="comp__kyron_runtime">comp_req__kyron_runtime__multi_engine</a></span></span></div>
-<div class="line">implements: <span class="implements"><span><a class="reference internal" href="#real_arc_int_op__kyron_runtime__block_on" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__block_on</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__eng_builder" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__eng_builder</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__join_handle" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__join_handle</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__rt_builder" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__rt_builder</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__spawn</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn_ded" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__spawn_ded</a></span></span></div>
+<div class="line">implements: <span class="implements"><span><a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_dedicated" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__eb_dedicated</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_new" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__eb_new</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_queue_size" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__eb_queue_size</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_safety" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__eb_safety</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_safety_q" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__eb_safety_q</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_thr_aff" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__eb_thr_aff</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_thr_prio" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__eb_thr_prio</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_thr_sched" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__eb_thr_sched</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_thr_stack" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__eb_thr_stack</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_workers" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__eb_workers</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__jh_abort" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__jh_abort</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__jh_poll" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__jh_poll</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__rt_block_eng" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__rt_block_eng</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__rt_block_on" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__rt_block_on</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__rt_shutdown" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__rt_shutdown</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__rt_spawn" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__rt_spawn</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__rt_spawn_eng" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__rt_spawn_eng</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__rtb_build" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__rtb_build</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__rtb_new" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__rtb_new</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__rtb_with_eng" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__rtb_with_eng</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__spawn</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn_boxed" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__spawn_boxed</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn_ded" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__spawn_ded</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn_ded_box" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__spawn_ded_box</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn_ded_reu" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__spawn_ded_reu</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn_reuse" title="comp__kyron_runtime">real_arc_int_op__kyron_runtime__spawn_reuse</a></span></span></div>
 <div class="line">included by: <span class="includes"><span><a class="reference internal" href="../../../module/index.html#mod__kyron" title="comp__kyron_runtime">mod__kyron</a>, <a class="reference internal" href="../../../module/index.html#mod_view_sta__kyron__module" title="comp__kyron_runtime">mod_view_sta__kyron__module</a></span></span></div>
 </span></div>
-<div class="score-coverage line"><span class="needs_label">coverage: </span><span class="needs_data">lines 72% · branches 61% · files 52/66</span></div>
+<div class="score-coverage line"><span class="needs_label">coverage: </span><span class="needs_data">lines 72% · branches 62% · files 52/66</span></div>
 </div>
 </td>
 <td class="meta" colspan="3"></td>
@@ -581,7 +581,7 @@ timers and sleep, channels, <code class="docutils literal notranslate"><span cla
 </section>
 <section id="static-architecture">
 <h2>Static Architecture<a class="headerlink" href="#static-architecture" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-ed22b3b4">
+<div class="need_container docutils container" id="SNCB-eb8b2607">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_sta table" id="comp_arc_sta__kyron_runtime__static_view">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -610,7 +610,7 @@ timers and sleep, channels, <code class="docutils literal notranslate"><span cla
 <td class="meta" colspan="3"></td>
 </tr>
 <tr class="content row-odd"><td class="content" colspan="6"><p class="plantuml" id="needarch-components/kyron_runtime/architecture/component_architecture-0">
-<object data="../../../_images/plantuml-f70c6a61f77b6bfec851dc12690d7a39142916e3.svg" type="image/svg+xml" style="width:234px;height:285px;background:#FFFFFF;"></object></p>
+<object data="../../../_images/plantuml-01e49681496b37bbb609051d0297b23e12e352cb.svg" type="image/svg+xml" style="width:576px;height:611px;background:#FFFFFF;"></object></p>
 </td>
 </tr>
 <tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
@@ -665,7 +665,7 @@ polls the tasks assigned to it.</p></td>
 </section>
 <section id="interfaces">
 <h2>Interfaces<a class="headerlink" href="#interfaces" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-c0ca61d3">
+<div class="need_container docutils container" id="SNCB-8c972e84">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int table" id="real_arc_int__kyron_runtime__runtime_api">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -688,7 +688,7 @@ polls the tasks assigned to it.</p></td>
 <div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">fulfils: <span class="fulfils"><span><a class="reference internal" href="../requirements/requirements.html#comp_req__kyron_runtime__async_task_exec" title="real_arc_int__kyron_runtime__runtime_api">comp_req__kyron_runtime__async_task_exec</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__kyron_runtime__dedicated_locality" title="real_arc_int__kyron_runtime__runtime_api">comp_req__kyron_runtime__dedicated_locality</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__kyron_runtime__dedicated_unknown_id" title="real_arc_int__kyron_runtime__runtime_api">comp_req__kyron_runtime__dedicated_unknown_id</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__kyron_runtime__dedicated_worker" title="real_arc_int__kyron_runtime__runtime_api">comp_req__kyron_runtime__dedicated_worker</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__kyron_runtime__fixed_worker_pool" title="real_arc_int__kyron_runtime__runtime_api">comp_req__kyron_runtime__fixed_worker_pool</a>, <a class="reference internal" href="../requirements/requirements.html#comp_req__kyron_runtime__multi_engine" title="real_arc_int__kyron_runtime__runtime_api">comp_req__kyron_runtime__multi_engine</a></span></span></div>
-<div class="line">includes: <span class="included_by"><span><a class="reference internal" href="#real_arc_int_op__kyron_runtime__block_on" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__block_on</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__eng_builder" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__eng_builder</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__join_handle" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__join_handle</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__rt_builder" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__rt_builder</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__spawn</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn_ded" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__spawn_ded</a></span></span></div>
+<div class="line">includes: <span class="included_by"><span><a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_dedicated" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__eb_dedicated</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_new" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__eb_new</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_queue_size" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__eb_queue_size</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_safety" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__eb_safety</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_safety_q" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__eb_safety_q</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_thr_aff" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__eb_thr_aff</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_thr_prio" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__eb_thr_prio</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_thr_sched" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__eb_thr_sched</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_thr_stack" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__eb_thr_stack</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_workers" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__eb_workers</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__jh_abort" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__jh_abort</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__jh_poll" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__jh_poll</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__rt_block_eng" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__rt_block_eng</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__rt_block_on" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__rt_block_on</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__rt_shutdown" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__rt_shutdown</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__rt_spawn" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__rt_spawn</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__rt_spawn_eng" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__rt_spawn_eng</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__rtb_build" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__rtb_build</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__rtb_new" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__rtb_new</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__rtb_with_eng" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__rtb_with_eng</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__spawn</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn_boxed" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__spawn_boxed</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn_ded" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__spawn_ded</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn_ded_box" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__spawn_ded_box</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn_ded_reu" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__spawn_ded_reu</a>, <a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn_reuse" title="real_arc_int__kyron_runtime__runtime_api">real_arc_int_op__kyron_runtime__spawn_reuse</a></span></span></div>
 </span></div>
 </div>
 </td>
@@ -711,11 +711,11 @@ and spawning tasks.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-d512624a">
-<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__rt_builder">
+<div class="need_container docutils container" id="SNCB-35feb630">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__rtb_new">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
-<div class="line"><span><span class="needs_title"><span class="needs_data">RuntimeBuilder</span></span></span></div>
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::runtime::RuntimeBuilder::new</span></span></span></div>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
@@ -730,19 +730,20 @@ and spawning tasks.</p></td>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/runtime/runtime_impl.rs#L40">src/kyron/src/runtime/runtime_impl.rs:40</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__rt_builder">comp__kyron_runtime</a></span></span></div>
-<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__rt_builder">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__rtb_new">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__rtb_new">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
 </span></div>
 </div>
 </td>
 <td class="meta" colspan="3"></td>
 </tr>
-<tr class="content row-odd"><td class="content" colspan="6"><p><code class="docutils literal notranslate"><span class="pre">RuntimeBuilder::new</span></code>, <code class="docutils literal notranslate"><span class="pre">RuntimeBuilder::with_engine</span></code> and <code class="docutils literal notranslate"><span class="pre">RuntimeBuilder::build</span></code>: build a runtime from one or more execution engines.</p></td>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Create a runtime builder without engines. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/runtime/runtime_impl.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">RuntimeBuilder::new</span></code>; the contract is documented in its rustdoc.</p></td>
 </tr>
 <tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
-<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__rt_builder" title="real_arc_int_op__kyron_runtime__rt_builder">real_arc_int_op__kyron_runtime__rt_builder</a></span></span></div>
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__rtb_new" title="real_arc_int_op__kyron_runtime__rtb_new">real_arc_int_op__kyron_runtime__rtb_new</a></span></span></div>
 </div>
 </td>
 <td class="footer" colspan="2"><div class="needs_footer line-block">
@@ -755,11 +756,11 @@ and spawning tasks.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-cf2ac92f">
-<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__eng_builder">
+<div class="need_container docutils container" id="SNCB-b931b5c9">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__rtb_with_eng">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
-<div class="line"><span><span class="needs_title"><span class="needs_data">ExecutionEngineBuilder</span></span></span></div>
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::runtime::RuntimeBuilder::with_engine</span></span></span></div>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
@@ -774,19 +775,20 @@ and spawning tasks.</p></td>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/runtime/runtime_impl.rs#L49">src/kyron/src/runtime/runtime_impl.rs:49</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__eng_builder">comp__kyron_runtime</a></span></span></div>
-<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__eng_builder">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__rtb_with_eng">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__rtb_with_eng">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
 </span></div>
 </div>
 </td>
 <td class="meta" colspan="3"></td>
 </tr>
-<tr class="content row-odd"><td class="content" colspan="6"><p><code class="docutils literal notranslate"><span class="pre">ExecutionEngineBuilder</span></code>: configure an execution engine (<code class="docutils literal notranslate"><span class="pre">workers</span></code>, <code class="docutils literal notranslate"><span class="pre">task_queue_size</span></code>, thread parameters, <code class="docutils literal notranslate"><span class="pre">with_dedicated_worker</span></code>, <code class="docutils literal notranslate"><span class="pre">enable_safety_worker</span></code>).</p></td>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Add an execution engine to the runtime. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/runtime/runtime_impl.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">RuntimeBuilder::with_engine</span></code>; the contract is documented in its rustdoc.</p></td>
 </tr>
 <tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
-<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__eng_builder" title="real_arc_int_op__kyron_runtime__eng_builder">real_arc_int_op__kyron_runtime__eng_builder</a></span></span></div>
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__rtb_with_eng" title="real_arc_int_op__kyron_runtime__rtb_with_eng">real_arc_int_op__kyron_runtime__rtb_with_eng</a></span></span></div>
 </div>
 </td>
 <td class="footer" colspan="2"><div class="needs_footer line-block">
@@ -799,11 +801,11 @@ and spawning tasks.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-417d6f7a">
-<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__block_on">
+<div class="need_container docutils container" id="SNCB-66ca7f05">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__rtb_build">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
-<div class="line"><span><span class="needs_title"><span class="needs_data">Runtime::block_on</span></span></span></div>
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::runtime::RuntimeBuilder::build</span></span></span></div>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
@@ -818,19 +820,20 @@ and spawning tasks.</p></td>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/runtime/runtime_impl.rs#L62">src/kyron/src/runtime/runtime_impl.rs:62</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__block_on">comp__kyron_runtime</a></span></span></div>
-<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__block_on">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__rtb_build">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__rtb_build">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
 </span></div>
 </div>
 </td>
 <td class="meta" colspan="3"></td>
 </tr>
-<tr class="content row-odd"><td class="content" colspan="6"><p><code class="docutils literal notranslate"><span class="pre">Runtime::block_on</span></code> and <code class="docutils literal notranslate"><span class="pre">Runtime::block_on_engine</span></code>: run a future to completion inside the runtime.</p></td>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Build the runtime from its execution engines. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/runtime/runtime_impl.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">RuntimeBuilder::build</span></code>; the contract is documented in its rustdoc.</p></td>
 </tr>
 <tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
-<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__block_on" title="real_arc_int_op__kyron_runtime__block_on">real_arc_int_op__kyron_runtime__block_on</a></span></span></div>
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__rtb_build" title="real_arc_int_op__kyron_runtime__rtb_build">real_arc_int_op__kyron_runtime__rtb_build</a></span></span></div>
 </div>
 </td>
 <td class="footer" colspan="2"><div class="needs_footer line-block">
@@ -843,11 +846,686 @@ and spawning tasks.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-d7f10295">
+<div class="need_container docutils container" id="SNCB-95d122b9">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__eb_new">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::runtime::ExecutionEngineBuilder::new</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/scheduler/execution_engine.rs#L248">src/kyron/src/scheduler/execution_engine.rs:248</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__eb_new">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__eb_new">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Create an execution engine configuration. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/scheduler/execution_engine.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">ExecutionEngineBuilder::new</span></code>; the contract is documented in its rustdoc.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_new" title="real_arc_int_op__kyron_runtime__eb_new">real_arc_int_op__kyron_runtime__eb_new</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Interface Operation</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-70c0bc7a">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__eb_workers">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::runtime::ExecutionEngineBuilder::workers</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/scheduler/execution_engine.rs#L268">src/kyron/src/scheduler/execution_engine.rs:268</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__eb_workers">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__eb_workers">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Set the number of async workers. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/scheduler/execution_engine.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">ExecutionEngineBuilder::workers</span></code>; the contract is documented in its rustdoc.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_workers" title="real_arc_int_op__kyron_runtime__eb_workers">real_arc_int_op__kyron_runtime__eb_workers</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Interface Operation</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-89e0bcf4">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__eb_queue_size">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::runtime::ExecutionEngineBuilder::task_queue_size</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/scheduler/execution_engine.rs#L285">src/kyron/src/scheduler/execution_engine.rs:285</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__eb_queue_size">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__eb_queue_size">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Set the size of the task queue of each async worker. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/scheduler/execution_engine.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">ExecutionEngineBuilder::task_queue_size</span></code>; the contract is documented in its rustdoc.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_queue_size" title="real_arc_int_op__kyron_runtime__eb_queue_size">real_arc_int_op__kyron_runtime__eb_queue_size</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Interface Operation</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-13e332c3">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__eb_thr_prio">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::runtime::ExecutionEngineBuilder::thread_priority</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/scheduler/execution_engine.rs#L300">src/kyron/src/scheduler/execution_engine.rs:300</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__eb_thr_prio">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__eb_thr_prio">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Set the OS priority of the async workers. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/scheduler/execution_engine.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">ExecutionEngineBuilder::thread_priority</span></code>; the contract is documented in its rustdoc.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_thr_prio" title="real_arc_int_op__kyron_runtime__eb_thr_prio">real_arc_int_op__kyron_runtime__eb_thr_prio</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Interface Operation</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-69b29ef8">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__eb_thr_aff">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::runtime::ExecutionEngineBuilder::thread_affinity</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/scheduler/execution_engine.rs#L309">src/kyron/src/scheduler/execution_engine.rs:309</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__eb_thr_aff">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__eb_thr_aff">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Set the CPU affinity of the async workers. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/scheduler/execution_engine.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">ExecutionEngineBuilder::thread_affinity</span></code>; the contract is documented in its rustdoc.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_thr_aff" title="real_arc_int_op__kyron_runtime__eb_thr_aff">real_arc_int_op__kyron_runtime__eb_thr_aff</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Interface Operation</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-ac4b55f2">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__eb_thr_sched">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::runtime::ExecutionEngineBuilder::thread_scheduler</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/scheduler/execution_engine.rs#L317">src/kyron/src/scheduler/execution_engine.rs:317</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__eb_thr_sched">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__eb_thr_sched">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Set the OS scheduler type of the async workers. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/scheduler/execution_engine.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">ExecutionEngineBuilder::thread_scheduler</span></code>; the contract is documented in its rustdoc.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_thr_sched" title="real_arc_int_op__kyron_runtime__eb_thr_sched">real_arc_int_op__kyron_runtime__eb_thr_sched</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Interface Operation</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-07507bfb">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__eb_thr_stack">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::runtime::ExecutionEngineBuilder::thread_stack_size</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/scheduler/execution_engine.rs#L326">src/kyron/src/scheduler/execution_engine.rs:326</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__eb_thr_stack">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__eb_thr_stack">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Set the stack size of the async workers. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/scheduler/execution_engine.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">ExecutionEngineBuilder::thread_stack_size</span></code>; the contract is documented in its rustdoc.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_thr_stack" title="real_arc_int_op__kyron_runtime__eb_thr_stack">real_arc_int_op__kyron_runtime__eb_thr_stack</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Interface Operation</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-3aad2c16">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__eb_safety">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::runtime::ExecutionEngineBuilder::enable_safety_worker</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/scheduler/execution_engine.rs#L334">src/kyron/src/scheduler/execution_engine.rs:334</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__eb_safety">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__eb_safety">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Enable the safety worker of the engine. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/scheduler/execution_engine.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">ExecutionEngineBuilder::enable_safety_worker</span></code>; the contract is documented in its rustdoc.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_safety" title="real_arc_int_op__kyron_runtime__eb_safety">real_arc_int_op__kyron_runtime__eb_safety</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Interface Operation</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-4abe46bc">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__eb_safety_q">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::runtime::ExecutionEngineBuilder::safety_worker_task_queue_size</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/scheduler/execution_engine.rs#L345">src/kyron/src/scheduler/execution_engine.rs:345</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__eb_safety_q">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__eb_safety_q">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Set the task queue size of the safety worker. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/scheduler/execution_engine.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">ExecutionEngineBuilder::safety_worker_task_queue_size</span></code>; the contract is documented in its rustdoc.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_safety_q" title="real_arc_int_op__kyron_runtime__eb_safety_q">real_arc_int_op__kyron_runtime__eb_safety_q</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Interface Operation</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-5cf4c842">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__eb_dedicated">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::runtime::ExecutionEngineBuilder::with_dedicated_worker</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/scheduler/execution_engine.rs#L364">src/kyron/src/scheduler/execution_engine.rs:364</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__eb_dedicated">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__eb_dedicated">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Add a dedicated worker to the engine. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/scheduler/execution_engine.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">ExecutionEngineBuilder::with_dedicated_worker</span></code>; the contract is documented in its rustdoc.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__eb_dedicated" title="real_arc_int_op__kyron_runtime__eb_dedicated">real_arc_int_op__kyron_runtime__eb_dedicated</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Interface Operation</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-fa99a402">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__rt_block_on">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::runtime::Runtime::block_on</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/runtime/runtime_impl.rs#L94">src/kyron/src/runtime/runtime_impl.rs:94</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__rt_block_on">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__rt_block_on">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Run a future to completion on the default engine, blocking the current thread. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/runtime/runtime_impl.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">Runtime::block_on</span></code>; the contract is documented in its rustdoc.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__rt_block_on" title="real_arc_int_op__kyron_runtime__rt_block_on">real_arc_int_op__kyron_runtime__rt_block_on</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Interface Operation</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-ea77078b">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__rt_block_eng">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::runtime::Runtime::block_on_engine</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/runtime/runtime_impl.rs#L105">src/kyron/src/runtime/runtime_impl.rs:105</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__rt_block_eng">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__rt_block_eng">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Run a future to completion on a specified engine, blocking the current thread. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/runtime/runtime_impl.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">Runtime::block_on_engine</span></code>; the contract is documented in its rustdoc.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__rt_block_eng" title="real_arc_int_op__kyron_runtime__rt_block_eng">real_arc_int_op__kyron_runtime__rt_block_eng</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Interface Operation</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-df7b3fe5">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__rt_spawn">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::runtime::Runtime::spawn</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/runtime/runtime_impl.rs#L124">src/kyron/src/runtime/runtime_impl.rs:124</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__rt_spawn">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__rt_spawn">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Start a future asynchronously on the default engine. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/runtime/runtime_impl.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">Runtime::spawn</span></code>; the contract is documented in its rustdoc.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__rt_spawn" title="real_arc_int_op__kyron_runtime__rt_spawn">real_arc_int_op__kyron_runtime__rt_spawn</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Interface Operation</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-5ec56380">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__rt_spawn_eng">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::runtime::Runtime::spawn_in_engine</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/runtime/runtime_impl.rs#L135">src/kyron/src/runtime/runtime_impl.rs:135</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__rt_spawn_eng">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__rt_spawn_eng">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Start a future asynchronously on a specified engine. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/runtime/runtime_impl.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">Runtime::spawn_in_engine</span></code>; the contract is documented in its rustdoc.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__rt_spawn_eng" title="real_arc_int_op__kyron_runtime__rt_spawn_eng">real_arc_int_op__kyron_runtime__rt_spawn_eng</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Interface Operation</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-b03d9a88">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__rt_shutdown">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::runtime::Runtime::shutdown</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/runtime/runtime_impl.rs#L155">src/kyron/src/runtime/runtime_impl.rs:155</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__rt_shutdown">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__rt_shutdown">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Stop all engines and their worker threads. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/runtime/runtime_impl.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">Runtime::shutdown</span></code>; the contract is documented in its rustdoc.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__rt_shutdown" title="real_arc_int_op__kyron_runtime__rt_shutdown">real_arc_int_op__kyron_runtime__rt_shutdown</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Interface Operation</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-0780e0a0">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__spawn">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
-<div class="line"><span><span class="needs_title"><span class="needs_data">spawn</span></span></span></div>
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::spawn</span></span></span></div>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
@@ -862,7 +1540,8 @@ and spawning tasks.</p></td>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/lib.rs#L79">src/kyron/src/lib.rs:79</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__spawn">comp__kyron_runtime</a></span></span></div>
 <div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__spawn">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
@@ -871,7 +1550,7 @@ and spawning tasks.</p></td>
 </td>
 <td class="meta" colspan="3"></td>
 </tr>
-<tr class="content row-odd"><td class="content" colspan="6"><p><code class="docutils literal notranslate"><span class="pre">kyron::spawn</span></code>, <code class="docutils literal notranslate"><span class="pre">spawn_from_boxed</span></code>, <code class="docutils literal notranslate"><span class="pre">spawn_from_reusable</span></code> and <code class="docutils literal notranslate"><span class="pre">Runtime::spawn_in_engine</span></code>: spawn a task on the async workers.</p></td>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Spawn a task on the async workers. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/lib.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">spawn</span></code>; the contract is documented in its rustdoc.</p></td>
 </tr>
 <tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
 <div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn" title="real_arc_int_op__kyron_runtime__spawn">real_arc_int_op__kyron_runtime__spawn</a></span></span></div>
@@ -887,11 +1566,11 @@ and spawning tasks.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-3e2df300">
-<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__spawn_ded">
+<div class="need_container docutils container" id="SNCB-242aa87f">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__spawn_boxed">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
-<div class="line"><span><span class="needs_title"><span class="needs_data">spawn_on_dedicated</span></span></span></div>
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::spawn_from_boxed</span></span></span></div>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
@@ -906,7 +1585,98 @@ and spawning tasks.</p></td>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/lib.rs#L94">src/kyron/src/lib.rs:94</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__spawn_boxed">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__spawn_boxed">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Spawn an already boxed task on the async workers. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/lib.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">spawn_from_boxed</span></code>; the contract is documented in its rustdoc.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn_boxed" title="real_arc_int_op__kyron_runtime__spawn_boxed">real_arc_int_op__kyron_runtime__spawn_boxed</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Interface Operation</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-e6db35d4">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__spawn_reuse">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::spawn_from_reusable</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/lib.rs#L109">src/kyron/src/lib.rs:109</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__spawn_reuse">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__spawn_reuse">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Spawn a reusable task on the async workers. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/lib.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">spawn_from_reusable</span></code>; the contract is documented in its rustdoc.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn_reuse" title="real_arc_int_op__kyron_runtime__spawn_reuse">real_arc_int_op__kyron_runtime__spawn_reuse</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Interface Operation</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-86a82e01">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__spawn_ded">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::spawn_on_dedicated</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/lib.rs#L124">src/kyron/src/lib.rs:124</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__spawn_ded">comp__kyron_runtime</a></span></span></div>
 <div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__spawn_ded">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
@@ -915,7 +1685,7 @@ and spawning tasks.</p></td>
 </td>
 <td class="meta" colspan="3"></td>
 </tr>
-<tr class="content row-odd"><td class="content" colspan="6"><p><code class="docutils literal notranslate"><span class="pre">kyron::spawn_on_dedicated</span></code>, <code class="docutils literal notranslate"><span class="pre">spawn_from_boxed_on_dedicated</span></code> and <code class="docutils literal notranslate"><span class="pre">spawn_from_reusable_on_dedicated</span></code>: spawn a task on a dedicated worker.</p></td>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Spawn a task on a dedicated worker. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/lib.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">spawn_on_dedicated</span></code>; the contract is documented in its rustdoc.</p></td>
 </tr>
 <tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
 <div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn_ded" title="real_arc_int_op__kyron_runtime__spawn_ded">real_arc_int_op__kyron_runtime__spawn_ded</a></span></span></div>
@@ -931,11 +1701,11 @@ and spawning tasks.</p></td>
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-1078d64c">
-<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__join_handle">
+<div class="need_container docutils container" id="SNCB-a9ab0dca">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__spawn_ded_box">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
-<div class="line"><span><span class="needs_title"><span class="needs_data">JoinHandle</span></span></span></div>
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::spawn_from_boxed_on_dedicated</span></span></span></div>
 </div>
 </td>
 <td class="head_center" colspan="2"><div class="needs_head line-block">
@@ -950,19 +1720,155 @@ and spawning tasks.</p></td>
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/lib.rs#L138">src/kyron/src/lib.rs:138</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
-<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__join_handle">comp__kyron_runtime</a></span></span></div>
-<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__join_handle">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__spawn_ded_box">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__spawn_ded_box">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
 </span></div>
 </div>
 </td>
 <td class="meta" colspan="3"></td>
 </tr>
-<tr class="content row-odd"><td class="content" colspan="6"><p><code class="docutils literal notranslate"><span class="pre">JoinHandle</span></code>: await the completion and the result of a spawned task.</p></td>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Spawn an already boxed task on a dedicated worker. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/lib.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">spawn_from_boxed_on_dedicated</span></code>; the contract is documented in its rustdoc.</p></td>
 </tr>
 <tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
-<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__join_handle" title="real_arc_int_op__kyron_runtime__join_handle">real_arc_int_op__kyron_runtime__join_handle</a></span></span></div>
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn_ded_box" title="real_arc_int_op__kyron_runtime__spawn_ded_box">real_arc_int_op__kyron_runtime__spawn_ded_box</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Interface Operation</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-07a8fe1e">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__spawn_ded_reu">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::spawn_from_reusable_on_dedicated</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/lib.rs#L153">src/kyron/src/lib.rs:153</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__spawn_ded_reu">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__spawn_ded_reu">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Spawn a reusable task on a dedicated worker. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/lib.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">spawn_from_reusable_on_dedicated</span></code>; the contract is documented in its rustdoc.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__spawn_ded_reu" title="real_arc_int_op__kyron_runtime__spawn_ded_reu">real_arc_int_op__kyron_runtime__spawn_ded_reu</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Interface Operation</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-5af03cea">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__jh_poll">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::JoinHandle (Future)</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/scheduler/join_handle.rs#L59">src/kyron/src/scheduler/join_handle.rs:59</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__jh_poll">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__jh_poll">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Await the completion and the result of a spawned task. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/scheduler/join_handle.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">Future</span> <span class="pre">for</span> <span class="pre">JoinHandle::poll</span></code>; the contract is documented in its rustdoc.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__jh_poll" title="real_arc_int_op__kyron_runtime__jh_poll">real_arc_int_op__kyron_runtime__jh_poll</a></span></span></div>
+</div>
+</td>
+<td class="footer" colspan="2"><div class="needs_footer line-block">
+<div class="line"><span><span class="needs_type_name"><span class="needs_data">Interface Operation</span></span></span></div>
+</div>
+</td>
+<td class="footer_right" colspan="2"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="need_container docutils container" id="SNCB-d67b7259">
+<div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int_op table" id="real_arc_int_op__kyron_runtime__jh_abort">
+<tbody>
+<tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
+<div class="line"><span><span class="needs_title"><span class="needs_data">kyron::JoinHandle::abort</span></span></span></div>
+</div>
+</td>
+<td class="head_center" colspan="2"><div class="needs_head line-block">
+<div class="line"><span><span class="needs_status"><span class="needs_label">status: </span><span class="needs_data">valid</span></span></span></div>
+<div class="line"><span><span class="needs_security"><span class="needs_label">security: </span><span class="needs_data">NO</span></span></span></div>
+<div class="line"><span><span class="needs_safety"><span class="needs_label">safety: </span><span class="needs_data">QM</span></span></span></div>
+</div>
+</td>
+<td class="head_right" colspan="2"><div class="needs_head_right line-block">
+<div class="line"><span><span class="needs needs_collapse" id="target__show__meta"><span class="needs collapsed"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-down-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg></span><span class="needs visible collapse_is_hidden"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-right-circle"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg></span></span></span></div>
+</div>
+</td>
+</tr>
+<tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
+<div class="line"><span><span><div class="line"><span class="needs_source_code_link"><span class="needs_label">source_code_link: </span><span class="needs_data"><a class="reference external" href="https://github.com/eclipse-score/kyron/blob/ee39649ef26eef0d71f5d0fb3b717f709a860c3b/src/kyron/src/scheduler/join_handle.rs#L42">src/kyron/src/scheduler/join_handle.rs:42</a></span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+</span></span></div>
+<div class="line"><span><div class="line">implemented by: <span class="implements"><span><a class="reference internal" href="#comp__kyron_runtime" title="real_arc_int_op__kyron_runtime__jh_abort">comp__kyron_runtime</a></span></span></div>
+<div class="line">included by: <span class="included_by"><span><a class="reference internal" href="#real_arc_int__kyron_runtime__runtime_api" title="real_arc_int_op__kyron_runtime__jh_abort">real_arc_int__kyron_runtime__runtime_api</a></span></span></div>
+</span></div>
+</div>
+</td>
+<td class="meta" colspan="3"></td>
+</tr>
+<tr class="content row-odd"><td class="content" colspan="6"><p>Abort a spawned task cooperatively. Defined in <code class="docutils literal notranslate"><span class="pre">src/kyron/src/scheduler/join_handle.rs</span></code> as <code class="docutils literal notranslate"><span class="pre">JoinHandle::abort</span></code>; the contract is documented in its rustdoc.</p></td>
+</tr>
+<tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
+<div class="line"><span><span class="needs-id"><a class="reference internal" href="#real_arc_int_op__kyron_runtime__jh_abort" title="real_arc_int_op__kyron_runtime__jh_abort">real_arc_int_op__kyron_runtime__jh_abort</a></span></span></div>
 </div>
 </td>
 <td class="footer" colspan="2"><div class="needs_footer line-block">
@@ -976,10 +1882,17 @@ and spawning tasks.</p></td>
 </div>
 </div>
 </section>
+<section id="interface-operations-without-code-link">
+<h2>Interface Operations Without Code Link<a class="headerlink" href="#interface-operations-without-code-link" title="Link to this heading">#</a></h2>
+<p>Every interface operation is linked to its implementation by a <code class="docutils literal notranslate"><span class="pre">req-Id</span></code> tag in the code. The
+table lists the operations whose tag is missing; it is empty when the architecture and the
+code are consistent.</p>
+<p class="needs_filter_warning" id="needtable-components/kyron_runtime/architecture/component_architecture-0">No needs passed the filters</p>
+</section>
 <section id="requirements-linked-to-component-architecture">
 <h2>Requirements Linked to Component Architecture<a class="headerlink" href="#requirements-linked-to-component-architecture" title="Link to this heading">#</a></h2>
-<div class="needstable_wrapper docutils container" id="needtable-components/kyron_runtime/architecture/component_architecture-0">
-<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-components/kyron_runtime/architecture/component_architecture-0-table_node">
+<div class="needstable_wrapper docutils container" id="needtable-components/kyron_runtime/architecture/component_architecture-1">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-components/kyron_runtime/architecture/component_architecture-1-table_node">
 <colgroup>
 <col style="width: 20.0%" />
 <col style="width: 60.0%" />
@@ -1073,6 +1986,7 @@ and spawning tasks.</p></td>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#static-architecture">Static Architecture</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interfaces">Interfaces</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interface-operations-without-code-link">Interface Operations Without Code Link</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#requirements-linked-to-component-architecture">Requirements Linked to Component Architecture</a></li>
 </ul>
   </nav></div>
