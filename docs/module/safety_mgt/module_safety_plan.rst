@@ -114,7 +114,8 @@ each deferred work product.
     to review.
   - :need:`wp__audit_report`: no functional safety audit is performed without an ASIL claim.
   - :need:`wp__module_safety_manual`: no safety-related use is supported. Integrators get the
-    QM assumptions of use (:need:`wp__requirements_comp_aou`).
+    QM assumptions of use (:need:`wp__requirements_comp_aou`). The safety manual is kept as a
+    template (:need:`doc__kyron_safety_manual`), like the security manual.
   - :need:`wp__sw_component_fmea` and :need:`wp__sw_component_dfa` (both components): safety
     analyses analyse safety requirements. QM components have none.
   - :need:`wp__sw_component_class` (both components): Kyron contains software developed
@@ -173,7 +174,7 @@ Module Work products List
    * - :need:`wp__module_safety_manual`
      - :need:`gd_temp__safety_manual`
      - :ndf:`copy('status', need_id='gd_temp__safety_manual')`
-     - tailored, see :ref:`kyron_safety_tailoring`
+     - :need:`doc__kyron_safety_manual` (template only), tailored, see :ref:`kyron_safety_tailoring`
 
    * - :need:`wp__verification_module_ver_report`
      - :need:`gd_temp__mod_ver_report`

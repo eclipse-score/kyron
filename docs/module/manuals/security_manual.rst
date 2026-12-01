@@ -25,5 +25,5 @@ Kyron Security Manual
 
 .. note::
 
-   Placeholder. This document only establishes the S-CORE process folder structure.
-   Its content follows in a later pull request.
+   Template. The module security manual is planned in :ref:`kyron_security_plan`; its content
+   follows in a later pull request.
