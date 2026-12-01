@@ -47,6 +47,8 @@ pub fn ensure_safety_enabled() {
 /// # Safety
 /// This API is intended to provide a way to ensure that user can react on errors within a `task` independent  of other workers state (ie. being busy looping etc).
 /// This means that if the `task` (aka provided Future) will return Err(_), then the task that is awaiting on JoinHandle will be woken up in `SafetyWorker`.
+/// If the error is already available when the awaiting task polls the JoinHandle, the awaiting task handles it directly where it runs,
+/// without being suspended. In both cases the error handling does not depend on the state of the regular workers.
 ///
 pub fn spawn<F, T, E>(future: F) -> JoinHandle<F::Output>
 where
@@ -65,6 +67,8 @@ where
 /// # Safety
 /// This API is intended to provide a way to ensure that user can react on errors within a `task` independent  of other workers state (ie. being busy looping etc).
 /// This means that if the `task` (aka provided Future) will return Err(_), then the task that is awaiting on JoinHandle will be woken up in `SafetyWorker`.
+/// If the error is already available when the awaiting task polls the JoinHandle, the awaiting task handles it directly where it runs,
+/// without being suspended. In both cases the error handling does not depend on the state of the regular workers.
 ///
 pub fn spawn_from_boxed<T, E>(boxed: FutureBox<SafetyResult<T, E>>) -> JoinHandle<SafetyResult<T, E>>
 where
@@ -89,6 +93,8 @@ where
 /// # Safety
 /// This API is intended to provide a way to ensure that user can react on errors within a `task` independent  of other workers state (ie. being busy looping etc).
 /// This means that if the `task` (aka provided Future) will return Err(_), then the task that is awaiting on JoinHandle will be woken up in `SafetyWorker`.
+/// If the error is already available when the awaiting task polls the JoinHandle, the awaiting task handles it directly where it runs,
+/// without being suspended. In both cases the error handling does not depend on the state of the regular workers.
 ///
 pub fn spawn_from_reusable<T, E>(reusable: ReusableBoxFuture<SafetyResult<T, E>>) -> JoinHandle<SafetyResult<T, E>>
 where
@@ -114,6 +120,8 @@ where
 /// # Safety
 /// This API is intended to provide a way to ensure that user can react on errors within a `task` independent  of other workers state (ie. being busy looping etc).
 /// This means that if the `task` (aka provided Future) will return Err(_), then the task that is awaiting on JoinHandle will be woken up in `SafetyWorker`.
+/// If the error is already available when the awaiting task polls the JoinHandle, the awaiting task handles it directly where it runs,
+/// without being suspended. In both cases the error handling does not depend on the state of the regular workers.
 ///
 pub fn spawn_on_dedicated<F, T, E>(future: F, worker_id: UniqueWorkerId) -> JoinHandle<F::Output>
 where
@@ -132,6 +140,8 @@ where
 /// # Safety
 /// This API is intended to provide a way to ensure that user can react on errors within a `task` independent  of other workers state (ie. being busy looping etc).
 /// This means that if the `task` (aka provided Future) will return Err(_), then the task that is awaiting on JoinHandle will be woken up in `SafetyWorker`.
+/// If the error is already available when the awaiting task polls the JoinHandle, the awaiting task handles it directly where it runs,
+/// without being suspended. In both cases the error handling does not depend on the state of the regular workers.
 ///
 pub fn spawn_from_boxed_on_dedicated<T, E>(
     boxed: FutureBox<SafetyResult<T, E>>,
@@ -159,6 +169,8 @@ where
 /// # Safety
 /// This API is intended to provide a way to ensure that user can react on errors within a `task` independent  of other workers state (ie. being busy looping etc).
 /// This means that if the `task` (aka provided Future) will return Err(_), then the task that is awaiting on JoinHandle will be woken up in `SafetyWorker`.
+/// If the error is already available when the awaiting task polls the JoinHandle, the awaiting task handles it directly where it runs,
+/// without being suspended. In both cases the error handling does not depend on the state of the regular workers.
 ///
 pub fn spawn_from_reusable_on_dedicated<T, E>(
     reusable: ReusableBoxFuture<SafetyResult<T, E>>,

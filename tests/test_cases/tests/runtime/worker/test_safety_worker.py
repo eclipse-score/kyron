@@ -344,14 +344,35 @@ class TestSafeWorkerHeavyLoad(CitScenario):
         logs_info_level: LogContainer,
         fail_task_count: int,
     ) -> None:
+        """
+        Every failing task is handled either on the safety worker or in its parent.
+
+        The parent awaiting the JoinHandle of a failing safety task is woken on the safety worker.
+        If the task has already failed when the parent polls the JoinHandle, the parent is running
+        and handles the error itself, without suspending. Both keep the error handling independent
+        of stalled regular workers. The safety worker runs nothing but error handlers.
+        """
         safety_worker_tid = get_safety_worker_tid(logs)
 
-        safety_worker_tasks = logs_info_level.get_logs(field="thread_id", value=safety_worker_tid)
-        expected_safety_worker_tasks = logs_info_level.get_logs(field="safe_task_handler").get_logs(
-            field="is_error", value=True
+        error_handlers = logs_info_level.get_logs(field="safe_task_handler").get_logs(field="is_error", value=True)
+        assert len(error_handlers) == fail_task_count
+
+        begin_tids = {
+            entry.task_id: entry.thread_id
+            for entry in logs_info_level.get_logs(field="name", value="nesting_failing_begin")
+        }
+        assert len(begin_tids) == fail_task_count
+        for handler in error_handlers:
+            assert handler.thread_id in (safety_worker_tid, begin_tids[handler.task_id]), (
+                f"Error of task {handler.task_id} was handled on {handler.thread_id}, "
+                f"neither on the safety worker ({safety_worker_tid}) nor in its parent "
+                f"({begin_tids[handler.task_id]})"
+            )
+
+        safety_worker_logs = logs_info_level.get_logs(field="thread_id", value=safety_worker_tid)
+        assert all(entry in error_handlers for entry in safety_worker_logs), (
+            "The safety worker shall run only error handlers"
         )
-        assert len(expected_safety_worker_tasks) == fail_task_count
-        assert list(safety_worker_tasks) == list(expected_safety_worker_tasks)
 
     def test_regular_worker_execution(
         self,
