@@ -10,7 +10,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
-load("@pip_score_venv_test//:requirements.bzl", "all_requirements")
+load("@pip_score_kyron_test//:requirements.bzl", "all_requirements")
 load("@rules_python//python:pip.bzl", "compile_pip_requirements")
 load("@score_tooling//python_basics:defs.bzl", "score_py_pytest", "score_virtualenv")
 
@@ -46,7 +46,6 @@ score_py_pytest(
         "--target-path=$(rootpath //tests/test_scenarios/rust:test_scenarios)",
     ],
     data = [
-        ":python_tc_venv",
         "//tests/test_scenarios/rust:test_scenarios",
     ],
     env = {
@@ -69,7 +68,6 @@ score_py_pytest(
         "--target-path=$(rootpath //tests/test_scenarios/rust:test_scenarios)",
     ],
     data = [
-        ":python_tc_venv",
         "//tests/test_scenarios/rust:test_scenarios",
     ],
     env = {
