@@ -10,7 +10,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
-name: cargo build, test, coverage and miri report
+name: cargo build, test, miri and loom
 
 on:
   push:
@@ -18,6 +18,11 @@ on:
   pull_request:
     branches: [main, development]
     types: [opened, ready_for_review, reopened, synchronize]
+  workflow_call:
+    outputs:
+      artifact-name:
+        description: Artifact with the Miri report.
+        value: ${{ jobs.cargo-checks.outputs.artifact-name }}
 
 env:
   CARGO_TERM_COLOR: always
@@ -25,13 +30,16 @@ env:
 
 jobs:
   cargo-checks:
-    #permissions for docs deployment
     permissions:
-      contents: write
-      pages: write
-      id-token: write
-    runs-on: ${{ vars.REPO_RUNNER_LABELS && fromJSON(vars.REPO_RUNNER_LABELS) || 'ubuntu-latest' }}
+      contents: read
+    runs-on: ${{ vars.REPO_RUNNER_LABELS && fromJSON(vars.REPO_RUNNER_LABELS) || 'ubuntu-24.04' }}
     timeout-minutes: 45 # minutes is the maximum allowed for a cold run
+    env:
+      ARTIFACT_NAME: ${{ github.event.repository.name }}_miri_report
+      # Miri and Loom are slow: skip them on draft pull requests only.
+      RUN_SLOW_CHECKS: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
+    outputs:
+      artifact-name: ${{ env.ARTIFACT_NAME }}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4.2.2
@@ -45,23 +53,15 @@ jobs:
       - name: Cargo build
         run: cargo build --verbose
 
-      # ---------- TARPAULIN(TEST + COVERAGE) ----------
-      - name: Run tests under coverage
-        # The stack size is set to 8MB considering additional stack usage of instrumented code and possible additional consumption due to newer version of toolchain.
-        run: RUST_MIN_STACK=8388608 cargo +nightly tarpaulin --skip-clean --out html --verbose --no-dead-code --engine llvm
-
-      - name: Upload coverage report
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ github.event.repository.name }}_coverage_report
-          path: |
-            tarpaulin-report.html
-            cobertura.xml
+      # ---------- TEST ----------
+      # Structural coverage is measured by the LLVM pipeline (rust_coverage.yml, coverage_report.yml).
+      - name: Cargo test
+        run: cargo test --workspace --verbose
 
       # ---------- MIRI ----------
       - name: Install nightly + miri (minimal profile)
         uses: actions-rs/toolchain@v1
-        if: github.event.pull_request.draft == false
+        if: env.RUN_SLOW_CHECKS == 'true'
         with:
           toolchain: nightly-2025-05-30
           profile: minimal
@@ -69,21 +69,21 @@ jobs:
           override: true
 
       - name: Prefetch crates for nightly
-        if: github.event.pull_request.draft == false
+        if: env.RUN_SLOW_CHECKS == 'true'
         run: cargo +nightly-2025-05-30 fetch --locked
 
       - name: Purge Miri artifacts
-        if: github.event.pull_request.draft == false
+        if: env.RUN_SLOW_CHECKS == 'true'
         run: |
           rm -rf target/miri
           rm -rf ~/.cache/miri
 
       - name: Prefetch and build dependencies for Miri
-        if: github.event.pull_request.draft == false
+        if: env.RUN_SLOW_CHECKS == 'true'
         run: cargo +nightly-2025-05-30 miri setup
 
       - name: Run Miri and save report
-        if: github.event.pull_request.draft == false
+        if: env.RUN_SLOW_CHECKS == 'true'
         env:
           CARGO_INCREMENTAL: "0" # turn off incremental
         run: |
@@ -95,9 +95,18 @@ jobs:
              --skip test_one_producer_one_stealer_mt_thread \
           2>&1 | tee miri_report.txt
 
+      - name: Upload Miri report
+        if: ${{ !cancelled() && env.RUN_SLOW_CHECKS == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.ARTIFACT_NAME }}
+          path: miri_report.txt
+          if-no-files-found: warn
+          retention-days: 10
+
       # ---------- LOOM ----------
       - name: Run Atomic tests with LOOM
-        if: github.event.pull_request.draft == false
+        if: env.RUN_SLOW_CHECKS == 'true'
         run: |
           set -o pipefail
           cargo xtask build:loom

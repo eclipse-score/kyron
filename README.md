@@ -95,10 +95,14 @@ bazel build //...
 
 ### Preparations
 
-Please follow
-[Where to obtain the QNX 8.0 SDP](https://github.com/eclipse-score/toolchains_qnx?tab=readme-ov-file#where-to-obtain-the-qnx-80-sdp)
-to get access to QNX8 and how to setup QNX8 for `S-CORE`. In above link You will also find an
-instructions how to replace SDP in case You need to use other one (ie HW specific).
+Kyron builds for QNX 8 with the QNX SDP 8.0.5 package of `score_bazel_cpp_toolchains`. You need:
+
+- a GitHub token with read access to `eclipse-score/qnx_sdp_pkg` for the SDP download, in
+  `SCORE_GITHUB_TOKEN`, `GITHUB_TOKEN` or `GH_TOKEN`, or as a `github.com` entry in `~/.netrc`
+  ([Authenticate QNX package downloads](https://github.com/eclipse-score/bazel_cpp_toolchains/blob/main/docs/consumers/qnx_authentication.md));
+- a QNX license at `/opt/score_qnx/license/licenses`
+  ([Integrate a QNX toolchain](https://github.com/eclipse-score/bazel_cpp_toolchains/blob/main/docs/consumers/qnx_integration.md),
+  which also describes how to use your own SDP).
 
 ### Building
 

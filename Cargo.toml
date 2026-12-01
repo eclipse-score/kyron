@@ -43,19 +43,19 @@ logging_tracing = { path = "src/logging_tracing", default-features = false }
 xtask = { path = "src/xtask" }
 
 
-iceoryx2 = { git = "https://github.com/eclipse-iceoryx/iceoryx2.git", rev = "d3d1c9a727d3dc405733081923be5dba8213d6d8", default-features = false }
-iceoryx2-cal = { git = "https://github.com/eclipse-iceoryx/iceoryx2.git", rev = "d3d1c9a727d3dc405733081923be5dba8213d6d8" }
-iceoryx2-bb-container = { git = "https://github.com/eclipse-iceoryx/iceoryx2.git", rev = "d3d1c9a727d3dc405733081923be5dba8213d6d8" }
-iceoryx2-bb-derive-macros = { git = "https://github.com/eclipse-iceoryx/iceoryx2.git", rev = "d3d1c9a727d3dc405733081923be5dba8213d6d8" }
-iceoryx2-bb-elementary = { git = "https://github.com/eclipse-iceoryx/iceoryx2.git", rev = "d3d1c9a727d3dc405733081923be5dba8213d6d8" }
-iceoryx2-bb-elementary-traits = { git = "https://github.com/eclipse-iceoryx/iceoryx2.git", rev = "d3d1c9a727d3dc405733081923be5dba8213d6d8" }
-iceoryx2-bb-lock-free = { git = "https://github.com/eclipse-iceoryx/iceoryx2.git", rev = "d3d1c9a727d3dc405733081923be5dba8213d6d8" }
-iceoryx2-bb-memory = { git = "https://github.com/eclipse-iceoryx/iceoryx2.git", rev = "d3d1c9a727d3dc405733081923be5dba8213d6d8" }
-iceoryx2-bb-posix = { git = "https://github.com/eclipse-iceoryx/iceoryx2.git", rev = "d3d1c9a727d3dc405733081923be5dba8213d6d8" }
-iceoryx2-bb-system-types = { git = "https://github.com/eclipse-iceoryx/iceoryx2.git", rev = "d3d1c9a727d3dc405733081923be5dba8213d6d8" }
-iceoryx2-bb-testing = { git = "https://github.com/eclipse-iceoryx/iceoryx2.git", rev = "d3d1c9a727d3dc405733081923be5dba8213d6d8" }
-iceoryx2-bb-threadsafe = { git = "https://github.com/eclipse-iceoryx/iceoryx2.git", rev = "d3d1c9a727d3dc405733081923be5dba8213d6d8" }
-iceoryx2-pal-concurrency-sync = { git = "https://github.com/eclipse-iceoryx/iceoryx2.git", rev = "d3d1c9a727d3dc405733081923be5dba8213d6d8" }
+iceoryx2 = { git = "https://github.com/qorix-group/iceoryx2.git", rev = "9f5622f554de48a7a296e1a5a71200b01e35a502", package = "iceoryx2-qnx8", default-features = false }
+iceoryx2-cal = { git = "https://github.com/qorix-group/iceoryx2.git", rev = "9f5622f554de48a7a296e1a5a71200b01e35a502", package = "iceoryx2-cal-qnx8" }
+iceoryx2-bb-container = { git = "https://github.com/qorix-group/iceoryx2.git", rev = "9f5622f554de48a7a296e1a5a71200b01e35a502", package = "iceoryx2-bb-container-qnx8" }
+iceoryx2-bb-derive-macros = { git = "https://github.com/qorix-group/iceoryx2.git", rev = "9f5622f554de48a7a296e1a5a71200b01e35a502", package = "iceoryx2-bb-derive-macros-qnx8" }
+iceoryx2-bb-elementary = { git = "https://github.com/qorix-group/iceoryx2.git", rev = "9f5622f554de48a7a296e1a5a71200b01e35a502", package = "iceoryx2-bb-elementary-qnx8" }
+iceoryx2-bb-elementary-traits = { git = "https://github.com/qorix-group/iceoryx2.git", rev = "9f5622f554de48a7a296e1a5a71200b01e35a502", package = "iceoryx2-bb-elementary-traits-qnx8" }
+iceoryx2-bb-lock-free = { git = "https://github.com/qorix-group/iceoryx2.git", rev = "9f5622f554de48a7a296e1a5a71200b01e35a502", package = "iceoryx2-bb-lock-free-qnx8" }
+iceoryx2-bb-memory = { git = "https://github.com/qorix-group/iceoryx2.git", rev = "9f5622f554de48a7a296e1a5a71200b01e35a502", package = "iceoryx2-bb-memory-qnx8" }
+iceoryx2-bb-posix = { git = "https://github.com/qorix-group/iceoryx2.git", rev = "9f5622f554de48a7a296e1a5a71200b01e35a502", package = "iceoryx2-bb-posix-qnx8" }
+iceoryx2-bb-system-types = { git = "https://github.com/qorix-group/iceoryx2.git", rev = "9f5622f554de48a7a296e1a5a71200b01e35a502", package = "iceoryx2-bb-system-types-qnx8" }
+iceoryx2-bb-testing = { git = "https://github.com/qorix-group/iceoryx2.git", rev = "9f5622f554de48a7a296e1a5a71200b01e35a502", package = "iceoryx2-bb-testing-qnx8" }
+iceoryx2-bb-threadsafe = { git = "https://github.com/qorix-group/iceoryx2.git", rev = "9f5622f554de48a7a296e1a5a71200b01e35a502", package = "iceoryx2-bb-threadsafe-qnx8" }
+iceoryx2-pal-concurrency-sync = { git = "https://github.com/qorix-group/iceoryx2.git", rev = "9f5622f554de48a7a296e1a5a71200b01e35a502", package = "iceoryx2-pal-concurrency-sync-qnx8" }
 libc = "0.2.171"
 tracing = "0.1.41"
 log = "0.4.28"

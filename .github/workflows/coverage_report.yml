@@ -1,0 +1,71 @@
+# *******************************************************************************
+# Copyright (c) 2026 Contributors to the Eclipse Foundation
+#
+# See the NOTICE file(s) distributed with this work for additional
+# information regarding copyright ownership.
+#
+# This program and the accompanying materials are made available under the
+# terms of the Apache License Version 2.0 which is available at
+# https://www.apache.org/licenses/LICENSE-2.0
+#
+# SPDX-License-Identifier: Apache-2.0
+# *******************************************************************************
+
+# Coverage archive for the documentation (verification report) and the release.
+# The pull request gate stays in rust_coverage.yml.
+name: Coverage Report
+
+on:
+  workflow_call:
+    outputs:
+      artifact-name:
+        description: Artifact with the coverage archive (LCOV coverage_report.dat at its root, HTML, justifications).
+        value: ${{ jobs.coverage-report.outputs.artifact-name }}
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coverage-report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      ARTIFACT_NAME: ${{ github.event.repository.name }}_coverage_report
+    outputs:
+      artifact-name: ${{ env.ARTIFACT_NAME }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Bazel with shared caching
+        uses: eclipse-score/cicd-actions/setup-bazel-cache@d8f1ca7808fe21b755ef3277d3581a1d57dec15f # setup-bazel-cache/v0.2.0
+        with:
+          disk-cache-key: ${{ github.job }}
+
+      # Needs bazel on PATH: the action resolves `bazel info install_base`.
+      - name: Unblock user namespaces for the Linux sandbox
+        uses: eclipse-score/cicd-actions/unblock-user-namespace-for-linux-sandbox@200452cc1decd28b69bf2c3ccc56b5a06e529522 # main (2026-11-25)
+
+      - name: Run Bazel coverage (LLVM)
+        run: bazel coverage --lockfile_mode=error --config=llvm_cov --build_tests_only //src/...
+
+      - name: Generate coverage archive
+        env:
+          # Report only; the gate is rust_coverage.yml.
+          COVERAGE_THRESHOLD: "0"
+        run: |
+          set -euo pipefail
+          bazel run --lockfile_mode=error @score_coverage//:generate_coverage_html -- \
+            --yaml tools/coverage/coverage_justifications.yaml \
+            --testlogs-subdir src \
+            --archive-dir coverage_artifact
+
+      # upload-artifact zips its input itself, so --archive-dir assembles an unzipped tree.
+      - name: Upload coverage archive
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.ARTIFACT_NAME }}
+          path: coverage_artifact/
+          include-hidden-files: true
+          retention-days: 10

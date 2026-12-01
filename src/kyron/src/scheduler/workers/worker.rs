@@ -276,7 +276,7 @@ impl WorkerInner {
     fn next_task(&mut self) -> (Option<TaskRef>, bool) {
         let mut should_notify = false;
         //TODO: Remove hardcoded values into global config
-        if self.next_task_tick % 16 == 0 {
+        if self.next_task_tick.is_multiple_of(16) {
             // It's time to check if we have work in global queue
             should_notify = self.try_take_global_work_internal() > 0; //TODO(https://github.com/qorix-group/inc_orchestrator_internal/issues/153) - try semantic missing
         }

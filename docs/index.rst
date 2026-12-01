@@ -12,30 +12,65 @@
    # SPDX-License-Identifier: Apache-2.0
    # *******************************************************************************
 
-Kyron
-=============================
+.. _kyron_documentation:
 
-This documentation describes the **Kyron** - the functional safety async runtime for Rust
+Kyron
+=====
+
+This documentation describes **Kyron**, an async runtime for Rust designed for functional
+safety.
 
 .. contents:: Table of Contents
    :depth: 2
    :local:
 
+.. toctree::
+   :maxdepth: 1
+   :hidden:
+
+   module/index
+   components/index
+   verification_report/module_verification_report
+
 Overview
 --------
 
-This repository provides a standardized setup for projects using **C++** or **Rust** and **Bazel** as a build system.
-It integrates best practices for build, test, CI/CD and documentation.
+Kyron is an ``async/await`` runtime for Rust, built with Bazel and Cargo. Its configurable
+execution engines give fine-grained control over scheduling, thread management and
+workload isolation.
 
-Requirements
-------------
+Module Documentation
+--------------------
 
-- TODO add linkage once it works
+The module view, the manuals, the release note and the safety and security management
+documents are described in :ref:`kyron_module`.
+
+.. needtable::
+   :filter: docname is not None and docname.startswith("module/")
+   :style: table
+   :types: document
+   :columns: title;id;safety;security;status
+   :colwidths: 25,35,15,15,15
+   :sort: title
+
+Component Documentation
+-----------------------
+
+Requirements, architecture, detailed design and the safety and security analyses are
+documented per component in :ref:`kyron_components`.
+
+.. needtable::
+   :filter: docname is not None and docname.startswith("components/")
+   :style: table
+   :types: document
+   :columns: title;id;safety;security;status
+   :colwidths: 25,35,15,15,15
+   :sort: title
 
 Quick Start
 -----------
 
-To build the module for host platform:
+To build the module for the host platform:
 
 .. code-block:: bash
 
@@ -47,7 +82,13 @@ To build the module for QNX8:
 
    ./scripts/build_qnx8.sh
 
-To run component tests:
+To run the unit tests:
+
+.. code-block:: bash
+
+   bazel test //:unit_tests
+
+To run the component integration tests:
 
 .. code-block:: bash
 

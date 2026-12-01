@@ -101,9 +101,9 @@ checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
 
 [[package]]
 name = "bytes"
-version = "1.11.0"
+version = "1.12.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b35204fbdc0b3f4446b89fc1ac2cf84a8a68971995d0bf2e925ec7cd960f9cb3"
+checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 
 [[package]]
 name = "cc"
@@ -304,12 +304,9 @@ dependencies = [
 
 [[package]]
 name = "deranged"
-version = "0.5.5"
+version = "0.5.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ececcb659e7ba858fb4f10388c250a7252eb0a27373f1a72b8748afdd248e587"
-dependencies = [
- "powerfmt",
-]
+checksum = "9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e"
 
 [[package]]
 name = "either"
@@ -552,191 +549,169 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
-name = "iceoryx2"
+name = "iceoryx2-bb-container-qnx8"
 version = "0.7.0"
-source = "git+https://github.com/eclipse-iceoryx/iceoryx2.git?rev=d3d1c9a727d3dc405733081923be5dba8213d6d8#d3d1c9a727d3dc405733081923be5dba8213d6d8"
+source = "git+https://github.com/qorix-group/iceoryx2.git?rev=9f5622f554de48a7a296e1a5a71200b01e35a502#9f5622f554de48a7a296e1a5a71200b01e35a502"
 dependencies = [
- "iceoryx2-bb-container",
- "iceoryx2-bb-derive-macros",
- "iceoryx2-bb-elementary",
- "iceoryx2-bb-elementary-traits",
- "iceoryx2-bb-lock-free",
- "iceoryx2-bb-log",
- "iceoryx2-bb-memory",
- "iceoryx2-bb-posix",
- "iceoryx2-bb-system-types",
- "iceoryx2-cal",
- "iceoryx2-pal-concurrency-sync",
- "iceoryx2-pal-configuration",
- "serde",
- "tiny-fn",
- "toml",
-]
-
-[[package]]
-name = "iceoryx2-bb-container"
-version = "0.7.0"
-source = "git+https://github.com/eclipse-iceoryx/iceoryx2.git?rev=d3d1c9a727d3dc405733081923be5dba8213d6d8#d3d1c9a727d3dc405733081923be5dba8213d6d8"
-dependencies = [
- "iceoryx2-bb-derive-macros",
- "iceoryx2-bb-elementary",
- "iceoryx2-bb-elementary-traits",
- "iceoryx2-bb-log",
- "iceoryx2-pal-concurrency-sync",
+ "iceoryx2-bb-derive-macros-qnx8",
+ "iceoryx2-bb-elementary-qnx8",
+ "iceoryx2-bb-elementary-traits-qnx8",
+ "iceoryx2-bb-log-qnx8",
+ "iceoryx2-pal-concurrency-sync-qnx8",
  "serde",
 ]
 
 [[package]]
-name = "iceoryx2-bb-derive-macros"
+name = "iceoryx2-bb-derive-macros-qnx8"
 version = "0.7.0"
-source = "git+https://github.com/eclipse-iceoryx/iceoryx2.git?rev=d3d1c9a727d3dc405733081923be5dba8213d6d8#d3d1c9a727d3dc405733081923be5dba8213d6d8"
+source = "git+https://github.com/qorix-group/iceoryx2.git?rev=9f5622f554de48a7a296e1a5a71200b01e35a502#9f5622f554de48a7a296e1a5a71200b01e35a502"
 dependencies = [
- "iceoryx2-bb-elementary",
- "iceoryx2-bb-elementary-traits",
+ "iceoryx2-bb-elementary-qnx8",
+ "iceoryx2-bb-elementary-traits-qnx8",
  "proc-macro2",
  "quote",
  "syn",
 ]
 
 [[package]]
-name = "iceoryx2-bb-elementary"
+name = "iceoryx2-bb-elementary-qnx8"
 version = "0.7.0"
-source = "git+https://github.com/eclipse-iceoryx/iceoryx2.git?rev=d3d1c9a727d3dc405733081923be5dba8213d6d8#d3d1c9a727d3dc405733081923be5dba8213d6d8"
+source = "git+https://github.com/qorix-group/iceoryx2.git?rev=9f5622f554de48a7a296e1a5a71200b01e35a502#9f5622f554de48a7a296e1a5a71200b01e35a502"
 dependencies = [
- "iceoryx2-bb-elementary-traits",
- "iceoryx2-pal-concurrency-sync",
+ "iceoryx2-bb-elementary-traits-qnx8",
+ "iceoryx2-pal-concurrency-sync-qnx8",
 ]
 
 [[package]]
-name = "iceoryx2-bb-elementary-traits"
+name = "iceoryx2-bb-elementary-traits-qnx8"
 version = "0.7.0"
-source = "git+https://github.com/eclipse-iceoryx/iceoryx2.git?rev=d3d1c9a727d3dc405733081923be5dba8213d6d8#d3d1c9a727d3dc405733081923be5dba8213d6d8"
+source = "git+https://github.com/qorix-group/iceoryx2.git?rev=9f5622f554de48a7a296e1a5a71200b01e35a502#9f5622f554de48a7a296e1a5a71200b01e35a502"
 dependencies = [
- "iceoryx2-pal-concurrency-sync",
+ "iceoryx2-pal-concurrency-sync-qnx8",
 ]
 
 [[package]]
-name = "iceoryx2-bb-linux"
+name = "iceoryx2-bb-linux-qnx8"
 version = "0.7.0"
-source = "git+https://github.com/eclipse-iceoryx/iceoryx2.git?rev=d3d1c9a727d3dc405733081923be5dba8213d6d8#d3d1c9a727d3dc405733081923be5dba8213d6d8"
+source = "git+https://github.com/qorix-group/iceoryx2.git?rev=9f5622f554de48a7a296e1a5a71200b01e35a502#9f5622f554de48a7a296e1a5a71200b01e35a502"
 dependencies = [
- "iceoryx2-bb-container",
- "iceoryx2-bb-log",
- "iceoryx2-bb-posix",
- "iceoryx2-bb-system-types",
- "iceoryx2-pal-concurrency-sync",
- "iceoryx2-pal-os-api",
- "iceoryx2-pal-posix",
+ "iceoryx2-bb-container-qnx8",
+ "iceoryx2-bb-log-qnx8",
+ "iceoryx2-bb-posix-qnx8",
+ "iceoryx2-bb-system-types-qnx8",
+ "iceoryx2-pal-concurrency-sync-qnx8",
+ "iceoryx2-pal-os-api-qnx8",
+ "iceoryx2-pal-posix-qnx8",
 ]
 
 [[package]]
-name = "iceoryx2-bb-lock-free"
+name = "iceoryx2-bb-lock-free-qnx8"
 version = "0.7.0"
-source = "git+https://github.com/eclipse-iceoryx/iceoryx2.git?rev=d3d1c9a727d3dc405733081923be5dba8213d6d8#d3d1c9a727d3dc405733081923be5dba8213d6d8"
+source = "git+https://github.com/qorix-group/iceoryx2.git?rev=9f5622f554de48a7a296e1a5a71200b01e35a502#9f5622f554de48a7a296e1a5a71200b01e35a502"
 dependencies = [
- "iceoryx2-bb-elementary",
- "iceoryx2-bb-elementary-traits",
- "iceoryx2-bb-log",
- "iceoryx2-pal-concurrency-sync",
+ "iceoryx2-bb-elementary-qnx8",
+ "iceoryx2-bb-elementary-traits-qnx8",
+ "iceoryx2-bb-log-qnx8",
+ "iceoryx2-pal-concurrency-sync-qnx8",
 ]
 
 [[package]]
-name = "iceoryx2-bb-log"
+name = "iceoryx2-bb-log-qnx8"
 version = "0.7.0"
-source = "git+https://github.com/eclipse-iceoryx/iceoryx2.git?rev=d3d1c9a727d3dc405733081923be5dba8213d6d8#d3d1c9a727d3dc405733081923be5dba8213d6d8"
+source = "git+https://github.com/qorix-group/iceoryx2.git?rev=9f5622f554de48a7a296e1a5a71200b01e35a502#9f5622f554de48a7a296e1a5a71200b01e35a502"
 dependencies = [
- "iceoryx2-pal-concurrency-sync",
+ "iceoryx2-pal-concurrency-sync-qnx8",
  "log",
  "tracing",
 ]
 
 [[package]]
-name = "iceoryx2-bb-memory"
+name = "iceoryx2-bb-memory-qnx8"
 version = "0.7.0"
-source = "git+https://github.com/eclipse-iceoryx/iceoryx2.git?rev=d3d1c9a727d3dc405733081923be5dba8213d6d8#d3d1c9a727d3dc405733081923be5dba8213d6d8"
+source = "git+https://github.com/qorix-group/iceoryx2.git?rev=9f5622f554de48a7a296e1a5a71200b01e35a502#9f5622f554de48a7a296e1a5a71200b01e35a502"
 dependencies = [
- "iceoryx2-bb-elementary",
- "iceoryx2-bb-elementary-traits",
- "iceoryx2-bb-lock-free",
- "iceoryx2-bb-log",
- "iceoryx2-bb-posix",
- "iceoryx2-pal-concurrency-sync",
+ "iceoryx2-bb-elementary-qnx8",
+ "iceoryx2-bb-elementary-traits-qnx8",
+ "iceoryx2-bb-lock-free-qnx8",
+ "iceoryx2-bb-log-qnx8",
+ "iceoryx2-bb-posix-qnx8",
+ "iceoryx2-pal-concurrency-sync-qnx8",
 ]
 
 [[package]]
-name = "iceoryx2-bb-posix"
+name = "iceoryx2-bb-posix-qnx8"
 version = "0.7.0"
-source = "git+https://github.com/eclipse-iceoryx/iceoryx2.git?rev=d3d1c9a727d3dc405733081923be5dba8213d6d8#d3d1c9a727d3dc405733081923be5dba8213d6d8"
+source = "git+https://github.com/qorix-group/iceoryx2.git?rev=9f5622f554de48a7a296e1a5a71200b01e35a502#9f5622f554de48a7a296e1a5a71200b01e35a502"
 dependencies = [
  "enum-iterator",
- "iceoryx2-bb-container",
- "iceoryx2-bb-derive-macros",
- "iceoryx2-bb-elementary",
- "iceoryx2-bb-elementary-traits",
- "iceoryx2-bb-log",
- "iceoryx2-bb-system-types",
- "iceoryx2-pal-concurrency-sync",
- "iceoryx2-pal-configuration",
- "iceoryx2-pal-posix",
+ "iceoryx2-bb-container-qnx8",
+ "iceoryx2-bb-derive-macros-qnx8",
+ "iceoryx2-bb-elementary-qnx8",
+ "iceoryx2-bb-elementary-traits-qnx8",
+ "iceoryx2-bb-log-qnx8",
+ "iceoryx2-bb-system-types-qnx8",
+ "iceoryx2-pal-concurrency-sync-qnx8",
+ "iceoryx2-pal-configuration-qnx8",
+ "iceoryx2-pal-posix-qnx8",
  "lazy_static",
  "serde",
  "tiny-fn",
 ]
 
 [[package]]
-name = "iceoryx2-bb-system-types"
+name = "iceoryx2-bb-system-types-qnx8"
 version = "0.7.0"
-source = "git+https://github.com/eclipse-iceoryx/iceoryx2.git?rev=d3d1c9a727d3dc405733081923be5dba8213d6d8#d3d1c9a727d3dc405733081923be5dba8213d6d8"
+source = "git+https://github.com/qorix-group/iceoryx2.git?rev=9f5622f554de48a7a296e1a5a71200b01e35a502#9f5622f554de48a7a296e1a5a71200b01e35a502"
 dependencies = [
- "iceoryx2-bb-container",
- "iceoryx2-bb-derive-macros",
- "iceoryx2-bb-elementary",
- "iceoryx2-bb-elementary-traits",
- "iceoryx2-bb-log",
- "iceoryx2-pal-configuration",
- "iceoryx2-pal-posix",
+ "iceoryx2-bb-container-qnx8",
+ "iceoryx2-bb-derive-macros-qnx8",
+ "iceoryx2-bb-elementary-qnx8",
+ "iceoryx2-bb-elementary-traits-qnx8",
+ "iceoryx2-bb-log-qnx8",
+ "iceoryx2-pal-configuration-qnx8",
+ "iceoryx2-pal-posix-qnx8",
  "serde",
 ]
 
 [[package]]
-name = "iceoryx2-bb-testing"
+name = "iceoryx2-bb-testing-qnx8"
 version = "0.7.0"
-source = "git+https://github.com/eclipse-iceoryx/iceoryx2.git?rev=d3d1c9a727d3dc405733081923be5dba8213d6d8#d3d1c9a727d3dc405733081923be5dba8213d6d8"
+source = "git+https://github.com/qorix-group/iceoryx2.git?rev=9f5622f554de48a7a296e1a5a71200b01e35a502#9f5622f554de48a7a296e1a5a71200b01e35a502"
 dependencies = [
- "iceoryx2-bb-elementary-traits",
- "iceoryx2-pal-configuration",
- "iceoryx2-pal-testing",
+ "iceoryx2-bb-elementary-traits-qnx8",
+ "iceoryx2-pal-configuration-qnx8",
+ "iceoryx2-pal-testing-qnx8",
 ]
 
 [[package]]
-name = "iceoryx2-bb-threadsafe"
+name = "iceoryx2-bb-threadsafe-qnx8"
 version = "0.7.0"
-source = "git+https://github.com/eclipse-iceoryx/iceoryx2.git?rev=d3d1c9a727d3dc405733081923be5dba8213d6d8#d3d1c9a727d3dc405733081923be5dba8213d6d8"
+source = "git+https://github.com/qorix-group/iceoryx2.git?rev=9f5622f554de48a7a296e1a5a71200b01e35a502#9f5622f554de48a7a296e1a5a71200b01e35a502"
 dependencies = [
- "iceoryx2-bb-container",
- "iceoryx2-bb-elementary",
- "iceoryx2-bb-elementary-traits",
- "iceoryx2-bb-log",
- "iceoryx2-bb-posix",
+ "iceoryx2-bb-container-qnx8",
+ "iceoryx2-bb-elementary-qnx8",
+ "iceoryx2-bb-elementary-traits-qnx8",
+ "iceoryx2-bb-log-qnx8",
+ "iceoryx2-bb-posix-qnx8",
 ]
 
 [[package]]
-name = "iceoryx2-cal"
+name = "iceoryx2-cal-qnx8"
 version = "0.7.0"
-source = "git+https://github.com/eclipse-iceoryx/iceoryx2.git?rev=d3d1c9a727d3dc405733081923be5dba8213d6d8#d3d1c9a727d3dc405733081923be5dba8213d6d8"
+source = "git+https://github.com/qorix-group/iceoryx2.git?rev=9f5622f554de48a7a296e1a5a71200b01e35a502#9f5622f554de48a7a296e1a5a71200b01e35a502"
 dependencies = [
  "cdr",
- "iceoryx2-bb-container",
- "iceoryx2-bb-derive-macros",
- "iceoryx2-bb-elementary",
- "iceoryx2-bb-elementary-traits",
- "iceoryx2-bb-linux",
- "iceoryx2-bb-lock-free",
- "iceoryx2-bb-log",
- "iceoryx2-bb-memory",
- "iceoryx2-bb-posix",
- "iceoryx2-bb-system-types",
- "iceoryx2-pal-concurrency-sync",
+ "iceoryx2-bb-container-qnx8",
+ "iceoryx2-bb-derive-macros-qnx8",
+ "iceoryx2-bb-elementary-qnx8",
+ "iceoryx2-bb-elementary-traits-qnx8",
+ "iceoryx2-bb-linux-qnx8",
+ "iceoryx2-bb-lock-free-qnx8",
+ "iceoryx2-bb-log-qnx8",
+ "iceoryx2-bb-memory-qnx8",
+ "iceoryx2-bb-posix-qnx8",
+ "iceoryx2-bb-system-types-qnx8",
+ "iceoryx2-pal-concurrency-sync-qnx8",
  "once_cell",
  "postcard",
  "serde",
@@ -746,44 +721,66 @@ dependencies = [
 ]
 
 [[package]]
-name = "iceoryx2-pal-concurrency-sync"
+name = "iceoryx2-pal-concurrency-sync-qnx8"
 version = "0.7.0"
-source = "git+https://github.com/eclipse-iceoryx/iceoryx2.git?rev=d3d1c9a727d3dc405733081923be5dba8213d6d8#d3d1c9a727d3dc405733081923be5dba8213d6d8"
+source = "git+https://github.com/qorix-group/iceoryx2.git?rev=9f5622f554de48a7a296e1a5a71200b01e35a502#9f5622f554de48a7a296e1a5a71200b01e35a502"
 
 [[package]]
-name = "iceoryx2-pal-configuration"
+name = "iceoryx2-pal-configuration-qnx8"
 version = "0.7.0"
-source = "git+https://github.com/eclipse-iceoryx/iceoryx2.git?rev=d3d1c9a727d3dc405733081923be5dba8213d6d8#d3d1c9a727d3dc405733081923be5dba8213d6d8"
+source = "git+https://github.com/qorix-group/iceoryx2.git?rev=9f5622f554de48a7a296e1a5a71200b01e35a502#9f5622f554de48a7a296e1a5a71200b01e35a502"
 
 [[package]]
-name = "iceoryx2-pal-os-api"
+name = "iceoryx2-pal-os-api-qnx8"
 version = "0.7.0"
-source = "git+https://github.com/eclipse-iceoryx/iceoryx2.git?rev=d3d1c9a727d3dc405733081923be5dba8213d6d8#d3d1c9a727d3dc405733081923be5dba8213d6d8"
+source = "git+https://github.com/qorix-group/iceoryx2.git?rev=9f5622f554de48a7a296e1a5a71200b01e35a502#9f5622f554de48a7a296e1a5a71200b01e35a502"
 dependencies = [
  "bindgen",
  "cc",
- "iceoryx2-pal-posix",
+ "iceoryx2-pal-posix-qnx8",
 ]
 
 [[package]]
-name = "iceoryx2-pal-posix"
+name = "iceoryx2-pal-posix-qnx8"
 version = "0.7.0"
-source = "git+https://github.com/eclipse-iceoryx/iceoryx2.git?rev=d3d1c9a727d3dc405733081923be5dba8213d6d8#d3d1c9a727d3dc405733081923be5dba8213d6d8"
+source = "git+https://github.com/qorix-group/iceoryx2.git?rev=9f5622f554de48a7a296e1a5a71200b01e35a502#9f5622f554de48a7a296e1a5a71200b01e35a502"
 dependencies = [
  "bindgen",
  "cc",
- "iceoryx2-pal-concurrency-sync",
- "iceoryx2-pal-configuration",
+ "iceoryx2-pal-concurrency-sync-qnx8",
+ "iceoryx2-pal-configuration-qnx8",
  "lazy_static",
  "windows-sys 0.48.0",
 ]
 
 [[package]]
-name = "iceoryx2-pal-testing"
+name = "iceoryx2-pal-testing-qnx8"
 version = "0.7.0"
-source = "git+https://github.com/eclipse-iceoryx/iceoryx2.git?rev=d3d1c9a727d3dc405733081923be5dba8213d6d8#d3d1c9a727d3dc405733081923be5dba8213d6d8"
+source = "git+https://github.com/qorix-group/iceoryx2.git?rev=9f5622f554de48a7a296e1a5a71200b01e35a502#9f5622f554de48a7a296e1a5a71200b01e35a502"
 dependencies = [
- "iceoryx2-pal-configuration",
+ "iceoryx2-pal-configuration-qnx8",
+]
+
+[[package]]
+name = "iceoryx2-qnx8"
+version = "0.7.0"
+source = "git+https://github.com/qorix-group/iceoryx2.git?rev=9f5622f554de48a7a296e1a5a71200b01e35a502#9f5622f554de48a7a296e1a5a71200b01e35a502"
+dependencies = [
+ "iceoryx2-bb-container-qnx8",
+ "iceoryx2-bb-derive-macros-qnx8",
+ "iceoryx2-bb-elementary-qnx8",
+ "iceoryx2-bb-elementary-traits-qnx8",
+ "iceoryx2-bb-lock-free-qnx8",
+ "iceoryx2-bb-log-qnx8",
+ "iceoryx2-bb-memory-qnx8",
+ "iceoryx2-bb-posix-qnx8",
+ "iceoryx2-bb-system-types-qnx8",
+ "iceoryx2-cal-qnx8",
+ "iceoryx2-pal-concurrency-sync-qnx8",
+ "iceoryx2-pal-configuration-qnx8",
+ "serde",
+ "tiny-fn",
+ "toml",
 ]
 
 [[package]]
@@ -864,8 +861,8 @@ dependencies = [
 name = "kyron"
 version = "0.0.4"
 dependencies = [
- "iceoryx2",
- "iceoryx2-cal",
+ "iceoryx2-cal-qnx8",
+ "iceoryx2-qnx8",
  "kyron-foundation",
  "kyron-macros",
  "kyron-testing",
@@ -879,17 +876,17 @@ dependencies = [
 name = "kyron-foundation"
 version = "0.0.4"
 dependencies = [
- "iceoryx2-bb-container",
- "iceoryx2-bb-derive-macros",
- "iceoryx2-bb-elementary",
- "iceoryx2-bb-elementary-traits",
- "iceoryx2-bb-lock-free",
- "iceoryx2-bb-memory",
- "iceoryx2-bb-posix",
- "iceoryx2-bb-system-types",
- "iceoryx2-bb-testing",
- "iceoryx2-bb-threadsafe",
- "iceoryx2-pal-concurrency-sync",
+ "iceoryx2-bb-container-qnx8",
+ "iceoryx2-bb-derive-macros-qnx8",
+ "iceoryx2-bb-elementary-qnx8",
+ "iceoryx2-bb-elementary-traits-qnx8",
+ "iceoryx2-bb-lock-free-qnx8",
+ "iceoryx2-bb-memory-qnx8",
+ "iceoryx2-bb-posix-qnx8",
+ "iceoryx2-bb-system-types-qnx8",
+ "iceoryx2-bb-testing-qnx8",
+ "iceoryx2-bb-threadsafe-qnx8",
+ "iceoryx2-pal-concurrency-sync-qnx8",
  "kyron-testing",
  "log",
  "loom",
@@ -977,7 +974,7 @@ name = "logging_tracing"
 version = "0.0.4"
 dependencies = [
  "env_logger",
- "iceoryx2",
+ "iceoryx2-qnx8",
  "kyron-foundation",
  "tracing",
  "tracing-appender",
@@ -1061,9 +1058,9 @@ dependencies = [
 
 [[package]]
 name = "num-conv"
-version = "0.1.0"
+version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "51d515d32fb182ee37cda2ccdcb92950d6a3c2893aa280e540671c2cd0f3b1d9"
+checksum = "521739c6d2bac4aa25192232afe6841231376b2b26d4d9fae5ecf8ca5772e441"
 
 [[package]]
 name = "once_cell"
@@ -1507,30 +1504,29 @@ dependencies = [
 
 [[package]]
 name = "time"
-version = "0.3.44"
+version = "0.3.55"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "91e7d9e3bb61134e77bde20dd4825b97c010155709965fedf0f49bb138e52a9d"
+checksum = "cdb87b95ec50ddfa440816d227a17b2ccbdda963a316a727fda0fc4334f7d134"
 dependencies = [
  "deranged",
- "itoa",
  "num-conv",
  "powerfmt",
- "serde",
+ "serde_core",
  "time-core",
  "time-macros",
 ]
 
 [[package]]
 name = "time-core"
-version = "0.1.6"
+version = "0.1.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "40868e7c1d2f0b8d73e4a8c7f0ff63af4f6d19be117e90bd73eb1d62cf831c6b"
+checksum = "9e1c906769ad99c88eaa54e728060edef082f8e358ff32030cb7c7d315e81109"
 
 [[package]]
 name = "time-macros"
-version = "0.2.24"
+version = "0.2.32"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "30cfb0125f12d9c277f35663a0a33f8c30190f4e4574868a330595412d34ebf3"
+checksum = "7e689342a48d2ea927c87ea50cabf8594854bf940e9310208848d680d668ed85"
 dependencies = [
  "num-conv",
  "time-core",

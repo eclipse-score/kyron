@@ -233,11 +233,12 @@ async fn nesting_safe_successful_task() -> Result<(), String> {
     res
 }
 
-async fn nesting_safe_failing_task() -> Result<(), String> {
-    info!(name = "nesting_failing_begin");
+async fn nesting_safe_failing_task(task_id: usize) -> Result<(), String> {
+    info!(name = "nesting_failing_begin", task_id);
     let res = safety::spawn(failing_task()).await.expect("Failed to get task result");
     info!(
         name = "nesting_failing_end",
+        task_id,
         is_error = res.is_err(),
         safe_task_handler = true
     );
@@ -271,7 +272,7 @@ impl Scenario for SafetyWorkerHeavyLoad {
                 }
 
                 if task_id < logic.failing_tasks {
-                    joiner.add_handle(spawn(nesting_safe_failing_task()));
+                    joiner.add_handle(spawn(nesting_safe_failing_task(task_id)));
                 }
             }
             joiner.wait_for_all().await;

@@ -11,7 +11,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 load("@score_docs_as_code//:docs.bzl", "docs")
-load("@score_tooling//:defs.bzl", "copyright_checker", "dash_license_checker", "rust_coverage_report", "setup_starpls", "use_format_targets")
+load("@score_sbom//:defs.bzl", "sbom")
+load("@score_tooling//:defs.bzl", "copyright_checker", "dash_license_checker", "setup_starpls")
+load("@score_tooling//third_party/format:macros.bzl", "use_format_targets")
 load("//:project_config.bzl", "PROJECT_CONFIG")
 
 setup_starpls(
@@ -23,17 +25,18 @@ copyright_checker(
     name = "copyright",
     srcs = [
         ".github",
+        "BUILD",
+        "MODULE.bazel",
         "docs",
         "internal_docs",
+        "project_config.bzl",
         "scripts",
         "src",
         "tests",
         "virtualization",
-        "//:BUILD",
-        "//:MODULE.bazel",
-        "//:project_config.bzl",
     ],
     config = "@score_tooling//cr_checker/resources:config",
+    exclusion = "//:cr_checker_exclusion",
     template = "@score_tooling//cr_checker/resources:templates",
     visibility = ["//visibility:public"],
 )
@@ -80,27 +83,37 @@ exports_files([
 # Creates all documentation targets:
 # - `:docs` for building documentation at build-time
 docs(
-    data = [
-        # "@score_platform//:needs_json",
-        # "@score_process//:needs_json",
+    bundles = [
+        {
+            "bundle": "//src/kyron:docs",
+            "mount_at": "components/kyron_runtime",
+        },
+        {
+            "bundle": "//src/kyron-foundation:docs",
+            "mount_at": "components/kyron_foundation",
+        },
     ],
+    external_needs = [
+        "@score_platform//:needs_json_file",
+        "@score_process_description//:needs_json_file",
+    ],
+    project = "S-CORE Kyron",
+    project_url = "https://eclipse-score.github.io/kyron/",
     source_dir = "docs",
+    test_sources = ["tests/test_cases"],
 )
 
-# Rust coverage
-rust_coverage_report(
-    name = "rust_coverage",
-    bazel_configs = [
-        "x86_64-linux",
-        "ferrocene-coverage",
+# Product SBOM (SPDX 2.3 + CycloneDX 1.6) of the released crates.
+# Rust crate licenses and suppliers come from the crates.io API (network access at build time).
+sbom(
+    name = "sbom_product",
+    component_name = "score_kyron",
+    module_lockfiles = [":MODULE.bazel.lock"],
+    targets = [
+        "//src/kyron:libkyron",
+        "//src/kyron-foundation:libkyron_foundation",
+        "//src/kyron-macros:runtime_macros",
     ],
-    query = 'kind("rust_test", //src/...)',
-    visibility = ["//visibility:public"],
-)
-
-alias(
-    name = "rust_coverage_report",
-    actual = ":rust_coverage",
     visibility = ["//visibility:public"],
 )
 
