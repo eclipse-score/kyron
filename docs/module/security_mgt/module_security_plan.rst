@@ -211,7 +211,7 @@ One set of work products for the module and one set for each component of the mo
      - :need:`gd_temp__rel_mod_user_manual`
      - :ndf:`copy('status', need_id='gd_temp__rel_mod_user_manual')`
      - none yet
-     - :need:`doc__kyron_user_manual` (placeholder, content not written yet)
+     - :need:`doc__kyron_user_manual`
      - :ndf:`copy('status', need_id='doc__kyron_user_manual')`
 
    * - :need:`wp__sw_module_sbom`
