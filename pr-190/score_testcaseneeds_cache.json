@@ -3894,7 +3894,7 @@
   {
     "name": "TestSafeWorkerHeavyLoad__test_regular_worker_execution",
     "file": "tests/test_cases/tests/runtime/worker/test_safety_worker.py",
-    "line": "356",
+    "line": "377",
     "result": "passed",
     "repo_name": null,
     "hash": null,
@@ -3908,7 +3908,7 @@
   {
     "name": "TestSafeWorkerThreadParameters__test_safety_worker_thread_params",
     "file": "tests/test_cases/tests/runtime/worker/test_safety_worker.py",
-    "line": "450",
+    "line": "471",
     "result": "skipped",
     "repo_name": null,
     "hash": null,
@@ -3922,7 +3922,7 @@
   {
     "name": "TestSafeWorkerMissingThreadParameterScheduler__test_safety_worker_thread_params",
     "file": "tests/test_cases/tests/runtime/worker/test_safety_worker.py",
-    "line": "468",
+    "line": "489",
     "result": "skipped",
     "repo_name": null,
     "hash": null,
@@ -3936,7 +3936,7 @@
   {
     "name": "TestSafeWorkerMissingThreadParameterPriority__test_safety_worker_thread_params",
     "file": "tests/test_cases/tests/runtime/worker/test_safety_worker.py",
-    "line": "468",
+    "line": "489",
     "result": "skipped",
     "repo_name": null,
     "hash": null,
@@ -3950,7 +3950,7 @@
   {
     "name": "TestSafeWorkerMissingThreadParameters__test_safety_worker_thread_params",
     "file": "tests/test_cases/tests/runtime/worker/test_safety_worker.py",
-    "line": "468",
+    "line": "489",
     "result": "skipped",
     "repo_name": null,
     "hash": null,
@@ -3964,7 +3964,7 @@
   {
     "name": "TestSpawnFromBoxed__test_safety_worker_handler",
     "file": "tests/test_cases/tests/runtime/worker/test_safety_worker.py",
-    "line": "559",
+    "line": "580",
     "result": "passed",
     "repo_name": null,
     "hash": null,
@@ -3978,7 +3978,7 @@
   {
     "name": "TestSpawnFromReusable__test_safety_worker_handler",
     "file": "tests/test_cases/tests/runtime/worker/test_safety_worker.py",
-    "line": "559",
+    "line": "580",
     "result": "passed",
     "repo_name": null,
     "hash": null,
@@ -3992,7 +3992,7 @@
   {
     "name": "TestSpawnOnDedicated__test_task_to_worker_assignment",
     "file": "tests/test_cases/tests/runtime/worker/test_safety_worker.py",
-    "line": "596",
+    "line": "617",
     "result": "passed",
     "repo_name": null,
     "hash": null,
@@ -4006,7 +4006,7 @@
   {
     "name": "TestSpawnOnDedicatedUnregisteredWorker__test_invalid",
     "file": "tests/test_cases/tests/runtime/worker/test_safety_worker.py",
-    "line": "648",
+    "line": "669",
     "result": "passed",
     "repo_name": null,
     "hash": null,
@@ -4020,7 +4020,7 @@
   {
     "name": "TestSpawnFromBoxedOnDedicatedUnregisteredWorker__test_invalid",
     "file": "tests/test_cases/tests/runtime/worker/test_safety_worker.py",
-    "line": "648",
+    "line": "669",
     "result": "passed",
     "repo_name": null,
     "hash": null,
@@ -4034,7 +4034,7 @@
   {
     "name": "TestSpawnFromReusableOnDedicatedUnregisteredWorker__test_invalid",
     "file": "tests/test_cases/tests/runtime/worker/test_safety_worker.py",
-    "line": "648",
+    "line": "669",
     "result": "passed",
     "repo_name": null,
     "hash": null,
