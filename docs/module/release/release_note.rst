@@ -21,7 +21,7 @@ Kyron Release Note
    :id: doc__kyron_release_note
    :status: valid
    :version: 1
-   :safety: ASIL_B
+   :safety: QM
    :security: YES
    :realizes: wp__module_sw_release_note
 

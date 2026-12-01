@@ -19,7 +19,7 @@ Kyron Foundation Implementation Inspection Checklist
    :id: doc__kyron_foundation_impl_inspection
    :status: draft
    :version: 1
-   :safety: ASIL_B
+   :safety: QM
    :security: YES
    :realizes: wp__sw_implementation_inspection
 
