@@ -176,7 +176,11 @@ Integrating with Your Project
 Version History, Compatibility, and Troubleshooting
 ===================================================
 
-For version history, compatibility notes, known issues and known vulnerabilities, see
+For the version history, see the
+`Kyron releases on GitHub <https://github.com/eclipse-score/kyron/releases>`_. Each release
+carries its release notes and its verification evidence (coverage, test results, static
+analysis, vulnerability scan, SBOM) as assets. The release note of this documentation version,
+with its compatibility notes, known issues and known vulnerabilities, is
 :need:`doc__kyron_release_note`.
 
 Safety and Security
