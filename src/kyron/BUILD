@@ -38,6 +38,15 @@ _KYRON_DEPS = (
     })
 )
 
+# Lets dependents interpreted by Miri see `cfg(miri)` in kyron, see //src/flags:miri.
+_MIRI_RUSTC_FLAGS = select({
+    "//conditions:default": [],
+    "//src/flags:miri": [
+        "--cfg",
+        "miri",
+    ],
+})
+
 _EXAMPLE_DEPS = _COMMON_DEPS + [
     ":libkyron",
     "@score_crates//:tracing_subscriber",
@@ -57,6 +66,7 @@ rust_library(
     proc_macro_deps = [
         "//src/kyron-macros:runtime_macros",
     ],
+    rustc_flags = _MIRI_RUSTC_FLAGS,
     visibility = ["//visibility:public"],
     deps = _KYRON_DEPS,
 )
@@ -73,6 +83,7 @@ rust_library(
     proc_macro_deps = [
         "//src/kyron-macros:runtime_macros",
     ],
+    rustc_flags = _MIRI_RUSTC_FLAGS,
     visibility = ["//visibility:public"],
     deps = _COMMON_DEPS,
 )
