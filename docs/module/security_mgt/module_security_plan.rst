@@ -162,15 +162,15 @@ One set of work products for the module and one set for each component of the mo
      - :need:`gd_chklst__security_plan`
      - :ndf:`copy('status', need_id='gd_chklst__security_plan')`
      - none yet
-     - :need:`doc__kyron_security_plan_fdr` (placeholder, content not written yet)
-     - :ndf:`copy('status', need_id='doc__kyron_security_plan_fdr')`
+     - not created yet
+     - n/a
 
    * - :need:`wp__fdr_reports_security` (module security package)
      - :need:`gd_chklst__security_package`
      - :ndf:`copy('status', need_id='gd_chklst__security_package')`
      - none yet
-     - :need:`doc__kyron_sec_pkg_fdr` (placeholder, content not written yet)
-     - :ndf:`copy('status', need_id='doc__kyron_sec_pkg_fdr')`
+     - not created yet
+     - n/a
 
    * - :need:`wp__fdr_reports_security` (module security analyses)
      - security analysis FDR not yet defined by the process
@@ -190,8 +190,8 @@ One set of work products for the module and one set for each component of the mo
      - :need:`gd_temp__module_security_manual`
      - :ndf:`copy('status', need_id='gd_temp__module_security_manual')`
      - none yet
-     - :need:`doc__kyron_security_manual` (placeholder, content not written yet)
-     - :ndf:`copy('status', need_id='doc__kyron_security_manual')`
+     - not created yet
+     - n/a
 
    * - :need:`wp__verification_module_ver_report`
      - :need:`gd_temp__mod_ver_report`
@@ -243,8 +243,8 @@ One set of work products for the module and one set for each component of the mo
      - :need:`gd_temp__req_aou_req`
      - :ndf:`copy('status', need_id='gd_temp__req_aou_req')`
      - none yet
-     - :need:`doc__kyron_runtime_security_aou` (placeholder, content not written yet)
-     - :ndf:`copy('status', need_id='doc__kyron_runtime_security_aou')`
+     - not created yet
+     - n/a
 
    * - :need:`wp__requirements_inspect`
      - :need:`gd_chklst__req_inspection`
@@ -264,8 +264,8 @@ One set of work products for the module and one set for each component of the mo
      - process link not yet defined
      - n/a
      - none yet
-     - :need:`doc__kyron_runtime_security_analysis` (placeholder, content not written yet)
-     - :ndf:`copy('status', need_id='doc__kyron_runtime_security_analysis')`
+     - not created yet
+     - n/a
 
    * - :need:`wp__sw_arch_verification`
      - :need:`gd_chklst__arch_inspection_checklist`
@@ -324,8 +324,8 @@ One set of work products for the module and one set for each component of the mo
      - :need:`gd_temp__req_aou_req`
      - :ndf:`copy('status', need_id='gd_temp__req_aou_req')`
      - none yet
-     - :need:`doc__kyron_foundation_security_aou` (placeholder, content not written yet)
-     - :ndf:`copy('status', need_id='doc__kyron_foundation_security_aou')`
+     - not created yet
+     - n/a
 
    * - :need:`wp__requirements_inspect`
      - :need:`gd_chklst__req_inspection`
@@ -345,8 +345,8 @@ One set of work products for the module and one set for each component of the mo
      - process link not yet defined
      - n/a
      - none yet
-     - :need:`doc__kyron_foundation_security_analysis` (placeholder, content not written yet)
-     - :ndf:`copy('status', need_id='doc__kyron_foundation_security_analysis')`
+     - not created yet
+     - n/a
 
    * - :need:`wp__sw_arch_verification`
      - :need:`gd_chklst__arch_inspection_checklist`
