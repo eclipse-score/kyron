@@ -20,7 +20,7 @@ Kyron Safety Plan
 .. document:: Kyron Safety Plan
    :id: doc__kyron_safety_plan
    :status: valid
-   :version: 1
+   :version: 2
    :safety: QM
    :security: YES
    :realizes: wp__module_safety_plan
@@ -85,7 +85,7 @@ Functional Safety Management Roles
      - Volker Häussler
 
    * - Module Project Manager
-     - Naveen Mohanan
+     - Philipp Meyer
 
 .. _kyron_safety_tailoring:
 
