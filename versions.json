@@ -166,5 +166,10 @@
   {
     "version": "v0.2.0",
     "url": "https://eclipse-score.github.io/kyron/v0.2.0/"
+  },
+  {
+    "version": "pr-201",
+    "url": "https://eclipse-score.github.io/kyron/pr-201/",
+    "name": "pr-201 (e045a1e)"
   }
 ]
