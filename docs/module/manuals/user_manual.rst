@@ -40,10 +40,10 @@ For building and testing Kyron itself, see :ref:`kyron_documentation`.
 Environment Needs
 =================
 
-* **Rust**: Kyron needs Rust 1.87.0 or newer and is tested with 1.90.0. Cargo builds and Bazel
-  builds without a platform configuration use 1.90.0 (``rust-toolchain.toml``,
-  ``MODULE.bazel``). The Bazel platform configurations use the Ferrocene toolchains from
-  ``score_toolchains_rust``.
+* **Rust**: Kyron supports Rust 1.90.0, used by Cargo builds and by Bazel builds without a
+  platform configuration (``rust-toolchain.toml``, ``MODULE.bazel``). Kyron is tested with the
+  Ferrocene toolchain that ``score_toolchains_rust`` provides for the selected Bazel platform
+  configuration (``--config=x86_64-linux`` in CI).
 * **Build system**: Bazel 8.8.2 (``.bazelversion``) or Cargo.
 * **Operating systems**: Linux (x86_64) and QNX 8 (x86_64, aarch64). The Bazel configurations
   are ``x86_64-linux``, ``x86_64-qnx`` and ``arm64-qnx`` in ``.bazelrc``. QNX builds use QNX
@@ -189,8 +189,8 @@ a safety goal. The classification and its tailoring are described in
 
 **Security considerations**: Kyron provides no authentication or encryption for its TCP/UDP
 sockets, and it trusts every process with access to an iceoryx2 service. The security
-assumptions are listed in :need:`doc__kyron_security_plan`. The security manual,
-:need:`doc__kyron_security_manual`, is not written yet.
+assumptions are listed in :need:`doc__kyron_security_plan`. The security manual
+(:need:`wp__module_security_manual`) is not created yet.
 
 License
 =======
