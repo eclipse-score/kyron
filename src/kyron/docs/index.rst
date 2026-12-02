@@ -21,7 +21,7 @@ Kyron Runtime
    :id: doc__kyron_runtime
    :status: draft
    :version: 1
-   :safety: ASIL_B
+   :safety: QM
    :security: YES
    :realizes: wp__cmpt_request[version==1]
 
@@ -38,5 +38,3 @@ The component consists of ``src/kyron`` and ``src/kyron-macros``.
    requirements/index
    architecture/index
    detailed_design/index
-   safety_analysis/index
-   security_analysis/index

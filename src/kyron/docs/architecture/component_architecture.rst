@@ -21,7 +21,7 @@ Kyron Runtime Component Architecture
    :id: doc__kyron_runtime_architecture
    :status: draft
    :version: 1
-   :safety: ASIL_B
+   :safety: QM
    :security: YES
    :realizes: wp__component_arch[version==1]
 
@@ -33,7 +33,7 @@ Kyron Runtime Component Architecture
 .. comp:: Kyron Runtime
    :id: comp__kyron_runtime
    :security: YES
-   :safety: ASIL_B
+   :safety: QM
    :status: valid
    :version: 1
    :belongs_to: feat__orchestration[version==1]

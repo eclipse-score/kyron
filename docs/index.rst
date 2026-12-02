@@ -39,6 +39,15 @@ Kyron is an ``async/await`` runtime for Rust, built with Bazel and Cargo. Its co
 execution engines give fine-grained control over scheduling, thread management and
 workload isolation.
 
+Safety Classification
+---------------------
+
+Kyron is designed for safety-critical use, with ASIL B as the long-term target. Its current
+classification in the S-CORE release is **QM**: Kyron makes no ASIL claim yet, and that
+includes the safety worker. The classification, the tailoring of the safety work products
+and the conditions that re-activate them are documented in :ref:`kyron_safety_plan`. The
+security work products are planned in :ref:`kyron_security_plan`.
+
 Module Documentation
 --------------------
 

@@ -19,7 +19,7 @@ Kyron Runtime Detailed Design
    :id: doc__kyron_runtime_detailed_design
    :status: draft
    :version: 1
-   :safety: ASIL_B
+   :safety: QM
    :security: YES
    :realizes: wp__sw_implementation
 
