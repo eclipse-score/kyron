@@ -13,6 +13,7 @@
 load("@bazel_skylib//lib:selects.bzl", "selects")
 load("@rules_rust//rust:defs.bzl", "miri_binary", "miri_test", "rust_binary", "rust_library", "rust_test")
 load("@score_docs_as_code//:docs.bzl", "docs_bundle")
+load("@score_qnx_unit_tests//:defs.bzl", "rust_test_qnx")
 
 docs_bundle(
     name = "docs",
@@ -102,6 +103,11 @@ miri_test(
     crate = ":tests",
     tags = ["manual"],
     visibility = ["//visibility:public"],
+)
+
+rust_test_qnx(
+    name = "tests_qnx",
+    rust_test = ":tests",
 )
 
 # Examples binaries

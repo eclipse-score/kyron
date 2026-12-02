@@ -11,6 +11,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 load("@rules_rust//rust:defs.bzl", "miri_test", "rust_library", "rust_test")
+load("@score_qnx_unit_tests//:defs.bzl", "rust_test_qnx")
 
 rust_library(
     name = "test_utils",
@@ -33,4 +34,9 @@ miri_test(
     crate = ":tests",
     tags = ["manual"],
     visibility = ["//visibility:public"],
+)
+
+rust_test_qnx(
+    name = "tests_qnx",
+    rust_test = ":tests",
 )
