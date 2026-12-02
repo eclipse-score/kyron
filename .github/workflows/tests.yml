@@ -36,3 +36,15 @@ jobs:
       test-targets: //src/...
       bazel-configs: x86_64-linux
       cache-key: tests-linux-x86_64
+
+  miri-tests:
+    permissions:
+      contents: read
+      # Allows bazel.yml to prune replaced cache generations once it supports this.
+      actions: write
+    uses: eclipse-score/cicd-workflows/.github/workflows/bazel.yml@419f87cb66c1a0eb444416ae47c4c97bdc5732fc # bazel/v0.1.0
+    with:
+      test-targets: //:miri_tests
+      bazel-configs: x86_64-linux
+      test-args: --test_output=errors
+      cache-key: tests-miri-linux-x86_64

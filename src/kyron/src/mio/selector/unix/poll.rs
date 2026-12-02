@@ -244,7 +244,12 @@ impl InternalWaker {
                     }
                 }
             }
-            if (flags & O_CLOEXEC) != 0 {
+            // Miri does not emulate `fcntl(F_SETFD, FD_CLOEXEC)`. Skipping
+            // close-on-exec is acceptable for interpreted runs because we
+            // are not validating fd inheritance across `exec`. `cfg!(miri)`
+            // is resolved at compile time, so regular builds keep the check
+            // without runtime cost.
+            if (flags & O_CLOEXEC) != 0 && !cfg!(miri) {
                 unsafe {
                     if fcntl(*fd, F_SETFD, FD_CLOEXEC) == -1 {
                         close(fds[0]);

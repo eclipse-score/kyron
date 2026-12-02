@@ -11,7 +11,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 load("@bazel_skylib//lib:selects.bzl", "selects")
-load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
+load("@rules_rust//rust:defs.bzl", "miri_binary", "miri_test", "rust_binary", "rust_library", "rust_test")
 load("@score_docs_as_code//:docs.bzl", "docs_bundle")
 
 docs_bundle(
@@ -38,6 +38,15 @@ _KYRON_DEPS = (
     })
 )
 
+# Lets dependents interpreted by Miri see `cfg(miri)` in kyron, see //src/flags:miri.
+_MIRI_RUSTC_FLAGS = select({
+    "//conditions:default": [],
+    "//src/flags:miri": [
+        "--cfg",
+        "miri",
+    ],
+})
+
 _EXAMPLE_DEPS = _COMMON_DEPS + [
     ":libkyron",
     "@score_crates//:tracing_subscriber",
@@ -57,6 +66,7 @@ rust_library(
     proc_macro_deps = [
         "//src/kyron-macros:runtime_macros",
     ],
+    rustc_flags = _MIRI_RUSTC_FLAGS,
     visibility = ["//visibility:public"],
     deps = _KYRON_DEPS,
 )
@@ -73,6 +83,7 @@ rust_library(
     proc_macro_deps = [
         "//src/kyron-macros:runtime_macros",
     ],
+    rustc_flags = _MIRI_RUSTC_FLAGS,
     visibility = ["//visibility:public"],
     deps = _COMMON_DEPS,
 )
@@ -84,6 +95,13 @@ rust_test(
         "//src/kyron:libkyron",
         "//src/kyron-testing:test_utils",
     ] + _COMMON_DEPS,
+)
+
+miri_test(
+    name = "tests_miri",
+    crate = ":tests",
+    tags = ["manual"],
+    visibility = ["//visibility:public"],
 )
 
 # Examples binaries
@@ -99,6 +117,13 @@ rust_binary(
     deps = _EXAMPLE_DEPS,
 )
 
+miri_binary(
+    name = "select_miri",
+    crate = ":select",
+    tags = ["manual"],
+    visibility = ["//visibility:public"],
+)
+
 rust_binary(
     name = "main_macro",
     srcs = [
@@ -109,6 +134,13 @@ rust_binary(
     ],
     visibility = ["//visibility:public"],
     deps = _EXAMPLE_DEPS,
+)
+
+miri_binary(
+    name = "main_macro_miri",
+    crate = ":main_macro",
+    tags = ["manual"],
+    visibility = ["//visibility:public"],
 )
 
 rust_binary(
@@ -123,6 +155,13 @@ rust_binary(
     deps = _EXAMPLE_DEPS,
 )
 
+miri_binary(
+    name = "mpmc_miri",
+    crate = ":mpmc",
+    tags = ["manual"],
+    visibility = ["//visibility:public"],
+)
+
 rust_binary(
     name = "safety_task",
     srcs = [
@@ -133,4 +172,11 @@ rust_binary(
     ],
     visibility = ["//visibility:public"],
     deps = _EXAMPLE_DEPS,
+)
+
+miri_binary(
+    name = "safety_task_miri",
+    crate = ":safety_task",
+    tags = ["manual"],
+    visibility = ["//visibility:public"],
 )

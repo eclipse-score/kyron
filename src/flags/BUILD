@@ -41,3 +41,14 @@ config_setting(
     },
     visibility = ["//visibility:public"],
 )
+
+# Set by the rules_rust Miri transition (miri_test / miri_binary). Crates that Miri
+# interprets as dependencies are compiled by plain rustc without `--cfg miri`, so use
+# this setting to pass it explicitly, as cargo-miri does for dependencies.
+config_setting(
+    name = "miri",
+    flag_values = {
+        "@rules_rust//rust/private:miri_enabled": "True",
+    },
+    visibility = ["//visibility:public"],
+)
