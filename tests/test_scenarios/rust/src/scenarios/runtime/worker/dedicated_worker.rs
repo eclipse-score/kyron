@@ -13,6 +13,7 @@
 use crate::internals::execution_barrier::{MultiExecutionBarrier, RuntimeJoiner};
 use crate::internals::runtime_helper::{DedicatedWorkerConfig, Runtime};
 use crate::internals::thread_params::{current_thread_affinity, current_thread_priority_params, ThreadPriorityParams};
+use kyron::futures::yield_now::yield_now;
 use kyron::prelude::*;
 use kyron::{spawn, spawn_on_dedicated};
 use kyron_foundation::threading::thread_wait_barrier::ThreadReadyNotifier;
@@ -390,6 +391,9 @@ async fn sequentially_blocking_task(task_id: String, block_condition: Arc<(Condv
     info!(message = "enter", task_id = task_id);
 
     nested_logging_task(&task_id).await;
+
+    // Return `Pending` once, so the task is polled again after it yields.
+    yield_now().await;
 
     // Let main worker know which task is currently being processed.
     tx.send(task_id.clone()).expect("Failed to send task ID");
