@@ -10,15 +10,15 @@
         "total": 21
       },
       "lines": {
-        "percent": 95,
+        "percent": 96,
         "total": 2019
       },
       "primary_need_id": "comp__kyron_foundation"
     },
     {
       "branches": {
-        "percent": 62,
-        "total": 434
+        "percent": 61,
+        "total": 436
       },
       "files": {
         "measured": 52,
