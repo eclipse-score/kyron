@@ -115,3 +115,40 @@ class TestRuntimeThreeWorkersOddTasks(TestRuntimeOneWorkerManyTasks):
             "runtime": {"workers": 3, "task_queue_size": 256},
             "test": {"tasks": [f"task_{ndx}" for ndx in range(1, 10)]},
         }
+
+
+class TestRuntimeYieldingTasks(CitScenario):
+    @pytest.fixture(scope="class")
+    def scenario_name(self) -> str:
+        return "runtime.worker.yielding_tasks"
+
+    @pytest.fixture(scope="class")
+    def test_config(self) -> dict[str, Any]:
+        return {
+            "runtime": {"workers": 2, "task_queue_size": 256},
+            "test": {"tasks": [f"task_{ndx}" for ndx in range(1, 11)], "yields": 5},
+        }
+
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__async_task_exec"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
+    def test_tasks_polled_until_complete(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that a task that yields is polled again until it completes, on the async worker threads."""
+        yields = test_config["test"]["yields"]
+        main_log = logs_info_level.find_log("id", value="main")
+        assert main_log is not None, "Main thread log is missing"
+
+        worker_thread_ids = set()
+        for task_name in test_config["test"]["tasks"]:
+            task_logs = logs_info_level.get_logs("id", value=task_name)
+            act_steps = [log.step for log in task_logs]
+            assert act_steps == list(range(yields + 1)), f"Task {task_name} did not run to completion: {act_steps}"
+            worker_thread_ids |= {log.thread_id for log in task_logs}
+
+        assert main_log.thread_id not in worker_thread_ids, "Tasks must run on worker threads, not on the main thread"
+        num_workers = test_config["runtime"]["workers"]
+        assert len(worker_thread_ids) <= num_workers, (
+            f"Tasks ran on {len(worker_thread_ids)} threads, engine has {num_workers} workers"
+        )
