@@ -68,6 +68,7 @@ class TestSingleRuntimeMultipleExecEngine(CitScenario):
     )
     def test_tasks_assigned_to_exec_engine(self, test_config: dict[str, Any], logs_info_level: LogContainer) -> None:
         """Verify that each task runs only on the workers of the engine it was spawned into."""
+        engine_threads = []
         for tasks_data in test_config["tasks"]:
             engine_id = tasks_data["engine_id"]
             task_ids = tasks_data["task_ids"]
@@ -81,3 +82,15 @@ class TestSingleRuntimeMultipleExecEngine(CitScenario):
             assert not tasks_diff, (
                 f"Mismatch between tasks assigned ({exp_tasks}) and executed ({act_tasks}) for execution engine {engine_id}"
             )
+
+            # 'engine_id' is the value passed to the task, so only the thread IDs show where the task ran.
+            threads = {entry.thread_id for entry in task_logs}
+            num_workers = test_config["runtime"][engine_id]["workers"]
+            assert len(threads) <= num_workers, (
+                f"Tasks of execution engine {engine_id} ran on {len(threads)} threads, engine has {num_workers} workers"
+            )
+            engine_threads.append(threads)
+
+        # No thread runs tasks of both execution engines.
+        shared_threads = engine_threads[0] & engine_threads[1]
+        assert not shared_threads, f"Execution engines share worker threads: {shared_threads}"
