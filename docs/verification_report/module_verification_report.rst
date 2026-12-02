@@ -48,8 +48,9 @@ Verification Methods
      - ``build.yml``, ``build_qnx8.yml``
      - must pass
    * - Unit tests
-     - Rust ``#[test]`` (Bazel ``//:unit_tests``, Cargo)
-     - ``tests.yml``, ``cargo_required.yml``
+     - Rust ``#[test]`` (Bazel ``//:unit_tests``, Cargo); on QNX 8 x86_64 and aarch64 the same
+       tests in a QEMU microVM (``rust_test_qnx``, ``score_qnx_unit_tests``)
+     - ``tests.yml``, ``cargo_required.yml``, ``build_qnx8.yml``
      - must pass
    * - Component integration tests
      - pytest scenarios in ``tests/test_cases``, driving Rust test scenarios
@@ -124,8 +125,8 @@ Results
   and uploads them as a workflow artifact.
 * **Releases:** ``release.yml`` verifies the head of the release branch (``main`` by
   default) to be released. The QNX 8
-  build, the Cargo tests, Miri, Loom, the component integration tests, the documentation
-  build, the static analysis and the vulnerability scan must pass. Only then does it create
+  build and unit tests, the Cargo tests, Miri, Loom, the component integration tests, the
+  documentation build, the static analysis and the vulnerability scan must pass. Only then does it create
   the tag and a draft release with the evidence as assets: the coverage archive (including
   the unit test results), the component integration test results, the Miri report, the static
   analysis report (clippy and complexity), the vulnerability scan results, the product SBOM

@@ -115,6 +115,39 @@ use_repo(
     "score_gcc_x86_64_toolchain",
     "score_qcc_aarch64_toolchain",
     "score_qcc_x86_64_toolchain",
+    # The QNX SDP package that both QCC toolchains link (named after the SDP version).
+    "qnx_sdp_8_0_5_pkg",
+)
+
+# QNX unit tests: rust_test_qnx runs a rust_test in a QEMU microVM booted from a QNX IFS image.
+bazel_dep(name = "score_qnx_unit_tests", version = "0.3.0", dev_dependency = True)
+
+# IFS (Image File System) toolchains for the microVM boot image, built from the SDP package of
+# the QCC toolchains above. sdp_version is the QNX 8.0 platform version (see .bazelrc), not the SDP
+# release: score_bazel_cpp_toolchains maps every SDP 8.0.x to 8.0.0.
+bazel_dep(name = "score_rules_imagefs", version = "0.0.3", dev_dependency = True)
+
+imagefs = use_extension("@score_rules_imagefs//extensions:imagefs.bzl", "imagefs", dev_dependency = True)
+imagefs.toolchain(
+    name = "score_qnx_x86_64_ifs_toolchain",
+    sdp_to_import = "@qnx_sdp_8_0_5_pkg",
+    sdp_version = "8.0.0",
+    target_cpu = "x86_64",
+    target_os = "qnx",
+    type = "ifs",
+)
+imagefs.toolchain(
+    name = "score_qnx_aarch64_ifs_toolchain",
+    sdp_to_import = "@qnx_sdp_8_0_5_pkg",
+    sdp_version = "8.0.0",
+    target_cpu = "aarch64",
+    target_os = "qnx",
+    type = "ifs",
+)
+use_repo(
+    imagefs,
+    "score_qnx_aarch64_ifs_toolchain",
+    "score_qnx_x86_64_ifs_toolchain",
 )
 
 PYTHON_VERSION = "3.12"

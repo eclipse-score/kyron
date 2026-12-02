@@ -11,10 +11,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-# QNX 8 build (QNX SDP 8.0.5) for x86_64 and aarch64.
+# QNX 8 build and unit tests (QNX SDP 8.0.5) for x86_64 and aarch64.
 # The SDP 8.0.5 package is a private GitHub release asset (eclipse-score/qnx_sdp_pkg), fetched
 # with the SCORE_BOT_QNX_PKG_PAT token; the QNX license comes from the SCORE_QNX_* secrets.
-# Only builds: no tests run on QNX.
+# The unit tests (rust_test_qnx targets, tag microvm_qnx_test) run in a QEMU microVM booted
+# from a QNX IFS image: with KVM on x86_64, fully emulated on aarch64.
 name: QNX8 Build
 
 on:
@@ -50,6 +51,7 @@ jobs:
       pull-requests: read
     with:
       bazel-target: //src/...
+      bazel-test-target: //src/...
       bazel-config: ${{ matrix.bazel-config }}
       extra-bazel-flags: --lockfile_mode=error
       credential-helper: scripts/internal/qnx_creds.py
