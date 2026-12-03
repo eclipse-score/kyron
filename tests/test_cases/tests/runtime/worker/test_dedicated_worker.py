@@ -262,6 +262,7 @@ class TestMultipleTasks(CitScenario):
         """Verify that a task on a dedicated worker stays on that worker thread after it yields."""
         # Check each task have messages in correct order.
         exp_messages = ["enter", "nested_task", "unblock", "exit"]
+        task_thread_ids = set()
         for i in range(num_tasks):
             task_logs = logs_info_level.get_logs("task_id", value=f"task_{i}")
             act_messages = [log.message for log in task_logs]
@@ -281,6 +282,10 @@ class TestMultipleTasks(CitScenario):
             assert unblock_log
             main_thread_id = unblock_log.thread_id
             assert task_thread_id != main_thread_id
+            task_thread_ids.add(task_thread_id)
+
+        # Engine has one dedicated worker, so all tasks must run on its single thread.
+        assert len(task_thread_ids) == 1, f"Tasks ran on more than one thread: {task_thread_ids}"
 
 
 # region thread parameters tests
