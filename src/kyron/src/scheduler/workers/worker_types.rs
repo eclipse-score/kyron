@@ -96,6 +96,29 @@ impl WorkerState {
     pub(crate) fn new(val: u8) -> Self {
         Self(FoundationAtomicU8::new(val))
     }
+
+    /// Moves the state to NOTIFIED, unless it is SHUTTINGDOWN. Returns the previous state.
+    ///
+    /// SHUTTINGDOWN is never overwritten, not even for a moment: a worker that read another state
+    /// would continue its run loop and run one more task after the stop.
+    fn notify(&self) -> u8 {
+        match self.0.fetch_update(Ordering::SeqCst, Ordering::SeqCst, |state| {
+            (state != WORKER_STATE_SHUTTINGDOWN).then_some(WORKER_STATE_NOTIFIED)
+        }) {
+            Ok(prev) | Err(prev) => prev,
+        }
+    }
+
+    /// Moves the state to EXECUTING, unless it is SHUTTINGDOWN. Returns false if it is SHUTTINGDOWN.
+    ///
+    /// SHUTTINGDOWN is never overwritten, see [`Self::notify`].
+    fn move_to_executing(&self) -> bool {
+        self.0
+            .fetch_update(Ordering::SeqCst, Ordering::SeqCst, |state| {
+                (state != WORKER_STATE_SHUTTINGDOWN).then_some(WORKER_STATE_EXECUTING)
+            })
+            .is_ok()
+    }
 }
 
 pub(crate) struct WorkerInteractorInnner {
@@ -231,7 +254,7 @@ impl WorkerInteractor {
     }
 
     fn unpark_internal(&self, driver: &IoDriverUnparker) {
-        match self.state.0.swap(WORKER_STATE_NOTIFIED, Ordering::SeqCst) {
+        match self.state.notify() {
             WORKER_STATE_NOTIFIED => {
                 //Nothing to do, already someone did if for us
             },
@@ -248,8 +271,7 @@ impl WorkerInteractor {
                 //Nothing to do, looks like we already running
             },
             WORKER_STATE_SHUTTINGDOWN => {
-                // Put back SHUTTINGDOWN state, so we can shutdown properly
-                self.state.0.store(WORKER_STATE_SHUTTINGDOWN, Ordering::SeqCst);
+                // The state stays SHUTTINGDOWN, the worker shuts down
             },
             _ => {
                 panic!("Inconsistent/not handled state when unparking worker!")
@@ -385,15 +407,7 @@ impl WorkerInteractor {
     }
 
     fn move_to_executing(&self, scheduler: &AsyncScheduler) {
-        let prev = self
-            .state
-            .0
-            .swap(WORKER_STATE_EXECUTING, ::core::sync::atomic::Ordering::SeqCst);
-
-        if prev == WORKER_STATE_SHUTTINGDOWN {
-            // Put back SHUTTINGDOWN state, so we can shutdown properly
-            self.state.0.store(WORKER_STATE_SHUTTINGDOWN, Ordering::SeqCst);
-        } else {
+        if self.state.move_to_executing() {
             scheduler.transition_from_parked(self.worker_id);
         }
     }
@@ -420,6 +434,15 @@ mod tests {
         worker.unpark(&io.get_unparker());
         let state = worker.state.0.load(Ordering::SeqCst);
         assert_eq!(state, WORKER_STATE_SHUTTINGDOWN);
+    }
+
+    #[test]
+    fn test_worker_state_move_to_executing_keeps_shutdown() {
+        let state = WorkerState::new(WORKER_STATE_SHUTTINGDOWN);
+
+        // A worker that comes back from sleep must not leave SHUTTINGDOWN
+        assert!(!state.move_to_executing());
+        assert_eq!(state.0.load(Ordering::SeqCst), WORKER_STATE_SHUTTINGDOWN);
     }
 
     #[test]
@@ -457,5 +480,39 @@ mod tests {
         // Set to an invalid state
         worker.state.0.store(0xFF, Ordering::SeqCst);
         worker.unpark(&io.get_unparker());
+    }
+}
+
+#[cfg(test)]
+#[cfg(loom)]
+mod loom_tests {
+    use super::*;
+    use loom::sync::Arc;
+
+    // A worker that comes back from sleep while a task spawn unparks it must still see the
+    // shutdown request. Otherwise its run loop continues and runs one more task after the stop.
+    #[test]
+    fn test_shutdown_state_survives_concurrent_unpark() {
+        loom::model(|| {
+            let state = Arc::new(WorkerState::new(WORKER_STATE_SHUTTINGDOWN));
+
+            // Spawning a task unparks the worker
+            let unparker = {
+                let state = state.clone();
+                loom::thread::spawn(move || {
+                    state.notify();
+                })
+            };
+
+            // The worker comes back from sleep, then its run loop checks for shutdown
+            state.move_to_executing();
+            assert_eq!(
+                state.0.load(Ordering::SeqCst),
+                WORKER_STATE_SHUTTINGDOWN,
+                "Worker lost the shutdown request"
+            );
+
+            unparker.join().unwrap();
+        });
     }
 }
