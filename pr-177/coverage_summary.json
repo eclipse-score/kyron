@@ -2,7 +2,7 @@
   "coverage_summaries": [
     {
       "branches": {
-        "percent": 91,
+        "percent": 92,
         "total": 140
       },
       "files": {
@@ -17,8 +17,8 @@
     },
     {
       "branches": {
-        "percent": 61,
-        "total": 436
+        "percent": 62,
+        "total": 440
       },
       "files": {
         "measured": 52,
@@ -26,7 +26,7 @@
       },
       "lines": {
         "percent": 72,
-        "total": 7743
+        "total": 7757
       },
       "primary_need_id": "comp__kyron_runtime"
     }
