@@ -236,7 +236,7 @@ One set of work products for the module and one set for each component of the mo
      - :need:`gd_temp__req_comp_req`
      - :ndf:`copy('status', need_id='gd_temp__req_comp_req')`
      - none yet
-     - :need:`doc__kyron_runtime_requirements` (no component requirements yet)
+     - :need:`doc__kyron_runtime_requirements` (executor core requirements; further areas pending)
      - :ndf:`copy('status', need_id='doc__kyron_runtime_requirements')`
 
    * - :need:`wp__requirements_comp_aou`
@@ -257,7 +257,7 @@ One set of work products for the module and one set for each component of the mo
      - :need:`gd_temp__arch_comp`
      - :ndf:`copy('status', need_id='gd_temp__arch_comp')`
      - none yet
-     - :need:`doc__kyron_runtime_architecture` (component need only, no static view yet)
+     - :need:`doc__kyron_runtime_architecture` (static view and runtime API interface for the executor core; further areas pending)
      - :ndf:`copy('status', need_id='doc__kyron_runtime_architecture')`
 
    * - :need:`wp__sw_component_security_analysis`
@@ -285,7 +285,7 @@ One set of work products for the module and one set for each component of the mo
      - :need:`gd_guidl__verification_guide`
      - :ndf:`copy('status', need_id='gd_guidl__verification_guide')`
      - none yet
-     - Rust unit tests in ``src/kyron`` and ``src/kyron-macros`` (not yet linked to requirements)
+     - Rust unit tests in ``src/kyron`` and ``src/kyron-macros`` (not linked to requirements; requirement-based verification is done by the component integration tests)
      - n/a
 
    * - :need:`wp__sw_implementation_inspection`
@@ -299,7 +299,7 @@ One set of work products for the module and one set for each component of the mo
      - :need:`gd_guidl__verification_guide`
      - :ndf:`copy('status', need_id='gd_guidl__verification_guide')`
      - none yet
-     - component integration tests in ``tests/test_cases`` (not yet linked to requirements)
+     - component integration tests in ``tests/test_cases`` (executor core tests linked to requirements; further areas pending)
      - n/a
 
 .. list-table:: Component Kyron Foundation Work Products

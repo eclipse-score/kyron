@@ -76,6 +76,8 @@ pub use kyron_macros::main;
 pub use crate::scheduler::join_handle::JoinHandle;
 pub use crate::scheduler::join_handle::JoinResult;
 
+// req-Id: real_arc_int_op__kyron_runtime__spawn
+// req-Id: comp_req__kyron_runtime__async_task_exec
 ///
 /// Spawns a given `future` into runtime and let it execute on any of configured workers
 /// This function allocates a `future` dynamically using [`Box`]
@@ -89,6 +91,7 @@ where
     spawn_from_boxed(boxed)
 }
 
+// req-Id: real_arc_int_op__kyron_runtime__spawn_boxed
 ///
 /// Same as [`spawn`], but from already boxed future. No allocation is done for a future using this API.
 ///
@@ -103,6 +106,7 @@ where
     }
 }
 
+// req-Id: real_arc_int_op__kyron_runtime__spawn_reuse
 ///
 /// Same as [`spawn`], but from reusable future. No allocation is done for a future using this API.
 ///
@@ -117,6 +121,7 @@ where
     }
 }
 
+// req-Id: real_arc_int_op__kyron_runtime__spawn_ded
 ///
 /// Spawns a given `future` into runtime and let it execute on dedicated worker using `worker_id`.
 /// This function allocates a `future` dynamically using [`Box`]
@@ -130,6 +135,7 @@ where
     spawn_from_boxed_on_dedicated(boxed, worker_id)
 }
 
+// req-Id: real_arc_int_op__kyron_runtime__spawn_ded_box
 ///
 /// Same as [`spawn_on_dedicated`], but from already boxed future. No allocation is done for a future using this API.
 ///
@@ -144,6 +150,7 @@ where
     }
 }
 
+// req-Id: real_arc_int_op__kyron_runtime__spawn_ded_reu
 ///
 /// Same as [`spawn_on_dedicated`], but from reusable future. No allocation is done for a future using this API.
 ///
