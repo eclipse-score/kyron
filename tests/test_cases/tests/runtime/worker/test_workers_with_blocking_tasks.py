@@ -13,6 +13,7 @@
 from typing import Any
 
 import pytest
+from cit_properties import add_test_properties
 from cit_scenario import CitScenario
 from testing_utils import LogContainer
 
@@ -62,18 +63,30 @@ class TestThreeBlockedWorkersWithOneUnblocked(CitScenario):
             f"All blocking tasks should end in last {expected_task_count} results."
         )
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__async_task_exec"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_if_non_blocking_tasks_executed_in_the_middle(
         self, test_config: dict[str, Any], logs_info_level: LogContainer
     ):
+        """Verify that the non-blocking tasks complete while three of the four async workers are blocked."""
         blocking_task_count = len(test_config["test"]["blocking_tasks"])
         expected_tasks = test_config["test"]["non_blocking_tasks"]
 
         non_blocking_task_set = {result.id for result in logs_info_level[blocking_task_count:-blocking_task_count]}
         assert set(expected_tasks) == non_blocking_task_set, "Non-blocking tasks should run in the middle."
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__async_task_exec"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_if_non_blocking_tasks_executed_on_the_same_thread(
         self, test_config: dict[str, Any], logs_info_level: LogContainer
     ):
+        """Verify that the non-blocking tasks all run on the one async worker that is not blocked."""
         expected_tasks = test_config["test"]["non_blocking_tasks"]
 
         threads_set = {result.thread_id for result in logs_info_level if result.id in expected_tasks}

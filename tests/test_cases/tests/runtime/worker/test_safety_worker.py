@@ -15,6 +15,7 @@ from platform import platform
 from typing import Any
 
 import pytest
+from cit_properties import add_test_properties
 from cit_scenario import CitScenario
 from result_code import ResultCode
 from testing_utils import LogContainer, ScenarioResult, cap_utils
@@ -666,7 +667,13 @@ class TestSpawnOnDedicatedUnregisteredWorker(CitScenario):
     def expect_command_failure(self) -> bool:
         return True
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__dedicated_unknown_id"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_invalid(self, results: ScenarioResult) -> None:
+        """Verify that a safety spawn on an unregistered dedicated worker ID is rejected."""
         # Panic inside async causes 'SIGABRT'.
         # TODO: determine this should be panic, and not an error.  # noqa: FIX002
         assert results.return_code == ResultCode.SIGABRT
