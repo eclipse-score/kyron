@@ -481,7 +481,7 @@
                   
   <section id="kyron-user-manual">
 <span id="id1"></span><h1>Kyron User Manual<a class="headerlink" href="#kyron-user-manual" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-49d10889">
+<div class="need_container docutils container" id="SNCB-b2f92809">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__kyron_user_manual">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -613,7 +613,7 @@ configured through <code class="docutils literal notranslate"><span class="pre">
 <td><p>Number of async workers, 1 to 128.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">task_queue_size(size)</span></code></p></td>
-<td><p>Task queue size of each async worker. Must be a power of two.</p></td>
+<td><p>Task queue size of each async worker. Must be a power of two and at least 2.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">thread_priority(prio)</span></code> and <code class="docutils literal notranslate"><span class="pre">thread_scheduler(type)</span></code></p></td>
 <td><p>OS priority and scheduler type of the async workers. Configure both. If either is

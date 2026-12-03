@@ -1,17 +1,5 @@
 [
   {
-    "name": "TestTaskQueueSize_Valid__test_valid[0]",
-    "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
-    "line": 55,
-    "need": "comp_req__kyron_runtime__task_queue_size",
-    "verify_type": "partially",
-    "result": "passed",
-    "result_text": "",
-    "repo_name": "local_repo",
-    "hash": "",
-    "url": ""
-  },
-  {
     "name": "TestTaskQueueSize_Valid__test_valid[1]",
     "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
     "line": 55,
@@ -396,6 +384,18 @@
     "url": ""
   },
   {
+    "name": "TestTaskQueueSize_Invalid__test_invalid[1]",
+    "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+    "line": 76,
+    "need": "comp_req__kyron_runtime__task_queue_size",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "local_repo",
+    "hash": "",
+    "url": ""
+  },
+  {
     "name": "TestTaskQueueSize_Invalid__test_invalid[10]",
     "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
     "line": 76,
@@ -700,7 +700,7 @@
     "file": "tests/test_cases/tests/runtime/worker/test_dedicated_worker.py",
     "line": 100,
     "need": "comp_req__kyron_runtime__dedicated_unknown_id",
-    "verify_type": "fully",
+    "verify_type": "partially",
     "result": "passed",
     "result_text": "",
     "repo_name": "local_repo",
@@ -804,9 +804,33 @@
     "url": ""
   },
   {
+    "name": "TestSpawnFromReusable__test_task_execution[for_value]",
+    "file": "tests/test_cases/tests/runtime/worker/test_spawn_methods.py",
+    "line": 103,
+    "need": "comp_req__kyron_runtime__async_task_exec",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "local_repo",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "TestSpawnFromReusable__test_task_execution[for_type]",
+    "file": "tests/test_cases/tests/runtime/worker/test_spawn_methods.py",
+    "line": 103,
+    "need": "comp_req__kyron_runtime__async_task_exec",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "local_repo",
+    "hash": "",
+    "url": ""
+  },
+  {
     "name": "TestSpawnOnDedicated__test_task_to_worker_assignment",
     "file": "tests/test_cases/tests/runtime/worker/test_spawn_methods.py",
-    "line": 240,
+    "line": 246,
     "need": "comp_req__kyron_runtime__dedicated_locality",
     "verify_type": "partially",
     "result": "passed",
@@ -818,7 +842,7 @@
   {
     "name": "TestSpawnFromBoxedOnDedicated__test_task_to_worker_assignment",
     "file": "tests/test_cases/tests/runtime/worker/test_spawn_methods.py",
-    "line": 240,
+    "line": 246,
     "need": "comp_req__kyron_runtime__dedicated_locality",
     "verify_type": "partially",
     "result": "passed",
@@ -830,9 +854,57 @@
   {
     "name": "TestSpawnFromBoxedOnDedicatedInvalidWorker__test_invalid_usage",
     "file": "tests/test_cases/tests/runtime/worker/test_spawn_methods.py",
-    "line": 290,
+    "line": 296,
     "need": "comp_req__kyron_runtime__dedicated_unknown_id",
-    "verify_type": "fully",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "local_repo",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "TestSpawnFromReusableOnDedicated__test_task_to_worker_assignment[for_value]",
+    "file": "tests/test_cases/tests/runtime/worker/test_spawn_methods.py",
+    "line": 346,
+    "need": "comp_req__kyron_runtime__dedicated_locality",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "local_repo",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "TestSpawnFromReusableOnDedicated__test_task_to_worker_assignment[for_value]",
+    "file": "tests/test_cases/tests/runtime/worker/test_spawn_methods.py",
+    "line": 346,
+    "need": "comp_req__kyron_runtime__async_task_exec",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "local_repo",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "TestSpawnFromReusableOnDedicated__test_task_to_worker_assignment[for_type]",
+    "file": "tests/test_cases/tests/runtime/worker/test_spawn_methods.py",
+    "line": 346,
+    "need": "comp_req__kyron_runtime__dedicated_locality",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "local_repo",
+    "hash": "",
+    "url": ""
+  },
+  {
+    "name": "TestSpawnFromReusableOnDedicated__test_task_to_worker_assignment[for_type]",
+    "file": "tests/test_cases/tests/runtime/worker/test_spawn_methods.py",
+    "line": 346,
+    "need": "comp_req__kyron_runtime__async_task_exec",
+    "verify_type": "partially",
     "result": "passed",
     "result_text": "",
     "repo_name": "local_repo",
@@ -938,7 +1010,7 @@
   {
     "name": "TestQueueOverflow__test_queue_overflow[test_params0]",
     "file": "tests/test_cases/tests/runtime/worker/test_worker_queue_overflow.py",
-    "line": 46,
+    "line": 47,
     "need": "comp_req__kyron_runtime__task_queue_overflow",
     "verify_type": "partially",
     "result": "passed",
@@ -950,19 +1022,7 @@
   {
     "name": "TestQueueOverflow__test_queue_overflow[test_params1]",
     "file": "tests/test_cases/tests/runtime/worker/test_worker_queue_overflow.py",
-    "line": 46,
-    "need": "comp_req__kyron_runtime__task_queue_overflow",
-    "verify_type": "partially",
-    "result": "passed",
-    "result_text": "",
-    "repo_name": "local_repo",
-    "hash": "",
-    "url": ""
-  },
-  {
-    "name": "TestQueueOverflow__test_queue_overflow[test_params2]",
-    "file": "tests/test_cases/tests/runtime/worker/test_worker_queue_overflow.py",
-    "line": 46,
+    "line": 47,
     "need": "comp_req__kyron_runtime__task_queue_overflow",
     "verify_type": "partially",
     "result": "passed",

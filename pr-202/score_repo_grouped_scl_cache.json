@@ -90,6 +90,42 @@
               "result_text": ""
             },
             {
+              "name": "TestSpawnFromReusable__test_task_execution[for_value]",
+              "file": "tests/test_cases/tests/runtime/worker/test_spawn_methods.py",
+              "line": 103,
+              "need": "comp_req__kyron_runtime__async_task_exec",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "TestSpawnFromReusable__test_task_execution[for_type]",
+              "file": "tests/test_cases/tests/runtime/worker/test_spawn_methods.py",
+              "line": 103,
+              "need": "comp_req__kyron_runtime__async_task_exec",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "TestSpawnFromReusableOnDedicated__test_task_to_worker_assignment[for_value]",
+              "file": "tests/test_cases/tests/runtime/worker/test_spawn_methods.py",
+              "line": 346,
+              "need": "comp_req__kyron_runtime__async_task_exec",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "TestSpawnFromReusableOnDedicated__test_task_to_worker_assignment[for_type]",
+              "file": "tests/test_cases/tests/runtime/worker/test_spawn_methods.py",
+              "line": 346,
+              "need": "comp_req__kyron_runtime__async_task_exec",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
               "name": "TestRuntimeOneWorkerOneTask__test_if_task_executed",
               "file": "tests/test_cases/tests/runtime/worker/test_worker_basic.py",
               "line": 33,
@@ -440,16 +476,16 @@
               "file": "tests/test_cases/tests/runtime/worker/test_dedicated_worker.py",
               "line": 100,
               "need": "comp_req__kyron_runtime__dedicated_unknown_id",
-              "verify_type": "fully",
+              "verify_type": "partially",
               "result": "passed",
               "result_text": ""
             },
             {
               "name": "TestSpawnFromBoxedOnDedicatedInvalidWorker__test_invalid_usage",
               "file": "tests/test_cases/tests/runtime/worker/test_spawn_methods.py",
-              "line": 290,
+              "line": 296,
               "need": "comp_req__kyron_runtime__dedicated_unknown_id",
-              "verify_type": "fully",
+              "verify_type": "partially",
               "result": "passed",
               "result_text": ""
             }
@@ -602,15 +638,6 @@
             }
           ],
           "TestLinks": [
-            {
-              "name": "TestTaskQueueSize_Valid__test_valid[0]",
-              "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
-              "line": 55,
-              "need": "comp_req__kyron_runtime__task_queue_size",
-              "verify_type": "partially",
-              "result": "passed",
-              "result_text": ""
-            },
             {
               "name": "TestTaskQueueSize_Valid__test_valid[1]",
               "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
@@ -900,6 +927,15 @@
               "result_text": ""
             },
             {
+              "name": "TestTaskQueueSize_Invalid__test_invalid[1]",
+              "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+              "line": 76,
+              "need": "comp_req__kyron_runtime__task_queue_size",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
               "name": "TestTaskQueueSize_Invalid__test_invalid[10]",
               "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
               "line": 76,
@@ -953,7 +989,7 @@
           "CodeLinks": [
             {
               "file": "src/kyron/src/scheduler/execution_engine.rs",
-              "line": 301,
+              "line": 304,
               "tag": "// req-Id:",
               "need": "real_arc_int_op__kyron_runtime__eb_thr_prio",
               "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_thr_prio"
@@ -968,14 +1004,14 @@
           "CodeLinks": [
             {
               "file": "src/kyron/src/scheduler/execution_engine.rs",
-              "line": 302,
+              "line": 305,
               "tag": "// req-Id:",
               "need": "comp_req__kyron_runtime__worker_prio",
               "full_line": "// req-Id: comp_req__kyron_runtime__worker_prio"
             },
             {
               "file": "src/kyron/src/scheduler/execution_engine.rs",
-              "line": 321,
+              "line": 324,
               "tag": "// req-Id:",
               "need": "comp_req__kyron_runtime__worker_prio",
               "full_line": "// req-Id: comp_req__kyron_runtime__worker_prio"
@@ -997,7 +1033,7 @@
           "CodeLinks": [
             {
               "file": "src/kyron/src/scheduler/execution_engine.rs",
-              "line": 311,
+              "line": 314,
               "tag": "// req-Id:",
               "need": "real_arc_int_op__kyron_runtime__eb_thr_aff",
               "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_thr_aff"
@@ -1012,7 +1048,7 @@
           "CodeLinks": [
             {
               "file": "src/kyron/src/scheduler/execution_engine.rs",
-              "line": 312,
+              "line": 315,
               "tag": "// req-Id:",
               "need": "comp_req__kyron_runtime__worker_affinity",
               "full_line": "// req-Id: comp_req__kyron_runtime__worker_affinity"
@@ -1107,7 +1143,7 @@
           "CodeLinks": [
             {
               "file": "src/kyron/src/scheduler/execution_engine.rs",
-              "line": 320,
+              "line": 323,
               "tag": "// req-Id:",
               "need": "real_arc_int_op__kyron_runtime__eb_thr_sched",
               "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_thr_sched"
@@ -1122,7 +1158,7 @@
           "CodeLinks": [
             {
               "file": "src/kyron/src/scheduler/execution_engine.rs",
-              "line": 330,
+              "line": 333,
               "tag": "// req-Id:",
               "need": "real_arc_int_op__kyron_runtime__eb_thr_stack",
               "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_thr_stack"
@@ -1137,7 +1173,7 @@
           "CodeLinks": [
             {
               "file": "src/kyron/src/scheduler/execution_engine.rs",
-              "line": 338,
+              "line": 341,
               "tag": "// req-Id:",
               "need": "real_arc_int_op__kyron_runtime__eb_safety",
               "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_safety"
@@ -1152,7 +1188,7 @@
           "CodeLinks": [
             {
               "file": "src/kyron/src/scheduler/execution_engine.rs",
-              "line": 349,
+              "line": 352,
               "tag": "// req-Id:",
               "need": "real_arc_int_op__kyron_runtime__eb_safety_q",
               "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_safety_q"
@@ -1167,7 +1203,7 @@
           "CodeLinks": [
             {
               "file": "src/kyron/src/scheduler/execution_engine.rs",
-              "line": 368,
+              "line": 371,
               "tag": "// req-Id:",
               "need": "real_arc_int_op__kyron_runtime__eb_dedicated",
               "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_dedicated"
@@ -1182,7 +1218,7 @@
           "CodeLinks": [
             {
               "file": "src/kyron/src/scheduler/execution_engine.rs",
-              "line": 369,
+              "line": 372,
               "tag": "// req-Id:",
               "need": "comp_req__kyron_runtime__dedicated_worker",
               "full_line": "// req-Id: comp_req__kyron_runtime__dedicated_worker"
@@ -1308,7 +1344,7 @@
             {
               "name": "TestQueueOverflow__test_queue_overflow[test_params0]",
               "file": "tests/test_cases/tests/runtime/worker/test_worker_queue_overflow.py",
-              "line": 46,
+              "line": 47,
               "need": "comp_req__kyron_runtime__task_queue_overflow",
               "verify_type": "partially",
               "result": "passed",
@@ -1317,16 +1353,7 @@
             {
               "name": "TestQueueOverflow__test_queue_overflow[test_params1]",
               "file": "tests/test_cases/tests/runtime/worker/test_worker_queue_overflow.py",
-              "line": 46,
-              "need": "comp_req__kyron_runtime__task_queue_overflow",
-              "verify_type": "partially",
-              "result": "passed",
-              "result_text": ""
-            },
-            {
-              "name": "TestQueueOverflow__test_queue_overflow[test_params2]",
-              "file": "tests/test_cases/tests/runtime/worker/test_worker_queue_overflow.py",
-              "line": 46,
+              "line": 47,
               "need": "comp_req__kyron_runtime__task_queue_overflow",
               "verify_type": "partially",
               "result": "passed",
@@ -1360,7 +1387,7 @@
             {
               "name": "TestSpawnOnDedicated__test_task_to_worker_assignment",
               "file": "tests/test_cases/tests/runtime/worker/test_spawn_methods.py",
-              "line": 240,
+              "line": 246,
               "need": "comp_req__kyron_runtime__dedicated_locality",
               "verify_type": "partially",
               "result": "passed",
@@ -1369,7 +1396,25 @@
             {
               "name": "TestSpawnFromBoxedOnDedicated__test_task_to_worker_assignment",
               "file": "tests/test_cases/tests/runtime/worker/test_spawn_methods.py",
-              "line": 240,
+              "line": 246,
+              "need": "comp_req__kyron_runtime__dedicated_locality",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "TestSpawnFromReusableOnDedicated__test_task_to_worker_assignment[for_value]",
+              "file": "tests/test_cases/tests/runtime/worker/test_spawn_methods.py",
+              "line": 346,
+              "need": "comp_req__kyron_runtime__dedicated_locality",
+              "verify_type": "partially",
+              "result": "passed",
+              "result_text": ""
+            },
+            {
+              "name": "TestSpawnFromReusableOnDedicated__test_task_to_worker_assignment[for_type]",
+              "file": "tests/test_cases/tests/runtime/worker/test_spawn_methods.py",
+              "line": 346,
               "need": "comp_req__kyron_runtime__dedicated_locality",
               "verify_type": "partially",
               "result": "passed",
