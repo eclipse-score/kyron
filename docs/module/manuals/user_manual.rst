@@ -100,7 +100,7 @@ configured through ``ExecutionEngineBuilder``:
    * - ``workers(cnt)``
      - Number of async workers, 1 to 128.
    * - ``task_queue_size(size)``
-     - Task queue size of each async worker. Must be a power of two.
+     - Task queue size of each async worker. Must be a power of two and at least 2.
    * - ``thread_priority(prio)`` and ``thread_scheduler(type)``
      - OS priority and scheduler type of the async workers. Configure both. If either is
        unset, both are inherited from the parent thread.

@@ -193,8 +193,8 @@ Task Scheduling
    :derived_from: feat_req__orchestration__exec_fifo_fair_sched[version==1]
 
    The size of the local task queue of the async workers shall be configurable per execution
-   engine. A size that is not a power of two shall be rejected as a non-recoverable error when
-   the execution engine is configured.
+   engine. A size that is smaller than 2 or not a power of two shall be rejected as a non-recoverable
+   error when the execution engine is configured.
 
 .. comp_req:: Task Queue Overflow
    :id: comp_req__kyron_runtime__task_queue_overflow

@@ -286,12 +286,15 @@ impl ExecutionEngineBuilder {
     // req-Id: comp_req__kyron_runtime__task_queue_size
     ///
     /// Configure queue size with `size` for each async worker.
-    /// >ATTENTION: `size` has to be power of two
+    /// >ATTENTION: `size` has to be power of two and at least 2
+    ///
+    /// A full queue moves half of its tasks to the global queue, and stealing takes half of a
+    /// queue, so a queue needs room for at least 2 tasks.
     ///
     pub fn task_queue_size(mut self, size: u32) -> Self {
         assert!(
-            size.is_power_of_two(),
-            "Task queue size ({}) must be power of two",
+            size >= 2 && size.is_power_of_two(),
+            "Task queue size ({}) must be power of two and at least 2",
             size
         );
         self.queue_size = size;
@@ -534,6 +537,12 @@ mod tests {
     fn create_with_wrong_task_queue_size_fails() {
         let mut result1 = panic::catch_unwind(|| {
             ExecutionEngineBuilder::new().task_queue_size(0).build();
+        });
+
+        assert!(result1.is_err());
+
+        result1 = panic::catch_unwind(|| {
+            ExecutionEngineBuilder::new().task_queue_size(1).build();
         });
 
         assert!(result1.is_err());

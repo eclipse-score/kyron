@@ -24,9 +24,10 @@ class TestQueueOverflow(CitScenario):
     def scenario_name(self) -> str:
         return "runtime.worker.basic"
 
-    @pytest.fixture(scope="class", params=[(1, 10), (2, 100), (128, 1000)])
+    @pytest.fixture(scope="class", params=[(2, 100), (128, 1000)])
     def test_params(self, request: pytest.FixtureRequest) -> tuple[int, int]:
-        # Tuple contains queue size and number of tasks.
+        # Tuple contains queue size and number of tasks. The tasks exceed the local queue and the
+        # global queue (32 tasks) together.
         return request.param
 
     @pytest.fixture(scope="class")

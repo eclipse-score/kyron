@@ -36,7 +36,7 @@ class TestTaskQueueSize(CitScenario):
 
 
 class TestTaskQueueSize_Valid(TestTaskQueueSize):
-    @pytest.fixture(scope="class", params=range(0, 32))
+    @pytest.fixture(scope="class", params=range(1, 32))
     def queue_size(self, request: pytest.FixtureRequest) -> int:
         exponent = request.param
         queue_size = 2**exponent
@@ -58,12 +58,12 @@ class TestTaskQueueSize_Valid(TestTaskQueueSize):
         derivation_technique="equivalence-classes",
     )
     def test_valid(self, results: ScenarioResult) -> None:
-        """Verify that every power-of-two task queue size is accepted."""
+        """Verify that every power-of-two task queue size of at least 2 is accepted."""
         assert results.return_code == ResultCode.SUCCESS
 
 
 class TestTaskQueueSize_Invalid(TestTaskQueueSize):
-    @pytest.fixture(scope="class", params=[0, 10, 321, 1234, 2**16 - 1, 2**32 - 1])
+    @pytest.fixture(scope="class", params=[0, 1, 10, 321, 1234, 2**16 - 1, 2**32 - 1])
     def queue_size(self, request: pytest.FixtureRequest) -> int:
         return request.param
 
@@ -79,10 +79,10 @@ class TestTaskQueueSize_Invalid(TestTaskQueueSize):
         derivation_technique="boundary-values",
     )
     def test_invalid(self, results: ScenarioResult, queue_size: int) -> None:
-        """Verify that a task queue size that is not a power of two is rejected with a panic."""
+        """Verify that a task queue size below 2 or not a power of two is rejected with a panic."""
         assert results.return_code == ResultCode.PANIC
         assert results.stderr is not None
-        assert f"Task queue size ({queue_size}) must be power of two" in results.stderr
+        assert f"Task queue size ({queue_size}) must be power of two and at least 2" in results.stderr
 
 
 # endregion

@@ -250,7 +250,7 @@ fn expr_to_usize(expr: &Expr) -> Result<usize> {
 /// # Usage
 ///```ignore
 /// #[kyron::main(
-///     task_queue_size = 128,                // Optional, must be power of two, default: 256
+///     task_queue_size = 128,                // Optional, power of two, at least 2, default: 256
 ///     worker_threads = 4,                   // Optional, range: 1..=128, default: 2
 ///     worker_thread_parameters = {          // Optional, default: inherited from parent thread
 ///         priority = 10,                    // Optional, 0..=255
@@ -418,8 +418,8 @@ pub fn main(attr: TokenStream, item: TokenStream) -> TokenStream {
     let task_queue_size_ts = match args.task_queue_size {
         Some(e) => {
             let queue_size = expr_to_usize(&e).unwrap();
-            if !queue_size.is_power_of_two() {
-                return syn::Error::new_spanned(e, "'task_queue_size' must be a power of two.")
+            if queue_size < 2 || !queue_size.is_power_of_two() {
+                return syn::Error::new_spanned(e, "'task_queue_size' must be a power of two and at least 2.")
                     .to_compile_error()
                     .into();
             }
