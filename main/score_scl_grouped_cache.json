@@ -1,5 +1,41 @@
 [
   {
+    "need": "real_arc_int_op__kyron_runtime__yield_now",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/futures/yield_now.rs",
+          "line": 18,
+          "tag": "// req-Id:",
+          "need": "real_arc_int_op__kyron_runtime__yield_now",
+          "full_line": "// req-Id: real_arc_int_op__kyron_runtime__yield_now",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "comp_req__kyron_runtime__yield_now",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/futures/yield_now.rs",
+          "line": 19,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__yield_now",
+          "full_line": "// req-Id: comp_req__kyron_runtime__yield_now",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
     "need": "real_arc_int_op__kyron_runtime__spawn",
     "links": {
       "CodeLinks": [
@@ -203,12 +239,30 @@
     }
   },
   {
+    "need": "comp_req__kyron_runtime__no_task_prio",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/lib.rs",
+          "line": 81,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__no_task_prio",
+          "full_line": "// req-Id: comp_req__kyron_runtime__no_task_prio",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
     "need": "real_arc_int_op__kyron_runtime__spawn_boxed",
     "links": {
       "CodeLinks": [
         {
           "file": "src/kyron/src/lib.rs",
-          "line": 94,
+          "line": 95,
           "tag": "// req-Id:",
           "need": "real_arc_int_op__kyron_runtime__spawn_boxed",
           "full_line": "// req-Id: real_arc_int_op__kyron_runtime__spawn_boxed",
@@ -226,7 +280,7 @@
       "CodeLinks": [
         {
           "file": "src/kyron/src/lib.rs",
-          "line": 109,
+          "line": 110,
           "tag": "// req-Id:",
           "need": "real_arc_int_op__kyron_runtime__spawn_reuse",
           "full_line": "// req-Id: real_arc_int_op__kyron_runtime__spawn_reuse",
@@ -244,7 +298,7 @@
       "CodeLinks": [
         {
           "file": "src/kyron/src/lib.rs",
-          "line": 124,
+          "line": 125,
           "tag": "// req-Id:",
           "need": "real_arc_int_op__kyron_runtime__spawn_ded",
           "full_line": "// req-Id: real_arc_int_op__kyron_runtime__spawn_ded",
@@ -262,7 +316,7 @@
       "CodeLinks": [
         {
           "file": "src/kyron/src/lib.rs",
-          "line": 138,
+          "line": 139,
           "tag": "// req-Id:",
           "need": "real_arc_int_op__kyron_runtime__spawn_ded_box",
           "full_line": "// req-Id: real_arc_int_op__kyron_runtime__spawn_ded_box",
@@ -280,7 +334,7 @@
       "CodeLinks": [
         {
           "file": "src/kyron/src/lib.rs",
-          "line": 153,
+          "line": 154,
           "tag": "// req-Id:",
           "need": "real_arc_int_op__kyron_runtime__spawn_ded_reu",
           "full_line": "// req-Id: real_arc_int_op__kyron_runtime__spawn_ded_reu",
@@ -597,7 +651,7 @@
         {
           "name": "TestWorkers_Valid__test_valid[1]",
           "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
-          "line": 102,
+          "line": 114,
           "need": "comp_req__kyron_runtime__fixed_worker_pool",
           "verify_type": "partially",
           "result": "passed",
@@ -609,7 +663,7 @@
         {
           "name": "TestWorkers_Valid__test_valid[4]",
           "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
-          "line": 102,
+          "line": 114,
           "need": "comp_req__kyron_runtime__fixed_worker_pool",
           "verify_type": "partially",
           "result": "passed",
@@ -621,7 +675,7 @@
         {
           "name": "TestWorkers_Valid__test_valid[12]",
           "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
-          "line": 102,
+          "line": 114,
           "need": "comp_req__kyron_runtime__fixed_worker_pool",
           "verify_type": "partially",
           "result": "passed",
@@ -633,7 +687,7 @@
         {
           "name": "TestWorkers_Valid__test_valid[60]",
           "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
-          "line": 102,
+          "line": 114,
           "need": "comp_req__kyron_runtime__fixed_worker_pool",
           "verify_type": "partially",
           "result": "passed",
@@ -645,7 +699,7 @@
         {
           "name": "TestWorkers_Valid__test_valid[128]",
           "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
-          "line": 102,
+          "line": 114,
           "need": "comp_req__kyron_runtime__fixed_worker_pool",
           "verify_type": "partially",
           "result": "passed",
@@ -657,7 +711,7 @@
         {
           "name": "TestWorkers_Invalid__test_invalid[0]",
           "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
-          "line": 141,
+          "line": 153,
           "need": "comp_req__kyron_runtime__fixed_worker_pool",
           "verify_type": "partially",
           "result": "passed",
@@ -669,7 +723,7 @@
         {
           "name": "TestWorkers_Invalid__test_invalid[129]",
           "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
-          "line": 141,
+          "line": 153,
           "need": "comp_req__kyron_runtime__fixed_worker_pool",
           "verify_type": "partially",
           "result": "passed",
@@ -681,7 +735,7 @@
         {
           "name": "TestWorkers_Invalid__test_invalid[1000]",
           "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
-          "line": 141,
+          "line": 153,
           "need": "comp_req__kyron_runtime__fixed_worker_pool",
           "verify_type": "partially",
           "result": "passed",
@@ -712,15 +766,528 @@
     }
   },
   {
+    "need": "comp_req__kyron_runtime__task_queue_size",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/execution_engine.rs",
+          "line": 286,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "full_line": "// req-Id: comp_req__kyron_runtime__task_queue_size",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": [
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[1]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[2]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[3]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[4]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[5]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[6]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[7]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[8]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[9]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[10]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[11]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[12]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[13]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[14]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[15]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[16]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[17]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[18]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[19]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[20]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[21]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[22]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[23]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[24]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[25]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[26]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[27]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[28]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[29]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[30]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Valid__test_valid[31]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 55,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Invalid__test_invalid[0]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 76,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Invalid__test_invalid[1]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 76,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Invalid__test_invalid[10]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 76,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Invalid__test_invalid[321]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 76,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Invalid__test_invalid[1234]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 76,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Invalid__test_invalid[65535]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 76,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestTaskQueueSize_Invalid__test_invalid[4294967295]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 76,
+          "need": "comp_req__kyron_runtime__task_queue_size",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ]
+    }
+  },
+  {
     "need": "real_arc_int_op__kyron_runtime__eb_thr_prio",
     "links": {
       "CodeLinks": [
         {
           "file": "src/kyron/src/scheduler/execution_engine.rs",
-          "line": 300,
+          "line": 304,
           "tag": "// req-Id:",
           "need": "real_arc_int_op__kyron_runtime__eb_thr_prio",
           "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_thr_prio",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
+    }
+  },
+  {
+    "need": "comp_req__kyron_runtime__worker_prio",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/execution_engine.rs",
+          "line": 305,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__worker_prio",
+          "full_line": "// req-Id: comp_req__kyron_runtime__worker_prio",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "file": "src/kyron/src/scheduler/execution_engine.rs",
+          "line": 324,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__worker_prio",
+          "full_line": "// req-Id: comp_req__kyron_runtime__worker_prio",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "file": "src/kyron/src/scheduler/workers/mod.rs",
+          "line": 84,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__worker_prio",
+          "full_line": "// req-Id: comp_req__kyron_runtime__worker_prio",
           "repo_name": "local_repo",
           "hash": "",
           "url": ""
@@ -735,7 +1302,7 @@
       "CodeLinks": [
         {
           "file": "src/kyron/src/scheduler/execution_engine.rs",
-          "line": 309,
+          "line": 314,
           "tag": "// req-Id:",
           "need": "real_arc_int_op__kyron_runtime__eb_thr_aff",
           "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_thr_aff",
@@ -748,12 +1315,137 @@
     }
   },
   {
+    "need": "comp_req__kyron_runtime__worker_affinity",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/execution_engine.rs",
+          "line": 315,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__worker_affinity",
+          "full_line": "// req-Id: comp_req__kyron_runtime__worker_affinity",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "file": "src/kyron/src/scheduler/workers/mod.rs",
+          "line": 93,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__worker_affinity",
+          "full_line": "// req-Id: comp_req__kyron_runtime__worker_affinity",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": [
+        {
+          "name": "TestThreadAffinity_Valid__test_valid[first]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 332,
+          "need": "comp_req__kyron_runtime__worker_affinity",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestThreadAffinity_Valid__test_valid[mid]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 332,
+          "need": "comp_req__kyron_runtime__worker_affinity",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestThreadAffinity_Valid__test_valid[last]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 332,
+          "need": "comp_req__kyron_runtime__worker_affinity",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestThreadAffinity_Valid__test_valid[multiple]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 332,
+          "need": "comp_req__kyron_runtime__worker_affinity",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestThreadAffinity_Valid__test_valid[all]",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 332,
+          "need": "comp_req__kyron_runtime__worker_affinity",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestThreadAffinity_OffByOne__test_invalid",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 370,
+          "need": "comp_req__kyron_runtime__worker_affinity",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestThreadAffinity_LargeCoreId__test_invalid",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 399,
+          "need": "comp_req__kyron_runtime__worker_affinity",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestThreadAffinity_AffinityMaskTooLarge__test_invalid",
+          "file": "tests/test_cases/tests/runtime/execution_engine/test_builder_params.py",
+          "line": 425,
+          "need": "comp_req__kyron_runtime__worker_affinity",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ]
+    }
+  },
+  {
     "need": "real_arc_int_op__kyron_runtime__eb_thr_sched",
     "links": {
       "CodeLinks": [
         {
           "file": "src/kyron/src/scheduler/execution_engine.rs",
-          "line": 317,
+          "line": 323,
           "tag": "// req-Id:",
           "need": "real_arc_int_op__kyron_runtime__eb_thr_sched",
           "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_thr_sched",
@@ -771,7 +1463,7 @@
       "CodeLinks": [
         {
           "file": "src/kyron/src/scheduler/execution_engine.rs",
-          "line": 326,
+          "line": 333,
           "tag": "// req-Id:",
           "need": "real_arc_int_op__kyron_runtime__eb_thr_stack",
           "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_thr_stack",
@@ -789,7 +1481,7 @@
       "CodeLinks": [
         {
           "file": "src/kyron/src/scheduler/execution_engine.rs",
-          "line": 334,
+          "line": 341,
           "tag": "// req-Id:",
           "need": "real_arc_int_op__kyron_runtime__eb_safety",
           "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_safety",
@@ -807,7 +1499,7 @@
       "CodeLinks": [
         {
           "file": "src/kyron/src/scheduler/execution_engine.rs",
-          "line": 345,
+          "line": 352,
           "tag": "// req-Id:",
           "need": "real_arc_int_op__kyron_runtime__eb_safety_q",
           "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_safety_q",
@@ -825,7 +1517,7 @@
       "CodeLinks": [
         {
           "file": "src/kyron/src/scheduler/execution_engine.rs",
-          "line": 364,
+          "line": 371,
           "tag": "// req-Id:",
           "need": "real_arc_int_op__kyron_runtime__eb_dedicated",
           "full_line": "// req-Id: real_arc_int_op__kyron_runtime__eb_dedicated",
@@ -843,7 +1535,7 @@
       "CodeLinks": [
         {
           "file": "src/kyron/src/scheduler/execution_engine.rs",
-          "line": 365,
+          "line": 372,
           "tag": "// req-Id:",
           "need": "comp_req__kyron_runtime__dedicated_worker",
           "full_line": "// req-Id: comp_req__kyron_runtime__dedicated_worker",
@@ -987,12 +1679,55 @@
     }
   },
   {
+    "need": "comp_req__kyron_runtime__task_queue_overflow",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/scheduler_mt.rs",
+          "line": 78,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__task_queue_overflow",
+          "full_line": "// req-Id: comp_req__kyron_runtime__task_queue_overflow",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": [
+        {
+          "name": "TestQueueOverflow__test_queue_overflow[test_params0]",
+          "file": "tests/test_cases/tests/runtime/worker/test_worker_queue_overflow.py",
+          "line": 47,
+          "need": "comp_req__kyron_runtime__task_queue_overflow",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "name": "TestQueueOverflow__test_queue_overflow[test_params1]",
+          "file": "tests/test_cases/tests/runtime/worker/test_worker_queue_overflow.py",
+          "line": 47,
+          "need": "comp_req__kyron_runtime__task_queue_overflow",
+          "verify_type": "partially",
+          "result": "passed",
+          "result_text": "",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ]
+    }
+  },
+  {
     "need": "comp_req__kyron_runtime__dedicated_locality",
     "links": {
       "CodeLinks": [
         {
           "file": "src/kyron/src/scheduler/scheduler_mt.rs",
-          "line": 257,
+          "line": 258,
           "tag": "// req-Id:",
           "need": "comp_req__kyron_runtime__dedicated_locality",
           "full_line": "// req-Id: comp_req__kyron_runtime__dedicated_locality",
@@ -1063,6 +1798,34 @@
           "url": ""
         }
       ]
+    }
+  },
+  {
+    "need": "comp_req__kyron_runtime__fifo_task_queue",
+    "links": {
+      "CodeLinks": [
+        {
+          "file": "src/kyron/src/scheduler/workers/worker.rs",
+          "line": 277,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__fifo_task_queue",
+          "full_line": "// req-Id: comp_req__kyron_runtime__fifo_task_queue",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        },
+        {
+          "file": "src/kyron-foundation/src/containers/spmc_queue.rs",
+          "line": 354,
+          "tag": "// req-Id:",
+          "need": "comp_req__kyron_runtime__fifo_task_queue",
+          "full_line": "// req-Id: comp_req__kyron_runtime__fifo_task_queue",
+          "repo_name": "local_repo",
+          "hash": "",
+          "url": ""
+        }
+      ],
+      "TestLinks": []
     }
   }
 ]
