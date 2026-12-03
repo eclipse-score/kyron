@@ -200,13 +200,13 @@ fn requeue(queue: &TriggerQueue<TaskRef>, task: TaskRef) {
 
 #[cfg(test)]
 #[cfg(not(loom))]
+#[cfg(not(miri))] // Provenance issues
 mod tests {
     use super::*;
     use crate::scheduler::driver::Drivers;
     use crate::scheduler::scheduler_mt::scheduler_new;
 
     #[test]
-    #[cfg(not(miri))] // Provenance issues
     #[should_panic(expected = "overflow")]
     fn requeue_into_full_safety_queue_is_not_recoverable() {
         let drivers = Drivers::new();

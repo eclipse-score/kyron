@@ -387,6 +387,7 @@ mod tests {
         assert!(!scheduler.try_transition_worker_to_searching());
     }
 
+    #[cfg(not(miri))] // Only used by tests that Miri skips
     fn dummy_task(scheduler: &Arc<AsyncScheduler>) -> TaskRef {
         let worker_id = crate::testing::create_mock_worker_id(0, 0);
         let task = Arc::new(crate::AsyncTask::new(
