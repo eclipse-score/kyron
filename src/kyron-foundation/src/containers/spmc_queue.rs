@@ -351,6 +351,7 @@ impl<T: Send> SpmcStealQueue<T> {
         num_items
     }
 
+    // req-Id: comp_req__kyron_runtime__fifo_task_queue
     fn pop_local(&self) -> Option<T> {
         let mut tail: u64 = self.tail.load(Ordering::Acquire); // Modified by multiple threads
 

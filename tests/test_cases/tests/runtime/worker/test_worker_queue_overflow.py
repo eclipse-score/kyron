@@ -13,6 +13,7 @@
 from typing import Any
 
 import pytest
+from cit_properties import add_test_properties
 from cit_scenario import CitScenario
 from result_code import ResultCode
 from testing_utils import ScenarioResult
@@ -23,9 +24,10 @@ class TestQueueOverflow(CitScenario):
     def scenario_name(self) -> str:
         return "runtime.worker.basic"
 
-    @pytest.fixture(scope="class", params=[(1, 10), (2, 100), (128, 1000)])
+    @pytest.fixture(scope="class", params=[(2, 100), (128, 1000)])
     def test_params(self, request: pytest.FixtureRequest) -> tuple[int, int]:
-        # Tuple contains queue size and number of tasks.
+        # Tuple contains queue size and number of tasks. The tasks exceed the local queue and the
+        # global queue (32 tasks) together.
         return request.param
 
     @pytest.fixture(scope="class")
@@ -42,7 +44,13 @@ class TestQueueOverflow(CitScenario):
     def expect_command_failure(self) -> bool:
         return True
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__task_queue_overflow"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_queue_overflow(self, results: ScenarioResult) -> None:
+        """Verify that spawning into full local and global task queues is reported with a panic."""
         # SIGKILL is raised intermittently.
         # Behavior to be clarified.
         assert results.return_code in (ResultCode.SIGABRT, ResultCode.SIGKILL)

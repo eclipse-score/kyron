@@ -100,7 +100,7 @@ configured through ``ExecutionEngineBuilder``:
    * - ``workers(cnt)``
      - Number of async workers, 1 to 128.
    * - ``task_queue_size(size)``
-     - Task queue size of each async worker. Must be a power of two.
+     - Task queue size of each async worker. Must be a power of two and at least 2.
    * - ``thread_priority(prio)`` and ``thread_scheduler(type)``
      - OS priority and scheduler type of the async workers. Configure both. If either is
        unset, both are inherited from the parent thread.
@@ -124,6 +124,25 @@ Each engine has its own thread pool, and engines do not share workers, so a sepa
 isolates a workload. Tasks within an engine have equal priority and are scheduled
 cooperatively: a task that blocks occupies its worker until it yields. Blocking work belongs
 on a dedicated worker.
+
+Long-Running Operations
+-----------------------
+
+This guideline realizes :need:`comp_req__kyron_runtime__yield_guideline`.
+
+Tasks are scheduled cooperatively. A task keeps its async worker until it reaches an
+``.await`` that is not ready, so a long computation delays every other task queued on that
+worker.
+
+* Divide a long computation into segments, and call ``kyron::futures::yield_now().await``
+  between them. The task then goes back to the queue, and the worker runs the other queued
+  tasks first.
+* Choose the segment size so that one segment runs for a short time compared with the latency
+  that the other tasks of the engine need.
+* Do not rely on a scheduling order after ``yield_now``. The task only gives other queued tasks
+  a chance to run.
+* Move work that cannot be divided, such as blocking system calls or third-party libraries
+  with blocking calls, to a dedicated worker (``spawn_on_dedicated``) instead.
 
 Examples
 ========

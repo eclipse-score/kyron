@@ -15,6 +15,8 @@ use ::core::future::Future;
 use ::core::pin::Pin;
 use ::core::task::{Context, Poll};
 
+// req-Id: real_arc_int_op__kyron_runtime__yield_now
+// req-Id: comp_req__kyron_runtime__yield_now
 ///
 /// The calling async task gives up for other queued tasks to run and the self is immediately put into notifid state to run.
 /// User shall not assume any order of scheduling based on yield.

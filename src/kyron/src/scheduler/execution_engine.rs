@@ -283,14 +283,18 @@ impl ExecutionEngineBuilder {
     }
 
     // req-Id: real_arc_int_op__kyron_runtime__eb_queue_size
+    // req-Id: comp_req__kyron_runtime__task_queue_size
     ///
     /// Configure queue size with `size` for each async worker.
-    /// >ATTENTION: `size` has to be power of two
+    /// >ATTENTION: `size` has to be power of two and at least 2
+    ///
+    /// A full queue moves half of its tasks to the global queue, and stealing takes half of a
+    /// queue, so a queue needs room for at least 2 tasks.
     ///
     pub fn task_queue_size(mut self, size: u32) -> Self {
         assert!(
-            size.is_power_of_two(),
-            "Task queue size ({}) must be power of two",
+            size >= 2 && size.is_power_of_two(),
+            "Task queue size ({}) must be power of two and at least 2",
             size
         );
         self.queue_size = size;
@@ -298,6 +302,7 @@ impl ExecutionEngineBuilder {
     }
 
     // req-Id: real_arc_int_op__kyron_runtime__eb_thr_prio
+    // req-Id: comp_req__kyron_runtime__worker_prio
     /// Configures thread priority for the async workers.
     /// Ensure to configure scheduler type also.
     /// If priority or scheduler type is `None`, then both attributes will be inherited from parent thread.
@@ -307,6 +312,7 @@ impl ExecutionEngineBuilder {
     }
 
     // req-Id: real_arc_int_op__kyron_runtime__eb_thr_aff
+    // req-Id: comp_req__kyron_runtime__worker_affinity
     /// Configures thread affinity for the async workers.
     /// Input is an array of CPU core ids that the thread can run on.
     pub fn thread_affinity(mut self, affinity: &[usize]) -> Self {
@@ -315,6 +321,7 @@ impl ExecutionEngineBuilder {
     }
 
     // req-Id: real_arc_int_op__kyron_runtime__eb_thr_sched
+    // req-Id: comp_req__kyron_runtime__worker_prio
     /// Configures the scheduler type for the async workers.
     /// Ensure to configure priority also.
     /// If priority or scheduler type is `None`, then both attributes will be inherited from parent thread.
@@ -530,6 +537,12 @@ mod tests {
     fn create_with_wrong_task_queue_size_fails() {
         let mut result1 = panic::catch_unwind(|| {
             ExecutionEngineBuilder::new().task_queue_size(0).build();
+        });
+
+        assert!(result1.is_err());
+
+        result1 = panic::catch_unwind(|| {
+            ExecutionEngineBuilder::new().task_queue_size(1).build();
         });
 
         assert!(result1.is_err());
