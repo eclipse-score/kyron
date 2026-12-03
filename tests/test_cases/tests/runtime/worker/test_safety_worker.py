@@ -46,10 +46,16 @@ class TestEnsureSafetyPositive(CitScenario):
             }
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__safety_api"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_safety_enabled(
         self,
         logs_info_level: LogContainer,
     ) -> None:
+        """Verify that ensure_safety_enabled passes when the engine has a safety worker."""
         assert logs_info_level.find_log(field="message", value="Running!")
 
 
@@ -73,10 +79,16 @@ class TestEnsureSafetyNegative(CitScenario):
             }
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__safety_api"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_safety_enabled(
         self,
         results: ScenarioResult,
     ) -> None:
+        """Verify that ensure_safety_enabled reports an error when the engine has no safety worker."""
         assert results.return_code == ResultCode.SIGABRT
 
         assert results.stderr
@@ -103,11 +115,17 @@ class TestEnsureSafetyOutsideAsyncContext(CitScenario):
             }
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__safety_api"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_safety_enabled(
         self,
         logs: LogContainer,  # to capture kyron logs
         results: ScenarioResult,
     ) -> None:
+        """Verify that ensure_safety_enabled reports an error outside the runtime."""
         assert results.return_code == ResultCode.PANIC
 
         error_log = logs.find_log(field="level", value="ERROR")
@@ -225,10 +243,16 @@ class TestSafeApiWithoutSafetyWorker(CitScenario):
             }
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__safety_api"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_safety_worker_is_not_created(
         self,
         logs: LogContainer,  # to capture kyron logs
     ) -> None:
+        """Verify that no safety worker is started when the engine has none."""
         assert (
             logs.find_log(
                 field="message",
@@ -237,10 +261,16 @@ class TestSafeApiWithoutSafetyWorker(CitScenario):
             is None
         ), "Safety worker should not be created"
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__safety_api"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_tasks_executed_correctly(
         self,
         logs_info_level: LogContainer,
     ) -> None:
+        """Verify that the safety API runs the tasks like the regular API without a safety worker."""
         task_flow_result = [log.name for log in logs_info_level.get_logs(field="name")]
         expected_task_flow = ["main_begin", "failing_task", "main_end"]
         assert task_flow_result == expected_task_flow, "Tasks did not execute as expected"
@@ -287,11 +317,17 @@ class TestQueuedSafetyWorkerTasks(CitScenario):
             },
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__safety_err_handling"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_safety_worker_execution(
         self,
         logs: LogContainer,  # to capture safety worker thread id
         logs_info_level: LogContainer,
     ) -> None:
+        """Verify that the error of the failing safety tasks is handled on the safety worker thread."""
         safety_worker_tid = get_safety_worker_tid(logs)
 
         safety_worker_tasks = logs_info_level.get_logs(field="thread_id", value=safety_worker_tid)
@@ -299,11 +335,17 @@ class TestQueuedSafetyWorkerTasks(CitScenario):
         assert hasattr(safety_worker_tasks[0], "safe_task_handler")
         assert safety_worker_tasks[0].is_error
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__safety_err_handling"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_regular_worker_execution(
         self,
         task_count: int,
         logs_info_level: LogContainer,
     ) -> None:
+        """Verify that every failing safety task runs."""
         main_begin_task = logs_info_level.find_log(field="name", value="main_begin")
         assert main_begin_task is not None
 
@@ -339,6 +381,11 @@ class TestSafeWorkerHeavyLoad(CitScenario):
             },
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__safety_err_handling"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_safety_worker_execution(
         self,
         logs: LogContainer,  # to capture safety worker thread id
@@ -375,12 +422,18 @@ class TestSafeWorkerHeavyLoad(CitScenario):
             "The safety worker shall run only error handlers"
         )
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__safety_err_handling"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_regular_worker_execution(
         self,
         logs_info_level: LogContainer,
         successful_task_count: int,
         fail_task_count: int,
     ) -> None:
+        """Verify that all successful and failing tasks run under load."""
         assert logs_info_level.get_logs(field="name", value="main_begin") is not None
         assert logs_info_level.get_logs(field="name", value="main_end") is not None
 

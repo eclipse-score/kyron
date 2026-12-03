@@ -205,7 +205,7 @@ Component Kyron Runtime Work products List
    * - :need:`wp__requirements_comp`
      - :need:`gd_temp__req_comp_req`
      - :ndf:`copy('status', need_id='gd_temp__req_comp_req')`
-     - :need:`doc__kyron_runtime_requirements` (executor core requirements; further areas pending)
+     - :need:`doc__kyron_runtime_requirements` (executor core, plus minimal requirements for timers, channels, networking, reusable spawn, worker thread parameters and the safety API; I/O and IPC pending)
 
    * - :need:`wp__requirements_comp_aou`
      - :need:`gd_temp__req_aou_req`
@@ -446,4 +446,10 @@ Component Kyron Foundation Architecture Status
 Deviations from Module Safety Plan
 ----------------------------------
 
-None.
+* **Component requirements without a parent feature requirement.** Some
+  :need:`comp__kyron_runtime` requirements (worker thread parameters, reusable spawn, TCP, UDP,
+  safety API and safety worker error handling) have no ``derived_from`` link, which
+  :need:`gd_req__req_linkage` requires. The platform has no feature requirement for these areas
+  yet. They are listed in :ref:`kyron_runtime_reqs_without_parent` and are linked when the
+  platform adds parents
+  (`eclipse-score/score#2029 <https://github.com/eclipse-score/score/issues/2029>`_).

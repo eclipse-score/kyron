@@ -463,7 +463,13 @@ class TestThreadStackSize_Valid(TestThreadStackSize):
     def thread_stack_size(self, request: pytest.FixtureRequest) -> int:
         return request.param
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__thread_params"],
+        test_type="requirements-based",
+        derivation_technique="boundary-values",
+    )
     def test_valid(self, results: ScenarioResult) -> None:
+        """Verify that the async workers start with a valid configured stack size."""
         assert results.return_code == ResultCode.SUCCESS
 
 
@@ -484,7 +490,13 @@ class TestThreadStackSize_TooSmall(TestThreadStackSize):
     def expect_command_failure(self) -> bool:
         return True
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__thread_params"],
+        test_type="requirements-based",
+        derivation_technique="boundary-values",
+    )
     def test_invalid(self, results: ScenarioResult) -> None:
+        """Verify that an async worker stack size below the operating system minimum is rejected."""
         assert results.return_code == ResultCode.PANIC
         assert results.stderr is not None
         assert "called `Result::unwrap()` on an `Err` value: StackSizeTooSmall" in results.stderr

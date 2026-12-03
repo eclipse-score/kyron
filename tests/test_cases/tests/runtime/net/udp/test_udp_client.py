@@ -18,6 +18,7 @@ from threading import Thread
 from typing import Any, Generator
 
 import pytest
+from cit_properties import add_test_properties
 from cit_scenario import CitScenario
 from testing_utils import LogContainer
 from testing_utils.net import Address, IPAddress
@@ -129,7 +130,13 @@ class TestUdpClient(UdpClientBase):
     def server_ready(self, udp_server_echo: UdpServer) -> None:
         return None
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__udp"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_send_receive(self, message: str, udp_server_echo: UdpServer, logs_info_level: LogContainer) -> None:
+        """Verify that a UDP socket sends to and receives from an echo server."""
         log = logs_info_level.find_log("received_message")
         assert log is not None
         assert log.received_message == message
@@ -144,7 +151,13 @@ class TestUnconnectedSend(UdpClientBase):
     def client_type(self) -> str:
         return "unconnected"
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__udp"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_error(self, logs_info_level: LogContainer) -> None:
+        """Verify that sending on an unconnected socket without a destination is reported as an error."""
         log = logs_info_level.find_log("send_error")
         assert log is not None
         assert (

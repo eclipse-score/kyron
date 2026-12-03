@@ -93,10 +93,16 @@ class TestSpawnFromReusable(CitScenario):
             },
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__reusable_spawn"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_no_pool_overflow(
         self,
         logs_info_level: LogContainer,
     ) -> None:
+        """Verify that spawning within the pool size takes futures without an error."""
         error_message = logs_info_level.find_log(field="name", value="error")
         assert error_message is None, "No error is expected during run"
 
@@ -146,10 +152,16 @@ class TestSpawnFromReusableWithOverflow(CitScenario):
             },
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__reusable_spawn"],
+        test_type="interface-test",
+        derivation_technique="boundary-values",
+    )
     def test_pool_overflow(
         self,
         logs_info_level: LogContainer,
     ) -> None:
+        """Verify that taking a future from the exhausted pool fails with NoData."""
         error_message = logs_info_level.find_log(field="name", value="error")
         assert error_message is not None
         assert error_message.value == "NoData", "Expected error 'NoData'"
@@ -200,10 +212,16 @@ class TestSpawnFromReusableWithReuse(CitScenario):
             },
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__reusable_spawn"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_no_pool_overflow(
         self,
         logs_info_level: LogContainer,
     ) -> None:
+        """Verify that futures are available again after their tasks complete."""
         error_message = logs_info_level.find_log(field="name", value="error")
         assert error_message is None, "No error is expected during task reuse"
 
@@ -348,10 +366,16 @@ class TestSpawnFromReusableOnDedicated(CitScenario):
             },
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__reusable_spawn"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_no_pool_overflow(
         self,
         logs_info_level: LogContainer,
     ) -> None:
+        """Verify that spawning on the dedicated worker within the pool size takes futures without an error."""
         error_message = logs_info_level.find_log(field="name", value="error")
         assert error_message is None, "No error is expected during run"
 
@@ -407,10 +431,16 @@ class TestSpawnFromReusableOnDedicatedWithOverflow(CitScenario):
             },
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__reusable_spawn"],
+        test_type="interface-test",
+        derivation_technique="boundary-values",
+    )
     def test_pool_overflow(
         self,
         logs_info_level: LogContainer,
     ) -> None:
+        """Verify that taking a future for the dedicated worker from the exhausted pool fails with NoData."""
         error_message = logs_info_level.find_log(field="name", value="error")
         assert error_message is not None
         assert error_message.value == "NoData", "Expected error 'NoData'"
@@ -465,10 +495,16 @@ class TestSpawnFromReusableOnDedicatedWithReuse(CitScenario):
             },
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__reusable_spawn"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_no_pool_overflow(
         self,
         logs_info_level: LogContainer,
     ) -> None:
+        """Verify that futures for the dedicated worker are available again after their tasks complete."""
         error_message = logs_info_level.find_log(field="name", value="error")
         assert error_message is None, "No error is expected during task reuse"
 

@@ -105,6 +105,7 @@ impl<OutType> ReusableBoxFuturePool<OutType> {
     /// - `Err(CommonErrors::NoData)` — if there is no next free future
     /// - `Err(CommonErrors::GenericError)` — if layout of provided future does not match to layout provided to very first call into this function
     ///
+    // req-Id: comp_req__kyron_runtime__reusable_spawn
     pub fn next<U>(&mut self, future: U) -> Result<ReusableBoxFuture<OutType>, CommonErrors>
     where
         U: Future<Output = OutType> + Send + 'static,

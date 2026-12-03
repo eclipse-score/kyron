@@ -14,6 +14,7 @@ import math
 from typing import Any
 
 import pytest
+from cit_properties import add_test_properties
 from cit_scenario import CitScenario
 from testing_utils import LogContainer
 
@@ -50,7 +51,13 @@ class TestSleepDuration(CitScenario):
             },
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__sleep"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_completeness(self, non_blocking_sleep_tasks: list[dict[str, Any]], logs_info_level: LogContainer):
+        """Verify that every sleeping task completes."""
         for task in non_blocking_sleep_tasks:
             task_id = task["id"]
             entries = logs_info_level.get_logs(field="id", value=task_id)
@@ -59,9 +66,15 @@ class TestSleepDuration(CitScenario):
             assert entries[0].location == "begin"
             assert entries[1].location == "end"
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__sleep"],
+        test_type="requirements-based",
+        derivation_technique="boundary-values",
+    )
     def test_sleep_duration_strict(
         self, non_blocking_sleep_tasks: list[dict[str, Any]], sleep_duration_ms: int, logs_info_level: LogContainer
     ):
+        """Verify that no sleep completes before the requested duration."""
         for task in non_blocking_sleep_tasks:
             (begin_entry, end_entry) = logs_info_level.get_logs(field="id", value=task["id"])
             sleep_result_ms = (end_entry.timestamp - begin_entry.timestamp).total_seconds() * 1000
@@ -110,6 +123,11 @@ class TestMultipleSleepsWithRegularTasks(CitScenario):
             },
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__sleep"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_task_completeness(
         self,
         non_blocking_sleep_tasks: list[dict[str, Any]],
@@ -117,6 +135,7 @@ class TestMultipleSleepsWithRegularTasks(CitScenario):
         logs_info_level: LogContainer,
     ):
         # non_blocking_sleep_entries = logs_info_level.get_logs(field="id", pattern="non_blocking_sleep*")
+        """Verify that the sleeping and the regular tasks all complete."""
         non_blocking_sleep_group = logs_info_level.get_logs(field="id", pattern="non_blocking_sleep*").group_by(
             "location"
         )
@@ -130,7 +149,13 @@ class TestMultipleSleepsWithRegularTasks(CitScenario):
         non_sleep_entries = logs_info_level.get_logs(field="id", pattern="non_sleep*")
         assert len(non_sleep_entries) == len(non_sleep_tasks), "Not all non-sleep tasks executed."
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__sleep"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_sleep_duration(self, non_blocking_sleep_tasks: list[dict[str, Any]], logs_info_level: LogContainer):
+        """Verify that each sleep lasts at least the requested duration."""
         for task in non_blocking_sleep_tasks:
             entries = logs_info_level.get_logs(field="id", value=task["id"])
             assert len(entries) == 2, "Expected two entries for the task."
@@ -187,6 +212,11 @@ class TestMultipleSleepsWithBlockedWorkers(CitScenario):
             },
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__sleep"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_task_completeness(
         self,
         non_blocking_sleep_tasks: list[dict[str, Any]],
@@ -194,6 +224,7 @@ class TestMultipleSleepsWithBlockedWorkers(CitScenario):
         non_sleep_tasks: list[str],
         logs_info_level: LogContainer,
     ):
+        """Verify that the sleeping, blocking and regular tasks all complete while workers are blocked."""
         non_blocking_sleep_entries = logs_info_level.get_logs(field="id", pattern="non_blocking_sleep*")
         expected_non_blocking_count = len(non_blocking_sleep_tasks) * 2  # 2 for begin and end
         assert len(non_blocking_sleep_entries) == expected_non_blocking_count, (
@@ -207,7 +238,13 @@ class TestMultipleSleepsWithBlockedWorkers(CitScenario):
         non_sleep_entries = logs_info_level.get_logs(field="id", pattern="non_sleep*")
         assert len(non_sleep_entries) == len(non_sleep_tasks), "Not all non-sleep tasks executed."
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__sleep"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_sleep_duration(self, non_blocking_sleep_tasks: list[dict[str, Any]], logs_info_level: LogContainer):
+        """Verify that each sleep lasts at least the requested duration while workers are blocked."""
         for task in non_blocking_sleep_tasks:
             entries = logs_info_level.get_logs(field="id", value=task["id"])
             assert len(entries) == 2, "Expected two entries for the task."

@@ -375,6 +375,11 @@ class TestDedicatedWorkerPriority(CitScenario):
 
         return self._run_command(command, execution_timeout, args, kwargs)
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__thread_params"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_valid(
         self,
         logs_info_level: LogContainer,
@@ -382,6 +387,7 @@ class TestDedicatedWorkerPriority(CitScenario):
         num_dedicated: int,
     ) -> None:
         # Find logs with worker IDs.
+        """Verify that each dedicated worker runs with its configured thread priority."""
         worker_logs = logs_info_level.get_logs(field="id", pattern="dedicated_worker_.*")
         assert len(worker_logs) == num_dedicated
 
@@ -474,6 +480,11 @@ class TestDedicatedWorkerAffinity_Valid(TestDedicatedWorkerAffinity):
             case _:
                 raise RuntimeError(f"Invalid test mode: {mode}")
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__dedicated_affinity"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_valid(
         self,
         logs_info_level: LogContainer,
@@ -481,6 +492,7 @@ class TestDedicatedWorkerAffinity_Valid(TestDedicatedWorkerAffinity):
         num_dedicated: int,
     ) -> None:
         # Find logs with worker IDs.
+        """Verify that each dedicated worker runs with its configured CPU affinity."""
         worker_logs = logs_info_level.get_logs(field="id", pattern="dedicated_worker_.*")
         assert len(worker_logs) == num_dedicated
 
@@ -504,10 +516,16 @@ class TestDedicatedWorkerAffinity_OffByOne(TestDedicatedWorkerAffinity):
     def expect_command_failure(self) -> bool:
         return True
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__dedicated_affinity"],
+        test_type="requirements-based",
+        derivation_technique="boundary-values",
+    )
     def test_invalid(
         self,
         results: ScenarioResult,
     ) -> None:
+        """Verify that an affinity naming the first CPU core outside the supported range is rejected."""
         assert results.return_code == ResultCode.PANIC
         assert results.stderr is not None
         assert (
@@ -527,7 +545,13 @@ class TestDedicatedWorkerAffinity_LargeCoreId(TestDedicatedWorkerAffinity):
     def expect_command_failure(self) -> bool:
         return True
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__dedicated_affinity"],
+        test_type="requirements-based",
+        derivation_technique="boundary-values",
+    )
     def test_invalid(self, results: ScenarioResult) -> None:
+        """Verify that an affinity with a large CPU core ID is rejected."""
         assert results.return_code == ResultCode.PANIC
         assert results.stderr is not None
         assert (
@@ -547,7 +571,13 @@ class TestDedicatedWorkerAffinity_AffinityMaskTooLarge(TestDedicatedWorkerAffini
     def expect_command_failure(self) -> bool:
         return True
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__dedicated_affinity"],
+        test_type="requirements-based",
+        derivation_technique="boundary-values",
+    )
     def test_invalid(self, results: ScenarioResult) -> None:
+        """Verify that an affinity mask larger than the supported range is rejected."""
         assert results.return_code == ResultCode.PANIC
         assert results.stderr is not None
         assert (
@@ -582,7 +612,13 @@ class TestDedicatedWorkerStackSize_Valid(TestDedicatedWorkerStackSize):
     def thread_stack_size(self, request: pytest.FixtureRequest) -> int:
         return request.param
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__thread_params"],
+        test_type="requirements-based",
+        derivation_technique="boundary-values",
+    )
     def test_valid(self, results: ScenarioResult) -> None:
+        """Verify that a dedicated worker starts with a valid configured stack size."""
         assert results.return_code == ResultCode.SUCCESS
 
 
@@ -603,7 +639,13 @@ class TestDedicatedWorkerStackSize_TooSmall(TestDedicatedWorkerStackSize):
     def expect_command_failure(self) -> bool:
         return True
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__thread_params"],
+        test_type="requirements-based",
+        derivation_technique="boundary-values",
+    )
     def test_invalid(self, results: ScenarioResult) -> None:
+        """Verify that a dedicated worker stack size below the operating system minimum is rejected."""
         assert results.return_code == ResultCode.PANIC
         assert results.stderr is not None
         assert "called `Result::unwrap()` on an `Err` value: StackSizeTooSmall" in results.stderr

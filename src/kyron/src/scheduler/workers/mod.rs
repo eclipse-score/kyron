@@ -90,11 +90,13 @@ where
         tb = tb.scheduler(scheduler_type.into());
     }
 
+    // req-Id: comp_req__kyron_runtime__dedicated_affinity
     // req-Id: comp_req__kyron_runtime__worker_affinity
     if let Some(affinity) = &thread_params.affinity {
         tb = tb.affinity(affinity);
     }
 
+    // req-Id: comp_req__kyron_runtime__thread_params
     if let Some(stack_size) = thread_params.stack_size {
         return tb.stack_size(stack_size).spawn(f);
     }

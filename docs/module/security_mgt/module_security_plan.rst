@@ -236,7 +236,7 @@ One set of work products for the module and one set for each component of the mo
      - :need:`gd_temp__req_comp_req`
      - :ndf:`copy('status', need_id='gd_temp__req_comp_req')`
      - none yet
-     - :need:`doc__kyron_runtime_requirements` (executor core requirements; further areas pending)
+     - :need:`doc__kyron_runtime_requirements` (executor core, plus minimal requirements for timers, channels, networking, reusable spawn, worker thread parameters and the safety API; I/O and IPC pending)
      - :ndf:`copy('status', need_id='doc__kyron_runtime_requirements')`
 
    * - :need:`wp__requirements_comp_aou`

@@ -22,6 +22,7 @@ use crate::{
 use core::net::SocketAddr;
 use std::io::Error;
 
+// req-Id: comp_req__kyron_runtime__udp
 pub struct UdpSocket {
     socket: BridgedFd<UdpSocketBridge<AsyncSelector>>,
 }
