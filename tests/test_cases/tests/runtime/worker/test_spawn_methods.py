@@ -154,11 +154,17 @@ class TestSpawnFromReusableWithOverflow(CitScenario):
         assert error_message is not None
         assert error_message.value == "NoData", "Expected error 'NoData'"
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__async_task_exec"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_task_execution(
         self,
         pool_size: int,
         logs_info_level: LogContainer,
     ) -> None:
+        """Verify that every task spawned from a reusable pool runs to completion, up to the pool size."""
         executed_tasks = logs_info_level.get_logs(field="name", pattern=r"task_\d+")
         assert len(executed_tasks) == pool_size, "All spawned tasks should be executed"
 
@@ -201,12 +207,18 @@ class TestSpawnFromReusableWithReuse(CitScenario):
         error_message = logs_info_level.find_log(field="name", value="error")
         assert error_message is None, "No error is expected during task reuse"
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__async_task_exec"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_task_execution(
         self,
         task_count: int,
         iterations: int,
         logs_info_level: LogContainer,
     ) -> None:
+        """Verify that tasks spawned again from reused futures run to completion in every iteration."""
         executed_tasks = logs_info_level.get_logs(field="name", pattern=r"task_\d+")
         assert len(executed_tasks) == task_count * iterations, "All spawned tasks should be executed"
 
@@ -403,11 +415,17 @@ class TestSpawnFromReusableOnDedicatedWithOverflow(CitScenario):
         assert error_message is not None
         assert error_message.value == "NoData", "Expected error 'NoData'"
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__async_task_exec", "comp_req__kyron_runtime__dedicated_worker"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_task_execution(
         self,
         pool_size: int,
         logs_info_level: LogContainer,
     ) -> None:
+        """Verify that the reusable tasks on the dedicated worker and the regular task run to completion."""
         executed_dedicated_tasks = logs_info_level.get_logs(field="name", pattern=r"task_\d+")
         assert len(executed_dedicated_tasks) == pool_size, "All spawned tasks should be executed"
 
@@ -454,20 +472,32 @@ class TestSpawnFromReusableOnDedicatedWithReuse(CitScenario):
         error_message = logs_info_level.find_log(field="name", value="error")
         assert error_message is None, "No error is expected during task reuse"
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__async_task_exec"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_regular_task_execution(
         self,
         iterations: int,
         logs_info_level: LogContainer,
     ) -> None:
+        """Verify that the regular task runs to completion on the async workers in every iteration."""
         regular_worker_task = logs_info_level.get_logs(field="name", value="regular_task")
         assert len(regular_worker_task) == iterations, f"Regular task should be executed {iterations} times"
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__dedicated_worker"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_dedicated_task_execution(
         self,
         task_count: int,
         iterations: int,
         logs_info_level: LogContainer,
     ) -> None:
+        """Verify that the reusable tasks spawned on the dedicated worker run to completion in every iteration."""
         executed_dedicated_tasks = logs_info_level.get_logs(field="name", pattern=r"task_\d+")
         assert len(executed_dedicated_tasks) == task_count * iterations, "All spawned tasks should be executed"
 
@@ -508,7 +538,13 @@ class TestSpawnFromReusableOnDedicatedInvalidWorker(CitScenario):
     def expect_command_failure(self) -> bool:
         return True
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__dedicated_unknown_id"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_invalid_usage(self, results: ScenarioResult) -> None:
+        """Verify that spawning a reusable future on an unregistered dedicated worker ID is rejected."""
         # Panic inside async causes 'SIGABRT'.
         # TODO: determine this should be panic, and not an error.  # noqa: FIX002
         assert results.return_code == ResultCode.SIGABRT

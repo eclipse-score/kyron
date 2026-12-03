@@ -34,10 +34,11 @@ jobs:
       test-command: coverage
       bazel-configs: llvm_cov
       test-args: --build_tests_only
-      # Gate carried over from the legacy blanket flow (--min-line-coverage
-      # 44). The LLVM pipeline measures 74.4% raw lines at introduction
-      # (untested files now count as exact 0%), so 44 stays a safe floor;
-      # ratchet once a baseline is agreed.
-      coverage-threshold: 44
+      # Effective line coverage measured by @score_coverage on main f21d63d:
+      # 74.45% (8040 of 10798 lines, no justifications; untested files count
+      # as 0%). The gate keeps about 2.5 points of headroom below that.
+      # Raise it when coverage grows; justify lines in the YAML below
+      # instead of lowering it.
+      coverage-threshold: 72
       coverage-justifications: tools/coverage/coverage_justifications.yaml
       cache-key: rust-coverage
