@@ -67,7 +67,8 @@ about the current state:
 
 * Every ``unsafe`` block, function and implementation carries a ``SAFETY`` justification.
   Today many of them do not.
-* The component architecture includes dynamic views of the scheduler and the safety worker.
+* The dynamic views of the scheduler and the safety worker are detailed enough for the
+  ASIL B safety analyses.
 
 The complexity analysis already reports against both the QM and the ASIL B limits, see the
 module verification report.
@@ -220,7 +221,7 @@ Component Kyron Runtime Work products List
    * - :need:`wp__component_arch`
      - :need:`gd_temp__arch_comp`
      - :ndf:`copy('status', need_id='gd_temp__arch_comp')`
-     - :need:`doc__kyron_runtime_architecture` (static view and runtime API interface for the executor core; further areas pending)
+     - :need:`doc__kyron_runtime_architecture` (static view, three dynamic views and an interface for each runtime part; requirement links and interface operations for the executor core only)
 
    * - :need:`wp__sw_arch_verification`
      - :need:`gd_chklst__arch_inspection_checklist`
@@ -292,7 +293,7 @@ Component Kyron Foundation Work products List
    * - :need:`wp__component_arch`
      - :need:`gd_temp__arch_comp`
      - :ndf:`copy('status', need_id='gd_temp__arch_comp')`
-     - :need:`doc__kyron_foundation_architecture` (component need only, no static view yet)
+     - :need:`doc__kyron_foundation_architecture` (static view, dynamic view and interface; no requirement links yet)
 
    * - :need:`wp__sw_arch_verification`
      - :need:`gd_chklst__arch_inspection_checklist`
