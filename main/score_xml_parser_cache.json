@@ -996,6 +996,18 @@
     "url": ""
   },
   {
+    "name": "TestRuntimeYieldingTasks__test_tasks_polled_until_complete",
+    "file": "tests/test_cases/tests/runtime/worker/test_worker_basic.py",
+    "line": 132,
+    "need": "comp_req__kyron_runtime__async_task_exec",
+    "verify_type": "partially",
+    "result": "passed",
+    "result_text": "",
+    "repo_name": "local_repo",
+    "hash": "",
+    "url": ""
+  },
+  {
     "name": "TestQueueOverflow__test_queue_overflow[test_params0]",
     "file": "tests/test_cases/tests/runtime/worker/test_worker_queue_overflow.py",
     "line": 47,
