@@ -100,11 +100,17 @@ class TestSpawnFromReusable(CitScenario):
         error_message = logs_info_level.find_log(field="name", value="error")
         assert error_message is None, "No error is expected during run"
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__async_task_exec"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_task_execution(
         self,
         task_count: int,
         logs_info_level: LogContainer,
     ) -> None:
+        """Verify that every task spawned with the reusable spawn API is executed."""
         executed_tasks = logs_info_level.get_logs(field="name", pattern=r"task_\d+")
         assert len(executed_tasks) == task_count, "All spawned tasks should be executed"
 
@@ -288,9 +294,9 @@ class TestSpawnFromBoxedOnDedicatedInvalidWorker(CitScenario):
         return True
 
     @add_test_properties(
-        fully_verifies=["comp_req__kyron_runtime__dedicated_unknown_id"],
+        partially_verifies=["comp_req__kyron_runtime__dedicated_unknown_id"],
         test_type="interface-test",
-        derivation_technique="error-guessing",
+        derivation_technique="requirements-analysis",
     )
     def test_invalid_usage(self, results: ScenarioResult) -> None:
         """Verify that spawning a boxed future on an unregistered dedicated worker ID is rejected."""
@@ -337,11 +343,17 @@ class TestSpawnFromReusableOnDedicated(CitScenario):
         error_message = logs_info_level.find_log(field="name", value="error")
         assert error_message is None, "No error is expected during run"
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__dedicated_locality", "comp_req__kyron_runtime__async_task_exec"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_task_to_worker_assignment(
         self,
         task_count: int,
         logs_info_level: LogContainer,
     ) -> None:
+        """Verify that reusable tasks spawned on a dedicated worker run on its thread, apart from async tasks."""
         dedicated_worker_tasks = logs_info_level.get_logs(field="name", pattern=r"task_\d+")
         assert len(dedicated_worker_tasks) == task_count, "All dedicated tasks should be executed"
 

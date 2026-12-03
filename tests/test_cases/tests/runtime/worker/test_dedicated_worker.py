@@ -98,9 +98,9 @@ class TestSpawnToUnregisteredWorker(CitScenario):
         return True
 
     @add_test_properties(
-        fully_verifies=["comp_req__kyron_runtime__dedicated_unknown_id"],
+        partially_verifies=["comp_req__kyron_runtime__dedicated_unknown_id"],
         test_type="requirements-based",
-        derivation_technique="error-guessing",
+        derivation_technique="requirements-analysis",
     )
     def test_invalid(self, results: ScenarioResult) -> None:
         """Verify that spawning on an unregistered dedicated worker ID is a non-recoverable error."""
@@ -137,7 +137,7 @@ class TestReregisterDedicatedWorker(CitScenario):
     @add_test_properties(
         partially_verifies=["comp_req__kyron_runtime__dedicated_worker"],
         test_type="requirements-based",
-        derivation_technique="error-guessing",
+        derivation_technique="requirements-analysis",
     )
     def test_invalid(self, results: ScenarioResult) -> None:
         """Verify that registering the same dedicated worker ID twice is rejected."""
