@@ -280,7 +280,11 @@ impl Handler {
 
         let ret = scheduler.spawn(task_ref, worker_id);
         // req-Id: comp_req__kyron_runtime__dedicated_unknown_id
-        assert!(ret, "Tried to spawn on not registered dedicated worker {:?}", worker_id);
+        assert!(
+            ret,
+            "Tried to spawn on not registered dedicated worker {:?} or its task queue is full",
+            worker_id
+        );
 
         handle
     }
@@ -315,7 +319,11 @@ impl Handler {
 
         let ret = scheduler.spawn(task_ref, worker_id);
         // req-Id: comp_req__kyron_runtime__dedicated_unknown_id
-        assert!(ret, "Tried to spawn on not registered dedicated worker {:?}", worker_id);
+        assert!(
+            ret,
+            "Tried to spawn on not registered dedicated worker {:?} or its task queue is full",
+            worker_id
+        );
 
         handle
     }

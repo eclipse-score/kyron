@@ -30,6 +30,7 @@ use crate::{
     },
     TaskRef,
 };
+use kyron_foundation::not_recoverable_error;
 use kyron_foundation::prelude::*;
 
 use super::{spawn_thread, worker_types::WorkerId, ThreadParameters};
@@ -185,8 +186,44 @@ impl WorkerInner {
             },
             TaskPollResult::Notified => {
                 // TODO: Think over if we rather shall use task.schedule() (which would not work right now)
-                self.queue.push(task);
+                requeue(&self.queue, task);
             },
         }
+    }
+}
+
+/// Puts a task that was notified while it ran back into the safety queue.
+fn requeue(queue: &TriggerQueue<TaskRef>, task: TaskRef) {
+    let pushed = queue.push(task);
+    not_recoverable_error!(on_cond(pushed), "Cannot push to safety queue anymore, overflow!");
+}
+
+#[cfg(test)]
+#[cfg(not(loom))]
+mod tests {
+    use super::*;
+    use crate::scheduler::driver::Drivers;
+    use crate::scheduler::scheduler_mt::scheduler_new;
+
+    #[test]
+    #[cfg(not(miri))] // Provenance issues
+    #[should_panic(expected = "overflow")]
+    fn requeue_into_full_safety_queue_is_not_recoverable() {
+        let drivers = Drivers::new();
+        let scheduler = Arc::new(scheduler_new(1, 2, &drivers));
+        let worker_id = crate::testing::create_mock_worker_id(0, 0);
+        let task = || {
+            TaskRef::new(Arc::new(crate::AsyncTask::new(
+                crate::box_future(async {}),
+                &worker_id,
+                scheduler.clone(),
+            )))
+        };
+
+        let queue = TriggerQueue::new(1);
+        assert!(queue.push(task()), "the queue has room for one task");
+
+        // The queue is full: the notified task must not be dropped silently.
+        requeue(&queue, task());
     }
 }
