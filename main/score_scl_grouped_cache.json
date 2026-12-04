@@ -4191,7 +4191,7 @@
       "CodeLinks": [
         {
           "file": "src/kyron/src/scheduler/join_handle.rs",
-          "line": 42,
+          "line": 51,
           "tag": "// req-Id:",
           "need": "real_arc_int_op__kyron_runtime__jh_abort",
           "full_line": "// req-Id: real_arc_int_op__kyron_runtime__jh_abort",
@@ -4209,7 +4209,7 @@
       "CodeLinks": [
         {
           "file": "src/kyron/src/scheduler/join_handle.rs",
-          "line": 59,
+          "line": 68,
           "tag": "// req-Id:",
           "need": "real_arc_int_op__kyron_runtime__jh_poll",
           "full_line": "// req-Id: real_arc_int_op__kyron_runtime__jh_poll",
