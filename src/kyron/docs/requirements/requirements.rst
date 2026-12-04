@@ -29,6 +29,12 @@ The component requirements (``comp_req``) of this component are derived from the
 executor feature requirements of the S-CORE platform. They are added area by area. Each one
 carries ``safety: QM`` and is satisfied by :need:`comp__kyron_runtime`.
 
+Some areas have no fitting platform feature requirement yet. Their requirements are listed
+under :ref:`kyron_runtime_reqs_without_parent` without a ``derived_from`` link, until the
+platform adds parents
+(`eclipse-score/score#2029 <https://github.com/eclipse-score/score/issues/2029>`_). This is a
+recorded deviation of the module safety plan.
+
 Component Requirements
 ----------------------
 
@@ -238,6 +244,157 @@ Cooperative Yielding
 
    The user manual shall describe how to divide long-running operations into cooperatively
    yielding segments, and when to use a dedicated worker instead.
+
+Timers and Channels
+~~~~~~~~~~~~~~~~~~~
+
+.. comp_req:: Async Sleep
+   :id: comp_req__kyron_runtime__sleep
+   :reqtype: Functional
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__kyron_runtime[version==1]
+   :derived_from: feat_req__orchestration__exec_async_rt[version==1]
+
+   The runtime shall provide an asynchronous sleep that completes no earlier than the requested
+   duration and does not block its worker thread, so that other tasks run while a task sleeps.
+
+.. comp_req:: Single-Producer Single-Consumer Channel
+   :id: comp_req__kyron_runtime__spsc_channel
+   :reqtype: Functional
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__kyron_runtime[version==1]
+   :derived_from: feat_req__orchestration__exec_async_rt[version==1]
+
+   The runtime shall provide a bounded single-producer single-consumer channel that delivers
+   values in the order they were sent. Sending into a full channel shall fail without blocking.
+   After the receiver is dropped, sending shall fail. After the sender is dropped, receiving
+   shall report the closed channel once all values sent before are received.
+
+.. comp_req:: Broadcast Channel
+   :id: comp_req__kyron_runtime__broadcast_channel
+   :reqtype: Functional
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__kyron_runtime[version==1]
+   :derived_from: feat_req__orchestration__exec_async_rt[version==1]
+
+   The runtime shall provide a bounded single-producer broadcast channel that delivers every
+   value to every receiver. The maximum number of receivers is set when the channel is created:
+   adding a receiver beyond it shall fail, and a maximum of zero shall be rejected. Sending
+   shall report an overflow for a receiver whose buffer is full, without blocking the sender or
+   the other receivers.
+
+Dedicated Worker Threads
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. comp_req:: Dedicated Worker Affinity
+   :id: comp_req__kyron_runtime__dedicated_affinity
+   :reqtype: Functional
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__kyron_runtime[version==1]
+   :derived_from: feat_req__orchestration__exec_thread_aff[version==1]
+
+   The CPU affinity of each dedicated worker shall be configurable. An affinity that names a CPU
+   core outside the supported range shall be rejected with an error.
+
+.. _kyron_runtime_reqs_without_parent:
+
+Requirements Without a Platform Parent
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The platform has no feature requirement yet that these requirements can be derived from
+(`eclipse-score/score#2029 <https://github.com/eclipse-score/score/issues/2029>`_). They have no
+``derived_from`` link until it does. The safety worker requirements are QM like the rest of
+Kyron: no safety goal may rely on them (see :ref:`kyron_safety_plan`).
+
+.. comp_req:: Worker Thread Parameters
+   :id: comp_req__kyron_runtime__thread_params
+   :reqtype: Functional
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__kyron_runtime[version==1]
+
+   The thread stack size of the async workers, and the thread priority, scheduler and stack size
+   of each dedicated worker, shall be configurable. A stack size below the minimum of the
+   operating system shall be rejected with an error.
+
+.. comp_req:: Spawn From Reusable Futures
+   :id: comp_req__kyron_runtime__reusable_spawn
+   :reqtype: Interface
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__kyron_runtime[version==1]
+
+   The runtime shall spawn tasks from a pool of reusable futures, on the async workers and on a
+   dedicated worker. Taking a future from an exhausted pool shall fail with an error, and a
+   future shall be available again after its task completes.
+
+.. comp_req:: TCP Networking
+   :id: comp_req__kyron_runtime__tcp
+   :reqtype: Interface
+   :security: YES
+   :safety: QM
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__kyron_runtime[version==1]
+
+   The runtime shall provide asynchronous TCP listeners and streams for IPv4 and IPv6: bind,
+   accept, connect, read, write, and reading and setting the IP time-to-live. Setting an invalid
+   time-to-live shall be reported as an error.
+
+.. comp_req:: UDP Networking
+   :id: comp_req__kyron_runtime__udp
+   :reqtype: Interface
+   :security: YES
+   :safety: QM
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__kyron_runtime[version==1]
+
+   The runtime shall provide asynchronous UDP sockets for IPv4 and IPv6: bind, connect, send and
+   receive, send to and receive from an address, and reading and setting the IP time-to-live.
+   Sending on an unconnected socket without a destination address, and setting an invalid
+   time-to-live, shall be reported as errors.
+
+.. comp_req:: Safety API Availability
+   :id: comp_req__kyron_runtime__safety_api
+   :reqtype: Interface
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__kyron_runtime[version==1]
+
+   Without a safety worker in the execution engine, the safety API shall run tasks like the
+   regular API. ``kyron::safety::ensure_safety_enabled`` shall report a non-recoverable error
+   when the engine has no safety worker or when it is called outside the runtime.
+
+.. comp_req:: Safety Worker Error Handling
+   :id: comp_req__kyron_runtime__safety_err_handling
+   :reqtype: Functional
+   :security: NO
+   :safety: QM
+   :status: valid
+   :version: 1
+   :satisfied_by: comp__kyron_runtime[version==1]
+
+   When a safety task completes with an error, and the task awaiting its result is waiting for
+   it at that moment, the runtime shall continue the awaiting task on the safety worker thread.
 
 Overview
 ~~~~~~~~

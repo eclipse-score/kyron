@@ -14,6 +14,7 @@ import socket
 from typing import Any
 
 import pytest
+from cit_properties import add_test_properties
 from cit_runtime_scenario import CitRuntimeScenario, Executable
 from testing_utils.net import Address, create_connection
 
@@ -34,13 +35,25 @@ class TestTcpServer(CitRuntimeScenario):
             "connection": connection_params,
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__tcp"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_tcp_echo(self, client_connection: socket.socket) -> None:
+        """Verify that a TCP server task accepts a connection and echoes the data."""
         message = b"Echo!"
         client_connection.sendall(message)
         data = client_connection.recv(1024)
         assert message == data
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__tcp"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_multiple_connections(self, connection_params: dict[str, Any], executable: Executable) -> None:
+        """Verify that a TCP server task serves several connections."""
         executable.wait_for_log(
             lambda log_container: (
                 log_container.find_log(
@@ -73,7 +86,13 @@ class TestTcpServer(CitRuntimeScenario):
             assert msg2 == data2
             assert msg3 == data3
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__tcp"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_server_logs(self, client_connection: socket.socket, executable: Executable) -> None:
+        """Verify the server log of an accepted connection and its data."""
         message = b"Let's check External Traits!"
         client_connection.sendall(message)
         executable.wait_for_log(
@@ -103,7 +122,13 @@ class TestTcpNoResponseServer(CitRuntimeScenario):
             "connection": connection_params,
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__tcp"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_server_logs(self, client_connection: socket.socket, executable: Executable) -> None:
+        """Verify that the server reads the client data without replying."""
         message = b"Sending a message, out"
         client_connection.sendall(message)
         executable.wait_for_log(
@@ -135,13 +160,25 @@ class TestTcpPollWriteServer(CitRuntimeScenario):
             "connection": connection_params,
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__tcp"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_tcp_echo(self, client_connection: socket.socket) -> None:
+        """Verify the echo through the poll-based write interface."""
         message = b"Echo with poll methods!"
         client_connection.sendall(message)
         data = client_connection.recv(1024)
         assert message == data
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__tcp"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_server_logs(self, client_connection: socket.socket, executable: Executable) -> None:
+        """Verify the server log for the poll-based write interface."""
         message = b"Let's check poll methods!"
         client_connection.sendall(message)
         executable.wait_for_log(

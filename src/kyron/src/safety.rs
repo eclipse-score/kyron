@@ -28,6 +28,7 @@ pub type SafetyResult<T, E> = Result<T, E>;
 /// If your code requires `SafetyWorker`, please use `ensure_safety_enabled` as initial call in runtime to not allow start without safety worker.
 ///
 ///
+// req-Id: comp_req__kyron_runtime__safety_api
 pub fn ensure_safety_enabled() {
     not_recoverable_error!(
         on_cond(crate::scheduler::context::ctx_get_handler().is_some()),

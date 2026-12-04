@@ -13,6 +13,7 @@
 from typing import Any
 
 import pytest
+from cit_properties import add_test_properties
 from cit_scenario import CitScenario
 from result_code import ResultCode
 from testing_utils import LogContainer, ScenarioResult
@@ -38,13 +39,25 @@ class TestSPMCBroadcastChannelSendReceive(CitScenario):
             },
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__broadcast_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_if_sends_succeeded(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that every value is sent on the broadcast channel."""
         send_logs = logs_info_level.get_logs("id", value="send_task")
         send_data = [log.data for log in send_logs]
 
         assert send_data == test_config["test"]["data_to_send"], "Not all data was sent successfully."
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__broadcast_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_if_receives_succeeded(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that every receiver gets every value."""
         for receiver in test_config["test"]["receivers"]:
             receive_logs = logs_info_level.get_logs("id", value=receiver)
             receive_data = [log.data for log in receive_logs]
@@ -74,7 +87,13 @@ class TestSPMCBroadcastChannelOverflow(CitScenario):
             },
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__broadcast_channel"],
+        test_type="requirements-based",
+        derivation_technique="boundary-values",
+    )
     def test_overflow(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that adding receivers beyond the maximum fails."""
         max_receiver_count = test_config["test"]["max_receiver_count"]
         receiver_count = test_config["test"]["receiver_count"]
 
@@ -107,7 +126,13 @@ class TestSPMCBroadcastChannelZeroMaxReceivers(CitScenario):
     def expect_command_failure(self) -> bool:
         return True
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__broadcast_channel"],
+        test_type="requirements-based",
+        derivation_technique="boundary-values",
+    )
     def test_zero_max_receiver_count(self, results: ScenarioResult):
+        """Verify that a maximum of zero receivers is rejected."""
         assert results.return_code == ResultCode.PANIC
         assert "Failed to create initial receiver" in results.stderr
 
@@ -136,7 +161,13 @@ class TestSPMCBroadcastChannelBigMaxReceivers(CitScenario):
     def execution_timeout(self, request, *args, **kwargs):
         return 15.0
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__broadcast_channel"],
+        test_type="requirements-based",
+        derivation_technique="boundary-values",
+    )
     def test_big_max_receiver_count(self, results: ScenarioResult):
+        """Verify that a channel with a large maximum number of receivers is created."""
         assert results.return_code == ResultCode.SUCCESS
 
 
@@ -160,13 +191,25 @@ class TestSPMCBroadcastChannelNumOfSubscribers(CitScenario):
             },
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__broadcast_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_initial_num_of_subscribers(self, logs_info_level: LogContainer):
+        """Verify that a new channel starts with one receiver."""
         initial_value_logs = logs_info_level.get_logs("op_type", value="initial")
         assert len(initial_value_logs) == 1, "Expected exactly one initial value log."
 
         assert initial_value_logs[0].value == 1, "Expected initial number of subscribers to be 1."
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__broadcast_channel"],
+        test_type="requirements-based",
+        derivation_technique="boundary-values",
+    )
     def test_additional_receivers_with_overflow(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that the receiver count stops at the maximum when more receivers are added."""
         requested_receiver_count = test_config["test"]["receiver_count"]
         max_receiver_count = test_config["test"]["max_receiver_count"]
 
@@ -180,7 +223,13 @@ class TestSPMCBroadcastChannelNumOfSubscribers(CitScenario):
         received_values = [entry.value for entry in logs_info_level.get_logs("op_type", value="add_receiver")]
         assert expected_values == received_values
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__broadcast_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_remove_receivers(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that the receiver count drops when receivers are dropped."""
         requested_receiver_count = test_config["test"]["receiver_count"]
         max_receiver_count = test_config["test"]["max_receiver_count"]
 
@@ -226,27 +275,51 @@ class TestSPMCBroadcastChannelOneLaggingReceiver(CitScenario):
             },
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__broadcast_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_valid_send_tasks(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that sends succeed while every receiver has room."""
         valid_send_logs = logs_info_level.get_logs("id", value="send_task").get_logs("data")
 
         expected_send_values = test_config["test"]["data_to_send"]
         send_values = [log.data for log in valid_send_logs]
         assert expected_send_values == send_values
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__broadcast_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_overflow_send_tasks(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that sending reports an overflow for the receiver whose buffer is full."""
         overflow_error = "NoSpaceLeft"
         send_count = len(test_config["test"]["data_to_send"])
 
         overflow_send_logs = logs_info_level.get_logs("id", value="send_task").get_logs("error", value=overflow_error)
         assert len(overflow_send_logs) == send_count, "Expected overflow messages for the second batch of the values."
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__broadcast_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_receiver_lagging_task(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that the lagging receiver gets nothing while it is blocked."""
         unresponsive_receiver = test_config["test"]["receivers"].pop()
         unresponsive_log = logs_info_level.find_log(field="id", value=unresponsive_receiver)
         assert unresponsive_log is None, "Unresponsive receiver should not have any logs."
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__broadcast_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     @pytest.mark.xfail(reason="https://github.com/qorix-group/inc_orchestrator_internal/issues/280")
     def test_receiver_valid_tasks(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that the other receivers get every value despite the lagging receiver."""
         receivers = test_config["test"]["receivers"]
         _unresponsive_receiver = receivers.pop()
 
@@ -275,7 +348,13 @@ class TestSPMCBroadcastChannelWithDroppingReceivers(CitScenario):
             },
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__broadcast_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_valid_send_task(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that sends succeed while receivers exist."""
         valid_send_logs = logs_info_level.get_logs("id", value="send_task").get_logs("data")
         valid_send_values = [log.data for log in valid_send_logs]
 
@@ -283,7 +362,13 @@ class TestSPMCBroadcastChannelWithDroppingReceivers(CitScenario):
         expected_send_values = test_config["test"]["data_to_send"] * repetition_count
         assert expected_send_values == valid_send_values
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__broadcast_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_no_receivers_send_task(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that sending reports an overflow after all receivers are dropped."""
         no_receivers_error = "GenericError"
         send_count = len(test_config["test"]["data_to_send"])
 
@@ -292,7 +377,13 @@ class TestSPMCBroadcastChannelWithDroppingReceivers(CitScenario):
         )
         assert len(overflow_send_logs) == send_count, "Expected overflow messages for the last batch of the values."
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__broadcast_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_receiving_tasks(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that each receiver gets the values sent before it was dropped."""
         base_expected_values = test_config["test"]["data_to_send"]
 
         receivers = test_config["test"]["receivers"]
@@ -319,13 +410,25 @@ class TestSPMCBroadcastChannelWithDroppingSender(CitScenario):
             },
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__broadcast_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_send_task(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that every value is sent before the sender is dropped."""
         send_logs = logs_info_level.get_logs("id", value="send_task")
         valid_send_values = [log.data for log in send_logs]
         expected_send_values = test_config["test"]["data_to_send"]
         assert expected_send_values == valid_send_values
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__broadcast_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_receiving_tasks(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that the receivers get every value sent before the sender is dropped."""
         base_expected_values = test_config["test"]["data_to_send"]
         expected_values = base_expected_values + ["Provider dropped"]  # Last read should end with error
 
@@ -357,8 +460,14 @@ class TestSPMCBroadcastChannelHeavyLoad(CitScenario):
     def execution_timeout(self, request, *args, **kwargs):
         return 10.0
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__broadcast_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     @pytest.mark.xfail(reason="https://github.com/qorix-group/inc_orchestrator_internal/issues/280")
     def test_message_completeness(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that every receiver gets every value under load."""
         receivers = test_config["test"]["receivers"]
         iteration_count = test_config["test"]["send_count"]
         for receiver in receivers:

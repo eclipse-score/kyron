@@ -33,6 +33,7 @@ use crate::{
 /// Represents a TCP stream between a local and a remote socket. The `TcpStream` can be used to read and write data to the stream
 /// using the `AsyncRead` and `AsyncWrite` traits. However for `async` API there are convenience methods available in
 /// trait extension `AsyncReadExt` and `AsyncWriteExt` which shall be used instead.
+// req-Id: comp_req__kyron_runtime__tcp
 pub struct TcpStream {
     pub(super) stream: BridgedFd<TcpStreamBridge<AsyncSelector>>,
 }

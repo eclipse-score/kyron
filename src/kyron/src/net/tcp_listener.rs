@@ -22,6 +22,7 @@ use crate::{
 };
 
 /// Represents a TCP socket server, listening for connections.
+// req-Id: comp_req__kyron_runtime__tcp
 pub struct TcpListener {
     listener: BridgedFd<TcpListenerBridge<AsyncSelector>>,
 }

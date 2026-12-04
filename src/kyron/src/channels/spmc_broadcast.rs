@@ -29,6 +29,7 @@ use iceoryx2_bb_lock_free::mpmc::unique_index_set::*;
 ///
 /// Creates Single Producer Multiple Consumer channel. Please keep in mind this is broadcast channel, so all `Receiver`s will receive the same value.
 ///
+// req-Id: comp_req__kyron_runtime__broadcast_channel
 pub fn create_channel<T: Copy, const SIZE: usize>(max_num_of_receivers: u16) -> (Sender<T, SIZE>, Receiver<T, SIZE>) {
     assert!(max_num_of_receivers > 0, "Channel size must be greater than 0");
     let mut chan = Arc::new(Channel::new(max_num_of_receivers as usize));

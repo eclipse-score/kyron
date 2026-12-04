@@ -124,6 +124,7 @@ impl SchedulerTrait for AsyncScheduler {
         }
     }
 
+    // req-Id: comp_req__kyron_runtime__safety_err_handling
     // Used from async task to bring back task to work queue
     fn respawn_into_safety(&self, task: TaskRef) {
         if let Some(ref safety) = self.safety_worker_queue {

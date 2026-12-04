@@ -13,6 +13,7 @@
 from typing import Any
 
 import pytest
+from cit_properties import add_test_properties
 from cit_scenario import CitScenario
 from testing_utils import LogContainer
 
@@ -29,7 +30,13 @@ class TestSPSCChannelSendReceive(CitScenario):
             "test": {"data_to_send": [11, 12, 13]},
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__spsc_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_if_sends_succeeded(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that every value is sent on the channel."""
         send_logs = logs_info_level.get_logs("id", value="send_task")
         assert len(send_logs) == len(test_config["test"]["data_to_send"]), "Not all data was sent successfully."
 
@@ -37,7 +44,13 @@ class TestSPSCChannelSendReceive(CitScenario):
         for log in send_logs:
             assert log.data in expected_data, f"Sent data {log.data} is not in the expected data list {expected_data}."
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__spsc_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_if_receives_succeeded(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that every sent value is received."""
         receive_logs = logs_info_level.get_logs("id", value="receive_task")
         assert len(receive_logs) == len(test_config["test"]["data_to_send"]), "Not all data was received successfully."
 
@@ -60,11 +73,23 @@ class TestSPSCChannelOverflow(CitScenario):
             "test": {"data_to_send": [11, 12, 13, 14, 15, 16, 17]},
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__spsc_channel"],
+        test_type="requirements-based",
+        derivation_technique="boundary-values",
+    )
     def test_message_completeness(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that a send is attempted for every value."""
         data_to_send = test_config["test"]["data_to_send"]
         assert len(logs_info_level) == len(data_to_send), "Not all data was tried to send."
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__spsc_channel"],
+        test_type="requirements-based",
+        derivation_technique="boundary-values",
+    )
     def test_if_sends_succeeded_until_overflow(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that sends succeed until the channel is full."""
         QUEUE_SIZE = 5  # Compile time constant in backend code
 
         data_logs = logs_info_level.get_logs("data")
@@ -74,7 +99,13 @@ class TestSPSCChannelOverflow(CitScenario):
         for log in data_logs:
             assert log.data in expected_data, f"Sent data {log.data} is not in the expected data list {expected_data}."
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__spsc_channel"],
+        test_type="requirements-based",
+        derivation_technique="boundary-values",
+    )
     def test_if_overflow_was_detected(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that each send into the full channel fails."""
         QUEUE_SIZE = 5  # Compile time constant in backend code
         all_data_size = len(test_config["test"]["data_to_send"])
         expected_overflow_count = all_data_size - QUEUE_SIZE
@@ -95,7 +126,13 @@ class TestSPSCChannelReceiverDropped(CitScenario):
             "test": {"data_to_send": [11, 12]},
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__spsc_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_send_errors(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that sending fails after the receiver is dropped."""
         expected_error_count = len(test_config["test"]["data_to_send"])
         assert len(logs_info_level) == expected_error_count, (
             "Send error count does not match the number of sent messages."
@@ -119,7 +156,13 @@ class TestSPSCChannelSenderDropped(CitScenario):
             "test": {"data_to_send": [11, 12]},
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__spsc_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_receive_errors(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that receiving reports the closed channel after the sender is dropped."""
         expected_error_count = len(test_config["test"]["data_to_send"])
         assert len(logs_info_level) == expected_error_count, (
             "Retrieve error count does not match the number of sent messages."
@@ -141,7 +184,13 @@ class TestSPSCChannelSenderDroppedInTheMiddle(CitScenario):
             "test": {"data_to_send": [11, 12, 13], "overread_count": 2},
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__spsc_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_valid_transfer(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that the values sent before the sender is dropped are received in order."""
         send_logs = logs_info_level.get_logs("id", value="send_task").get_logs("data")
 
         expected_valid_msg_count = len(test_config["test"]["data_to_send"])
@@ -159,7 +208,13 @@ class TestSPSCChannelSenderDroppedInTheMiddle(CitScenario):
                 f"Sent data {send_log.data} does not match received data {receive_log.data}."
             )
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__spsc_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_receive_errors(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that receiving reports the closed channel after the remaining values."""
         receive_error_logs = logs_info_level.get_logs("id", value="receive_task").get_logs(
             "error", value="Provider dropped"
         )
@@ -188,7 +243,13 @@ class TestSPSCChannelReceiverDroppedInTheMiddle(CitScenario):
             },
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__spsc_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_valid_transfer(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that the values sent before the receiver is dropped are received in order."""
         send_logs = logs_info_level.get_logs("id", value="send_task").get_logs("data")
 
         expected_valid_msg_count = len(test_config["test"]["first_step_data"])
@@ -202,7 +263,13 @@ class TestSPSCChannelReceiverDroppedInTheMiddle(CitScenario):
                 f"Sent data {send_log.data} does not match received data {receive_log.data}."
             )
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__spsc_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_send_errors(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that sending fails after the receiver is dropped."""
         send_error_logs = logs_info_level.get_logs("id", value="send_task").get_logs("error", value="GenericError")
 
         expected_error_count = len(test_config["test"]["second_step_data"])
@@ -234,7 +301,13 @@ class TestSPSCChannelHeavyLoad(CitScenario):
 
     # Test validates transfer on the backend side.
     # Only 1 error is expected for trying to read one more time
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__spsc_channel"],
+        test_type="requirements-based",
+        derivation_technique="requirements-analysis",
+    )
     def test_transfer_completeness(self, test_config: dict[str, Any], logs_info_level: LogContainer):
+        """Verify that all values arrive under load before the closed channel is reported."""
         valid_data_count = test_config["test"]["send_count"]
         assert len(logs_info_level) == 1, (
             "Expected exactly one error message for trying to read 1 more message than transferred."

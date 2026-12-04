@@ -25,6 +25,7 @@ use crate::{
 /// Sleep operates at millisecond granularity and should not be used for tasks that require high-resolution timers.
 /// > ATTENTION: Time is counted from the moment the sleep function is called, not from the moment the future is awaited.
 ///
+// req-Id: comp_req__kyron_runtime__sleep
 #[allow(private_interfaces)]
 pub fn sleep(duration: ::core::time::Duration) -> Sleep<impl TimerAccessor> {
     Sleep::new(duration, Clock::now(), ctx_get_drivers())

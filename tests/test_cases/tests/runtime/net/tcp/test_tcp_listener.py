@@ -14,6 +14,7 @@ from ipaddress import IPv4Address, IPv6Address
 from typing import Any
 
 import pytest
+from cit_properties import add_test_properties
 from cit_runtime_scenario import CitRuntimeScenario, Executable
 from cit_scenario import CitScenario
 from result_code import ResultCode
@@ -60,7 +61,13 @@ class TestSmoke(CitRuntimeScenario):
             "connection": {"ip": str(address.ip), "port": address.port},
         }
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__tcp"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_connect_parallel_ok(self, address: Address, executable: Executable) -> None:
+        """Verify that the listener accepts parallel connections."""
         self._wait_for_listen(address, executable)
 
         conn1 = create_connection(address)
@@ -84,7 +91,13 @@ class TestSmoke(CitRuntimeScenario):
             assert msg2.decode() == self._decode(data2)
             assert msg3.decode() == self._decode(data3)
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__tcp"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_connect_serially_ok(self, address: Address, executable: Executable) -> None:
+        """Verify that the listener accepts consecutive connections."""
         self._wait_for_listen(address, executable)
 
         for i in range(3):
@@ -96,7 +109,13 @@ class TestSmoke(CitRuntimeScenario):
 
                 assert message.decode() == self._decode(data)
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__tcp"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_addrs_ok(self, address: Address, executable: Executable) -> None:
+        """Verify the local and peer addresses of the accepted connections."""
         self._wait_for_listen(address, executable)
 
         def _check_logs(lc: LogContainer) -> bool:
@@ -160,7 +179,13 @@ class TestTTL_Valid(TestTTL):
         # 'None' represents 'not set'.
         return request.param
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__tcp"],
+        test_type="interface-test",
+        derivation_technique="boundary-values",
+    )
     def test_ttl_ok(self, address: Address, logs_info_level: LogContainer, ttl: int | None) -> None:
+        """Verify that a valid time-to-live is set and read back on the listener."""
         expected_ttl = ttl or get_default_ttl(address.family())
         log = logs_info_level.find_log("ttl")
         assert log is not None
@@ -178,11 +203,17 @@ class TestTTL_Invalid(TestTTL):
     def expect_command_failure(self) -> bool:
         return True
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__tcp"],
+        test_type="interface-test",
+        derivation_technique="boundary-values",
+    )
     def test_ttl_invalid(
         self,
         results: ScenarioResult,
     ) -> None:
         # Panic inside async causes 'SIGABRT'.
+        """Verify that setting an invalid time-to-live on the listener is reported as an error."""
         assert results.return_code == ResultCode.SIGABRT
 
         assert results.stderr

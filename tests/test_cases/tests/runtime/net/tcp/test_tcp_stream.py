@@ -25,6 +25,7 @@ from threading import Thread
 from typing import Any
 
 import pytest
+from cit_properties import add_test_properties
 from cit_scenario import CitScenario
 from result_code import ResultCode
 from testing_utils import LogContainer, ScenarioResult
@@ -163,6 +164,11 @@ class TestSmoke(CitScenario):
     def server_ready(self, echo_server: EchoServer) -> None:
         return None
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__tcp"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_message_ok(
         self,
         echo_server: EchoServer,
@@ -171,13 +177,20 @@ class TestSmoke(CitScenario):
     ) -> None:
         # Left to right fixture order matters here - echo_server must be before logs_info_level
 
+        """Verify that a TCP stream connects, writes the message and reads it back."""
         log = logs_info_level.find_log("message_read")
         assert log is not None
         assert log.message_read == message
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__tcp"],
+        test_type="interface-test",
+        derivation_technique="requirements-analysis",
+    )
     def test_addrs_ok(self, echo_server: EchoServer, logs_info_level: LogContainer) -> None:
         # Left to right fixture order matters here - echo_server must be before logs_info_level
 
+        """Verify the local and peer addresses of the stream."""
         log = logs_info_level.find_log("peer_addr")
         assert log is not None
         # Compare local (from server PoV) to peer (from client PoV).
@@ -231,6 +244,11 @@ class TestTTL_Valid(TestTTL):
         # 'None' represents 'not set'.
         return request.param
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__tcp"],
+        test_type="interface-test",
+        derivation_technique="boundary-values",
+    )
     def test_ttl_ok(
         self,
         address: Address,
@@ -240,6 +258,7 @@ class TestTTL_Valid(TestTTL):
     ) -> None:
         # Left to right fixture order matters here - echo_server must be before logs_info_level
 
+        """Verify that a valid time-to-live is set and read back on the stream."""
         expected_ttl = ttl or get_default_ttl(address.family())
         log = logs_info_level.find_log("ttl")
         assert log is not None
@@ -257,6 +276,11 @@ class TestTTL_Invalid(TestTTL):
     def expect_command_failure(self) -> bool:
         return True
 
+    @add_test_properties(
+        partially_verifies=["comp_req__kyron_runtime__tcp"],
+        test_type="interface-test",
+        derivation_technique="boundary-values",
+    )
     def test_ttl_invalid(
         self,
         echo_server: EchoServer,
@@ -265,6 +289,7 @@ class TestTTL_Invalid(TestTTL):
         # Left to right fixture order matters here - echo_server must be before results
 
         # Panic inside async causes 'SIGABRT'.
+        """Verify that setting an invalid time-to-live on the stream is reported as an error."""
         assert results.return_code == ResultCode.SIGABRT
 
         assert results.stderr

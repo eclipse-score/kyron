@@ -41,6 +41,7 @@ pub fn create_channel_default<T: Copy>() -> (Sender<T, DEFAULT_CHANNEL_SIZE>, Re
 ///
 /// Creates Single Producer Single Consumer channel with `Size` capacity
 ///
+// req-Id: comp_req__kyron_runtime__spsc_channel
 pub fn create_channel<T: Copy, const SIZE: usize>() -> (Sender<T, SIZE>, Receiver<T, SIZE>) {
     let chan = Arc::new(Channel::<T, SIZE>::new());
 
