@@ -332,4 +332,79 @@ mod tests {
             assert_eq!(i + 1, engine.worker_count());
         }
     }
+
+    // A JoinHandle polled once in one task and then moved to and awaited in another task must wake the new owner.
+    #[test]
+    #[cfg(not(miri))] // Threads are not supported by miri
+    fn test_kyron_join_handle_moved_to_other_task_wakes_new_owner() {
+        use crate::scheduler::join_handle::JoinHandle as TaskJoinHandle;
+        use core::future::poll_fn;
+        use core::pin::Pin;
+        use core::sync::atomic::AtomicBool;
+        use core::task::Poll;
+        use std::sync::Mutex;
+
+        let (builder, engine_id) =
+            RuntimeBuilder::new().with_engine(ExecutionEngineBuilder::new().task_queue_size(8).workers(3));
+        let mut runtime = builder.build().unwrap();
+
+        let release_child = Arc::new(AtomicBool::new(false));
+        let second_owner_polled = Arc::new(AtomicBool::new(false));
+        let slot: Arc<Mutex<Option<TaskJoinHandle<u32>>>> = Arc::new(Mutex::new(None));
+
+        // First owner: spawns the child, polls its JoinHandle once (registers its own waker) and hands it over.
+        let release = release_child.clone();
+        let slot_first = slot.clone();
+        let first_owner = runtime
+            .spawn_in_engine(engine_id, async move {
+                let mut child = crate::spawn(async move {
+                    while !release.load(Ordering::Acquire) {
+                        crate::futures::yield_now::yield_now().await;
+                    }
+                    7u32
+                });
+
+                let first_poll = poll_fn(|cx| Poll::Ready(Pin::new(&mut child).poll(cx).is_pending())).await;
+                assert!(first_poll, "child must still be running at first poll");
+
+                *slot_first.lock().unwrap() = Some(child);
+                Ok::<(), ()>(())
+            })
+            .unwrap();
+        assert_eq!(first_owner.join(), Ok(()));
+
+        // Second owner: awaits the moved JoinHandle.
+        let polled = second_owner_polled.clone();
+        let slot_second = slot.clone();
+        let second_owner = runtime
+            .spawn_in_engine(engine_id, async move {
+                let mut child = slot_second.lock().unwrap().take().unwrap();
+                let res = poll_fn(|cx| {
+                    let res = Pin::new(&mut child).poll(cx);
+                    polled.store(true, Ordering::Release);
+                    res
+                })
+                .await;
+                Ok::<u32, ()>(res.unwrap())
+            })
+            .unwrap();
+
+        let deadline = std::time::Instant::now() + Duration::from_secs(1);
+        while !second_owner_polled.load(Ordering::Acquire) {
+            assert!(std::time::Instant::now() < deadline, "second owner never polled");
+            thread::yield_now();
+        }
+
+        release_child.store(true, Ordering::Release);
+
+        let (tx, rx) = std::sync::mpsc::channel();
+        thread::spawn(move || {
+            let _ = tx.send(second_owner.join());
+        });
+
+        let res = rx
+            .recv_timeout(Duration::from_secs(2))
+            .expect("second owner of the JoinHandle was never woken after the child finished");
+        assert_eq!(res, Ok(7));
+    }
 }

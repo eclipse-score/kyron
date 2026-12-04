@@ -209,7 +209,20 @@ where
         }
     }
 
+    ///
+    /// Registers `waker` to be woken once the task completes, replacing a previously registered one.
+    ///
+    /// Returns false if the task is already completed or canceled. The caller shall read the result then.
+    ///
     pub(crate) fn set_waker(&self, waker: Waker) -> bool {
+        // A waker may already be attached. The completing worker takes it without further synchronization, so detach it
+        // first to get exclusive access to `handle_waker` back.
+        if !self.header.state.unset_waker() {
+            return false;
+        }
+
+        // SAFETY: the join handle flag is cleared and the task is not completed, so a completing worker does not access
+        // `handle_waker`. Only the single JoinHandle calls this API.
         unsafe {
             self.handle_waker.with_mut(|ptr| {
                 *ptr = Some(waker);
