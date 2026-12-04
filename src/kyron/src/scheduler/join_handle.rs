@@ -88,7 +88,7 @@ impl<T: Send + 'static> Future for JoinHandle<T> {
         let is_registered = this.registered_waker.as_ref().is_some_and(|w| w.will_wake(waker));
 
         if !is_registered {
-            // Set the waker, return values tells what have happen and took care about correct synchronization
+            // Set the waker, return value informs what has happened and takes care about proper synchronization
             if this.for_task.set_join_handle_waker(waker.clone()) {
                 this.registered_waker = Some(waker.clone());
                 return this.state.assign_and_propagate(FutureInternalReturn::polled());
