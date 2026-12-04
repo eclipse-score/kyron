@@ -1,0 +1,35 @@
+{
+  "coverage_summaries": [
+    {
+      "branches": {
+        "percent": 91,
+        "total": 140
+      },
+      "files": {
+        "measured": 14,
+        "total": 21
+      },
+      "lines": {
+        "percent": 95,
+        "total": 2044
+      },
+      "primary_need_id": "comp__kyron_foundation"
+    },
+    {
+      "branches": {
+        "percent": 62,
+        "total": 440
+      },
+      "files": {
+        "measured": 52,
+        "total": 66
+      },
+      "lines": {
+        "percent": 73,
+        "total": 7799
+      },
+      "primary_need_id": "comp__kyron_runtime"
+    }
+  ],
+  "version": 1
+}
