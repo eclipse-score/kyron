@@ -128,6 +128,11 @@ impl TaskStateSnapshot {
     }
 
     #[inline(always)]
+    pub(crate) fn unset_join_handle(&mut self) {
+        self.0 &= !TASK_JOIN_HANDLE_ATTACHED;
+    }
+
+    #[inline(always)]
     pub(crate) fn set_running(&mut self) {
         let mask = TASK_STATE_RUNNING | TASK_STATE_IDLE;
         self.0 ^= mask;
@@ -282,6 +287,28 @@ impl TaskState {
 
             let mut new = old;
             new.set_join_handle();
+            (Some(new), true)
+        })
+    }
+
+    ///
+    /// Detaches the join handle waker so the caller gets exclusive access to it again, ie. to replace it.
+    /// While the waker is attached, the task may take it on completion at any time.
+    ///
+    /// Returns false if the task is already completed or canceled. The waker must not be touched then.
+    ///
+    pub(crate) fn unset_waker(&self) -> bool {
+        self.fetch_update_with_return(|old: TaskStateSnapshot| {
+            if old.is_completed() || old.is_canceled() {
+                return (None, false);
+            }
+
+            if !old.has_join_handle() {
+                return (None, true);
+            }
+
+            let mut new = old;
+            new.unset_join_handle();
             (Some(new), true)
         })
     }
