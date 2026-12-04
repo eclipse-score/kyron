@@ -322,9 +322,10 @@ impl<T: Send> SpmcStealQueue<T> {
         let head = self.head.load(Ordering::Relaxed); // Write only from current thread
         let tail = self.tail.load(Ordering::Acquire); // Access by multiple threads, so we want to make sure other threads have made visible all operations prior to Release
 
-        let num_possible = mpmc
-            .len()
-            .min((self.capacity - Self::count_internal(head, tail)) as usize);
+        // Free space is measured from the steal cursor, not from the real tail: slots in [steal, real_tail) were
+        // already claimed by a stealer that may still be copying them, so they must not be overwritten.
+        let (steal, _) = Self::unpack_tail(tail);
+        let num_possible = mpmc.len().min((self.capacity - head.wrapping_sub(steal)) as usize);
         let mut num_items = 0;
 
         // Head index is only mutated when being here by single thread and is borrowed only once mutation finishes, so Cell req are fulfilled
@@ -434,6 +435,11 @@ impl<T: Send> SpmcStealQueue<T> {
         if count == 0 {
             return 0;
         }
+
+        // Let loom schedule the owner between claiming the range and copying it, the window in which the claimed
+        // slots must not be overwritten. Plain cell accesses below are not visible to loom.
+        #[cfg(loom)]
+        loom::thread::yield_now();
 
         for i in 0..count {
             unsafe {
@@ -1018,6 +1024,53 @@ mod tests {
     }
 
     ///
+    /// Number of items transfered from mpmc -> spmc is limited by the slots still being copied by a stealer
+    ///
+    #[test]
+    fn test_push_mpmc_does_not_overwrite_slots_claimed_by_stealer() {
+        let queue: Arc<SpmcStealQueue<u32>> = Arc::new(SpmcStealQueue::new(8));
+        let pc = queue.get_boundedl().unwrap();
+
+        let src: MpmcQueue<u32> = MpmcQueue::new(16);
+        for i in 0..8 {
+            assert!(src.push(i));
+        }
+        assert_eq!(pc.fetch_from(&src), 8);
+        for i in 0..8 {
+            assert_eq!(pc.pop(), Some(i));
+        }
+
+        // Mimic a stealer that claimed slots 5..8 (real_tail advanced) but did not copy them yet (steal not advanced)
+        queue
+            .tail
+            .store(SpmcStealQueue::<u32>::pack_tail(5, 8), Ordering::SeqCst);
+
+        for i in 100..108 {
+            assert!(src.push(i));
+        }
+
+        // Only 8 - 3 slots are free while the steal is in flight
+        assert_eq!(pc.fetch_from(&src), 5);
+
+        // Slots claimed by the stealer still hold their original values
+        for i in 5..8_usize {
+            let value = unsafe { (*queue.data[i].get()).as_ptr().read() };
+            assert_eq!(value, i as u32);
+        }
+
+        // Stealer finishes
+        queue
+            .tail
+            .store(SpmcStealQueue::<u32>::pack_tail(8, 8), Ordering::SeqCst);
+
+        for i in 100..105 {
+            assert_eq!(pc.pop(), Some(i));
+        }
+        assert_eq!(pc.pop(), None);
+        assert_eq!(src.len(), 3);
+    }
+
+    ///
     /// Number of items transfered from mpmc -> spmc is limited by TAKE_GLOBAL_WORK_SIZE
     ///
     #[test]
@@ -1257,5 +1310,63 @@ mod tests {
 
         assert_eq!(dst_pc.pop(), None);
         assert_eq!(src.pop(), None);
+    }
+}
+
+#[cfg(test)]
+#[cfg(loom)]
+mod loom_tests {
+    use super::*;
+    use std::vec::Vec;
+
+    ///
+    /// The owner drains its local queue and refills it from the global queue while a stealer is taking items from it.
+    /// Every item must end up exactly once in the owner, the stealer or the global queue.
+    ///
+    #[test]
+    fn test_refill_from_mpmc_while_stealing() {
+        loom::model(|| {
+            let queue: Arc<SpmcStealQueue<u32>> = Arc::new(SpmcStealQueue::new(4));
+            let pc = queue.get_boundedl().unwrap();
+
+            let global: MpmcQueue<u32> = MpmcQueue::new(8);
+            for i in [1, 2] {
+                assert!(global.push(i));
+            }
+            assert_eq!(pc.fetch_from(&global), 2);
+            for i in [11, 12, 13, 14] {
+                assert!(global.push(i));
+            }
+
+            let stealer_queue = queue.clone();
+            let stealer = loom::thread::spawn(move || {
+                let dst: SpmcStealQueue<u32> = SpmcStealQueue::new(4);
+                stealer_queue.steal_into(&dst, None);
+
+                let dst_pc = dst.get_local().unwrap();
+                let mut stolen = Vec::new();
+                while let Some(v) = dst_pc.pop() {
+                    stolen.push(v);
+                }
+                stolen
+            });
+
+            let mut seen = Vec::new();
+            while let Some(v) = pc.pop() {
+                seen.push(v);
+            }
+            pc.fetch_from(&global);
+            while let Some(v) = pc.pop() {
+                seen.push(v);
+            }
+
+            seen.extend(stealer.join().unwrap());
+            while let Some(v) = global.pop() {
+                seen.push(v);
+            }
+
+            seen.sort_unstable();
+            assert_eq!(seen, [1, 2, 11, 12, 13, 14]);
+        });
     }
 }
