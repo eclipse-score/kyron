@@ -11,7 +11,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 name: 'Setup Rust Build Environment'
-description: 'Checks out code, installs protoc, and caches cargo dependencies'
+description: 'Installs protoc and caches cargo dependencies (caller checks out the repository)'
 
 inputs:
   repo-token:
@@ -22,9 +22,6 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - name: Checkout Repository
-      uses: actions/checkout@v4.2.2
-
     - name: Install protoc 26.1
       uses: arduino/setup-protoc@v3
       with:
