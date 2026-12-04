@@ -287,7 +287,11 @@ pub(super) struct DedicatedSchedulerLocalInner {
 
 impl SchedulerTrait for DedicatedSchedulerLocalInner {
     fn respawn(&self, task: TaskRef) {
-        self.scheduler.spawn(task, self.worker_id);
+        let pushed = self.scheduler.spawn(task, self.worker_id);
+        not_recoverable_error!(
+            on_cond(pushed),
+            "Cannot push to dedicated worker queue anymore, overflow!"
+        );
     }
 
     fn respawn_into_safety(&self, _: TaskRef) {
@@ -381,5 +385,36 @@ mod tests {
         // 5 searching
         assert!(!scheduler.should_notify_some_worker());
         assert!(!scheduler.try_transition_worker_to_searching());
+    }
+
+    #[cfg(not(miri))] // Only used by tests that Miri skips
+    fn dummy_task(scheduler: &Arc<AsyncScheduler>) -> TaskRef {
+        let worker_id = crate::testing::create_mock_worker_id(0, 0);
+        let task = Arc::new(crate::AsyncTask::new(
+            crate::box_future(async {}),
+            &worker_id,
+            scheduler.clone(),
+        ));
+        TaskRef::new(task)
+    }
+
+    #[test]
+    #[cfg(not(miri))] // Provenance issues
+    #[should_panic(expected = "overflow")]
+    fn dedicated_respawn_into_full_queue_is_not_recoverable() {
+        let drivers = Drivers::new();
+        let scheduler = Arc::new(scheduler_new(1, 2, &drivers));
+
+        let worker_id = WorkerId::new("dedicated".into(), 0, 0, WorkerType::Dedicated);
+        let queue = Arc::new(TriggerQueue::new(1));
+        let dedicated = Arc::new(DedicatedScheduler {
+            dedicated_queues: Box::new([(worker_id, queue.clone())]),
+        });
+        let local = DedicatedSchedulerLocal::new(worker_id.unique_id(), dedicated);
+
+        assert!(queue.push(dummy_task(&scheduler)), "the queue has room for one task");
+
+        // The queue is full: the respawned task must not be dropped silently.
+        local.respawn(dummy_task(&scheduler));
     }
 }
