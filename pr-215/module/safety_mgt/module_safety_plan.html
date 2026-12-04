@@ -476,7 +476,7 @@
                   
   <section id="kyron-safety-plan">
 <span id="id1"></span><h1>Kyron Safety Plan<a class="headerlink" href="#kyron-safety-plan" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-57451a6b">
+<div class="need_container docutils container" id="SNCB-d00b55fd">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__kyron_safety_plan">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -560,7 +560,8 @@ about the current state:</p>
 <ul class="simple">
 <li><p>Every <code class="docutils literal notranslate"><span class="pre">unsafe</span></code> block, function and implementation carries a <code class="docutils literal notranslate"><span class="pre">SAFETY</span></code> justification.
 Today many of them do not.</p></li>
-<li><p>The component architecture includes dynamic views of the scheduler and the safety worker.</p></li>
+<li><p>The dynamic views of the scheduler and the safety worker are detailed enough for the
+ASIL B safety analyses.</p></li>
 </ul>
 <p>The complexity analysis already reports against both the QM and the ASIL B limits, see the
 module verification report.</p>
@@ -731,7 +732,7 @@ qualified for safety while Kyron makes no ASIL claim.</p></li>
 <tr class="row-odd"><td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/architecture_design/architecture_workproducts.html#wp__component_arch">wp__component_arch</a></p></td>
 <td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/architecture_design/guidance/component_architecture_template.html#gd_temp__arch_comp">gd_temp__arch_comp</a></p></td>
 <td><p>valid</p></td>
-<td><p><a class="reference internal" href="../../components/kyron_runtime/architecture/component_architecture.html#doc__kyron_runtime_architecture" title="doc__kyron_runtime_architecture"><em class="xref need">Kyron Runtime Component Arc... (doc__kyron_runtime_architecture)</em></a> (static view and runtime API interface for the executor core; further areas pending)</p></td>
+<td><p><a class="reference internal" href="../../components/kyron_runtime/architecture/component_architecture.html#doc__kyron_runtime_architecture" title="doc__kyron_runtime_architecture"><em class="xref need">Kyron Runtime Component Arc... (doc__kyron_runtime_architecture)</em></a> (static view, three dynamic views and an interface for each runtime part; requirement links and interface operations for the executor core only)</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/architecture_design/architecture_workproducts.html#wp__sw_arch_verification">wp__sw_arch_verification</a></p></td>
 <td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/architecture_design/guidance/architecture_inspection_checklist.html#gd_chklst__arch_inspection_checklist">gd_chklst__arch_inspection_checklist</a></p></td>
@@ -813,7 +814,7 @@ qualified for safety while Kyron makes no ASIL claim.</p></li>
 <tr class="row-odd"><td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/architecture_design/architecture_workproducts.html#wp__component_arch">wp__component_arch</a></p></td>
 <td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/architecture_design/guidance/component_architecture_template.html#gd_temp__arch_comp">gd_temp__arch_comp</a></p></td>
 <td><p>valid</p></td>
-<td><p><a class="reference internal" href="../../components/kyron_foundation/architecture/component_architecture.html#doc__kyron_foundation_architecture" title="doc__kyron_foundation_architecture"><em class="xref need">Kyron Foundation Component ... (doc__kyron_foundation_architecture)</em></a> (component need only, no static view yet)</p></td>
+<td><p><a class="reference internal" href="../../components/kyron_foundation/architecture/component_architecture.html#doc__kyron_foundation_architecture" title="doc__kyron_foundation_architecture"><em class="xref need">Kyron Foundation Component ... (doc__kyron_foundation_architecture)</em></a> (static view, dynamic view and interface; no requirement links yet)</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/architecture_design/architecture_workproducts.html#wp__sw_arch_verification">wp__sw_arch_verification</a></p></td>
 <td><p><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/architecture_design/guidance/architecture_inspection_checklist.html#gd_chklst__arch_inspection_checklist">gd_chklst__arch_inspection_checklist</a></p></td>
@@ -1178,7 +1179,22 @@ release. The status of the documents and work products that are planned is liste
 </tr>
 </thead>
 <tbody>
-<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../../components/kyron_runtime/architecture/component_architecture.html#comp_arc_sta__kyron_runtime__static_view">comp_arc_sta__kyron_runtime__static_view</a></p></td>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../../components/kyron_runtime/architecture/component_architecture.html#comp_arc_dyn__kyron_runtime__io_wait_wake">comp_arc_dyn__kyron_runtime__io_wait_wake</a></p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_tags"><p></p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="../../components/kyron_runtime/architecture/component_architecture.html#comp_arc_dyn__kyron_runtime__safety_worker">comp_arc_dyn__kyron_runtime__safety_worker</a></p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_tags"><p></p></td>
+</tr>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../../components/kyron_runtime/architecture/component_architecture.html#comp_arc_dyn__kyron_runtime__task_lifecycle">comp_arc_dyn__kyron_runtime__task_lifecycle</a></p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_tags"><p></p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="../../components/kyron_runtime/architecture/component_architecture.html#comp_arc_sta__kyron_runtime__static_view">comp_arc_sta__kyron_runtime__static_view</a></p></td>
 <td class="needs_status"><p>valid</p></td>
 <td class="needs_safety"><p>QM</p></td>
 <td class="needs_tags"><p></p></td>
@@ -1198,7 +1214,36 @@ release. The status of the documents and work products that are planned is liste
 </section>
 <section id="component-kyron-foundation-architecture-status">
 <h2>Component Kyron Foundation Architecture Status<a class="headerlink" href="#component-kyron-foundation-architecture-status" title="Link to this heading">#</a></h2>
-<p class="needs_filter_warning" id="needtable-module/safety_mgt/module_safety_plan-7">No needs passed the filters</p>
+<div class="needstable_wrapper docutils container" id="needtable-module/safety_mgt/module_safety_plan-7">
+<div class="pst-scrollable-table-container"><table class="NEEDS_TABLE table" id="needtable-module/safety_mgt/module_safety_plan-7-table_node">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Status</p></th>
+<th class="head"><p>Safety</p></th>
+<th class="head"><p>Tags</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="need row-even"><td class="needs_id"><p><a class="reference internal" href="../../components/kyron_foundation/architecture/component_architecture.html#comp_arc_dyn__kyron_foundation__task_queues">comp_arc_dyn__kyron_foundation__task_queues</a></p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_tags"><p></p></td>
+</tr>
+<tr class="need row-odd"><td class="needs_id"><p><a class="reference internal" href="../../components/kyron_foundation/architecture/component_architecture.html#comp_arc_sta__kyron_foundation__static_view">comp_arc_sta__kyron_foundation__static_view</a></p></td>
+<td class="needs_status"><p>valid</p></td>
+<td class="needs_safety"><p>QM</p></td>
+<td class="needs_tags"><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </section>
 <section id="deviations-from-module-safety-plan">
 <span id="kyron-safety-package-deviations"></span><h2>Deviations from Module Safety Plan<a class="headerlink" href="#deviations-from-module-safety-plan" title="Link to this heading">#</a></h2>
