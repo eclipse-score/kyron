@@ -445,6 +445,173 @@ mod tests {
         });
     }
 
+    // The child returns Pending once, so its running/idle transitions interleave with the waker re-registration
+    #[test]
+    fn test_join_handler_mt_moved_handle_with_pending_child() {
+        let builder = Builder::new();
+
+        builder.check(|| {
+            let scheduler = create_mock_scheduler();
+
+            let worker_id = create_mock_worker_id(0, 1);
+            let mut polls = 0;
+            let child = ::core::future::poll_fn(move |_| {
+                polls += 1;
+                if polls == 1 {
+                    Poll::Pending
+                } else {
+                    Poll::Ready(1234u32)
+                }
+            });
+            let task = ArcInternal::new(AsyncTask::new(box_future(child), &worker_id, scheduler.clone()));
+
+            let handle = JoinHandle::<u32>::new(TaskRef::new(task.clone()));
+            let mut poller = TestingFuturePoller::new(handle);
+
+            let handle = loom::thread::spawn(move || {
+                let waker = noop_waker();
+
+                let mut cx = Context::from_waker(&waker);
+                task.poll(&mut cx); // Pending
+                task.poll(&mut cx); // Ready
+            });
+
+            let first_owner = TrackableWaker::new();
+            let second_owner = TrackableWaker::new();
+
+            if let Poll::Ready(v) = poller.poll_with_waker(&first_owner.get_waker()) {
+                assert_eq!(v, Ok(1234));
+                let _ = handle.join();
+                return;
+            }
+
+            match poller.poll_with_waker(&second_owner.get_waker()) {
+                Poll::Ready(v) => assert_eq!(v, Ok(1234)),
+                Poll::Pending => {
+                    let _ = handle.join();
+                    assert!(second_owner.was_waked());
+                    assert!(!first_owner.was_waked());
+                    assert_eq!(poller.poll_with_waker(&second_owner.get_waker()), Poll::Ready(Ok(1234)));
+                    return;
+                },
+            }
+
+            let _ = handle.join();
+        });
+    }
+
+    // The handle moves back to its first owner, the latest registration must win over the one in between
+    #[test]
+    fn test_join_handler_mt_handle_moved_back_wakes_latest_waker() {
+        let builder = Builder::new();
+
+        builder.check(|| {
+            let scheduler = create_mock_scheduler();
+
+            let worker_id = create_mock_worker_id(0, 1);
+            let task = ArcInternal::new(AsyncTask::new(
+                box_future(test_function_ret::<u32>(1234)),
+                &worker_id,
+                scheduler.clone(),
+            ));
+
+            let handle = JoinHandle::<u32>::new(TaskRef::new(task.clone()));
+            let mut poller = TestingFuturePoller::new(handle);
+
+            let handle = loom::thread::spawn(move || {
+                let waker = noop_waker();
+
+                let mut cx = Context::from_waker(&waker);
+                task.poll(&mut cx);
+            });
+
+            let first_owner = TrackableWaker::new();
+            let second_owner = TrackableWaker::new();
+
+            for waker in [first_owner.get_waker(), second_owner.get_waker()] {
+                if let Poll::Ready(v) = poller.poll_with_waker(&waker) {
+                    assert_eq!(v, Ok(1234));
+                    let _ = handle.join();
+                    return;
+                }
+            }
+
+            match poller.poll_with_waker(&first_owner.get_waker()) {
+                Poll::Ready(v) => assert_eq!(v, Ok(1234)),
+                Poll::Pending => {
+                    let _ = handle.join();
+                    assert!(first_owner.was_waked());
+                    assert!(!second_owner.was_waked());
+                    assert_eq!(poller.poll_with_waker(&first_owner.get_waker()), Poll::Ready(Ok(1234)));
+                    return;
+                },
+            }
+
+            let _ = handle.join();
+        });
+    }
+
+    // Abort between the polls of two owners while the child may be running
+    #[test]
+    fn test_join_handler_mt_moved_handle_after_abort() {
+        let builder = Builder::new();
+
+        builder.check(|| {
+            let scheduler = create_mock_scheduler();
+
+            let worker_id = create_mock_worker_id(0, 1);
+            let task = ArcInternal::new(AsyncTask::new(
+                box_future(test_function_ret::<u32>(1234)),
+                &worker_id,
+                scheduler.clone(),
+            ));
+
+            let join_handle = JoinHandle::<u32>::new(TaskRef::new(task.clone()));
+            let mut poller = TestingFuturePoller::new(join_handle);
+
+            // The poller owns the JoinHandle, abort through another reference as JoinHandle::abort does
+            let task_to_abort = task.clone();
+
+            let handle = loom::thread::spawn(move || {
+                let waker = noop_waker();
+
+                let mut cx = Context::from_waker(&waker);
+                task.poll(&mut cx);
+            });
+
+            let first_owner = TrackableWaker::new();
+            let second_owner = TrackableWaker::new();
+
+            if let Poll::Ready(v) = poller.poll_with_waker(&first_owner.get_waker()) {
+                assert_eq!(v, Ok(1234));
+                let _ = handle.join();
+                return;
+            }
+
+            let abort_res = task_to_abort.abort();
+
+            // The task is completed or canceled by now, so the new owner gets the result without registering a waker
+            let res = poller.poll_with_waker(&second_owner.get_waker());
+
+            let _ = handle.join();
+
+            match res {
+                Poll::Ready(Ok(v)) => {
+                    assert!(!abort_res);
+                    assert_eq!(v, 1234);
+                },
+                Poll::Ready(Err(e)) => {
+                    assert_eq!(e, CommonErrors::OperationAborted);
+                    // An aborted task never wakes the JoinHandle
+                    assert!(!first_owner.was_waked());
+                },
+                Poll::Pending => panic!("JoinHandle must be ready after abort"),
+            }
+
+            assert!(!second_owner.was_waked());
+        });
+    }
+
     #[test]
     fn test_join_handler_mt_abort_and_poll() {
         let builder = Builder::new();
