@@ -64,18 +64,24 @@ Static Architecture
       [Kyron Runtime] as rt
       package "Kyron Foundation" {
          [Containers] as con
-         [Synchronisation] as syn
+         [Synchronisation\n(atomics, UnsafeCell)] as syn
          [Threading] as thr
          [Base and macros] as bas
          [Prelude] as pre
       }
-      [iceoryx2 building blocks] as ice
-      rt --> con
-      rt --> thr
-      rt --> bas
+      [iceoryx2 building blocks\n(iceoryx2_bb_*)] as ice
+      rt --> con : task queues\n(SpmcStealQueue, MpmcQueue,\nTriggerQueue)
+      rt --> thr : ThreadWaitBarrier\n(engine start-up)
+      rt --> bas : FastRand (steal start index),\nnot_recoverable_error!
+      rt --> syn : atomics
+      rt --> pre : logging, iceoryx2 types
       con --> syn
       con --> pre
-      pre --> ice
+      con --> ice : vectors, memory
+      thr --> pre
+      bas ..> pre : logging
+      pre --> ice : re-export\n(QNX 8 variants on QNX)
+      note bottom of syn: Loom counterparts\nin Loom builds
       @enduml
 
 The component is structured into the following parts.
@@ -126,6 +132,7 @@ Dynamic Architecture
       participant "MpmcQueue\n(global)" as global
       participant "Stealing async worker" as thief
 
+      == Push ==
       owner -> local: push(task, global)
       alt local queue full
          local -> global: move part of the local queue
@@ -138,14 +145,24 @@ Dynamic Architecture
       else
          local --> owner: Ok
       end
+
+      == Take ==
+      opt every 16th task
+         owner -> local: fetch_from(global)
+         local -> global: take a batch
+         global --> local: tasks
+         local --> owner: number of moved tasks
+      end
       owner -> local: pop(): oldest task first
-      local --> owner: task
-      thief -> local: steal_into(own queue)
-      local --> thief: number of stolen tasks\n(at most half of the queue)
-      owner -> local: fetch_from(global) at regular intervals:\nmoves a batch from the global queue\ninto the local queue
+      local --> owner: task, or none
+
+      == Steal ==
+      thief -> local: steal_into(queue of the thief)
+      local -> local: move at most half of the queue\ninto the queue of the thief
+      local --> thief: number of stolen tasks
       @enduml
 
-   The runtime reports ``Err(task)`` as a non-recoverable error, see
+   The runtime panics on ``Err(task)`` (queue overflow), see
    :need:`comp_arc_dyn__kyron_runtime__task_lifecycle`.
 
 Interfaces

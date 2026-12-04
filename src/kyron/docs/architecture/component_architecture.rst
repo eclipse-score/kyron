@@ -63,32 +63,46 @@ Static Architecture
       {{ draw_component(need(), needs) }}
 
    The generated diagram above shows the interface operations of the executor core. The
-   diagram below shows the parts of the component and their main dependencies.
+   diagram below shows the parts of the component, one box per row of the table below, and
+   their main dependencies. Dashed arrows are wake-ups through a task's waker.
 
    .. uml::
 
       @startuml
+      component "kyron-macros\n~#[kyron::main]" as mac
       package "Kyron Runtime" {
-         [Runtime and execution engine] as rt
-         [Scheduler and workers] as sch
+         [Runtime] as rt
+         [Execution engine] as eng
+         [Scheduler] as sch
+         [Workers\n(async, dedicated, safety)] as wrk
          [Safety API] as saf
-         [I/O driver and OS poller] as io
+         [I/O driver\n(io, mio)] as io
          [Networking] as net
          [IPC (iceoryx2)] as ipc
-         [Time] as tim
+         [Time\n(timer wheel, sleep)] as tim
          [Channels and select!] as ch
+         [Futures and\ncommon types] as fut
       }
-      [kyron-macros] as mac
       [Kyron Foundation] as fnd
-      mac ..> rt
-      rt --> sch
-      saf --> sch
-      sch --> io
-      sch --> tim
-      net --> io
-      ipc --> io
-      ch ..> sch : wakers
+      [OS poller\n(poll(2))] as os
+
+      mac --> rt : build runtime,\nrun annotated function
+      rt --> eng : one or more engines,\nblock_on, spawn
+      rt --> fut : spawn_from_reusable
+      eng --> wrk : start async, dedicated\nand safety worker
+      eng --> sch : create queues
+      saf --> sch : spawn safety task
+      wrk --> sch : pop, steal, requeue;\nunpark siblings
+      wrk --> io : park in poller;\npoll every 32 tasks
+      wrk --> tim : process expired timers
+      net --> io : register socket
+      ipc --> io : register event fd
+      io --> os
+      io ..> sch : wake I/O task
+      tim ..> sch : wake sleeping task
+      ch ..> sch : wake receiver
       sch --> fnd : task queues
+      eng --> fnd : ThreadWaitBarrier
       @enduml
 
 The runtime is structured into the following parts. Only the executor core is covered by
@@ -171,6 +185,7 @@ worker takes over the error handling of a safety task.
       participant "Async worker B" as wb
       participant "JoinHandle" as jh
 
+      == A spawns the task ==
       app -> api: spawn(future)
       api -> sched: create task and JoinHandle
       sched -> qa: push(task)
@@ -180,22 +195,49 @@ worker takes over the error handling of a safety task.
             sched -> sched: panic (overflow)
          end
       end
-      sched -> wb: unpark a parked worker
+      opt no worker is searching for work
+         sched -> wb: unpark a parked worker
+      end
       api --> app: JoinHandle
-      wb -> qa: steal part of the queue\n(about half of the workers may search at a time)
+      app -> jh: .await
+      jh --> app: Poll::Pending (waker stored)
+
+      == B looks for work ==
+      opt every 16th task
+         wb -> gq: fetch_from: move a batch\ninto the queue of B
+      end
+      wb -> wb: pop own queue (oldest first)
+      opt own queue empty
+         opt fewer than half of the workers are searching
+            wb -> qa: steal_into(queue of B)\n(every other worker, random start)
+            qa --> wb: at most half of the tasks of A
+            opt nothing stolen
+               wb -> gq: fetch_from: move a batch\ninto the queue of B
+            end
+         end
+         opt still no task
+            wb -> wb: park (see I/O Wait and Wake)
+         end
+      end
+
+      == B runs the task ==
       wb -> wb: poll(task)
       alt Poll::Pending
          note over wb: the task waits until its waker\nputs it back into a queue
       else Poll::Ready(result)
-         wb -> jh: store result, wake the awaiting task
+         wb -> jh: store result
+         jh -> sched: wake the awaiting task:\nback into a queue
+         sched -> app: an async worker polls A's task again
+         app -> jh: poll
+         jh --> app: Poll::Ready(result)
       end
-      app -> jh: .await
-      jh --> app: result
       @enduml
 
    Every async worker takes the tasks of its own queue in FIFO order. Every 16th task it moves a
-   batch of tasks from the global queue into its own queue. The limit on searching workers is
-   rounded up and not strictly enforced: concurrent workers can exceed it briefly.
+   batch of tasks from the global queue into its own queue. A worker with an empty queue steals
+   only while fewer than half of the async workers are searching; otherwise it parks. The limit
+   on searching workers is rounded up and not strictly enforced: concurrent workers can exceed
+   it briefly.
 
 .. comp_arc_dyn:: I/O Wait and Wake
    :id: comp_arc_dyn__kyron_runtime__io_wait_wake
@@ -214,23 +256,48 @@ worker takes over the error handling of a safety task.
       participant "Application task" as app
       participant "TcpStream" as net
       participant "I/O registration" as reg
-      participant "Parked async worker\n(holds the I/O driver)" as drv
-      participant "OS poller" as os
       participant "Async scheduler" as sched
+      participant "Parked async worker\n(holds the I/O driver)" as drv
+      participant "Timer wheel" as tw
+      participant "OS poller" as os
+      participant "Busy async worker" as busy
 
+      == The task waits ==
       app -> net: read(buf).await
       net -> os: non-blocking read
       os --> net: WouldBlock
       net -> reg: store the task's waker\nfor READABLE
       net --> app: Poll::Pending
-      note over drv: a worker without work parks. The first one\ntakes the I/O driver; the others wait on a\ncondition variable
-      drv -> os: poll(timeout)
-      os --> drv: socket readable
-      drv -> reg: wake(readiness)
+
+      == A worker without work parks ==
+      note over drv: the first parking worker takes the I/O driver;\nthe others wait on a condition variable
+      drv -> tw: next timer expiry
+      tw --> drv: expiry, or none
+      drv -> os: poll(timeout until expiry)\nno timeout if none, or if another\nparked worker already waits for it
+      alt socket readable
+         os --> drv: READABLE event
+         drv -> reg: wake(readiness)
+         reg -> sched: waker.wake(): task back into a queue
+      else a task is spawned meanwhile
+         sched -> os: unpark: wake the internal\nwaker of the I/O driver
+         os --> drv: internal waker event
+      else timer expired
+         os --> drv: timeout
+      end
+      drv -> tw: process expired timers
+
+      == Alternatively, a busy worker sees the event ==
+      busy -> tw: process expired timers (every 32 tasks)
+      busy -> os: poll(timeout 0), if the I/O driver is free\n(every 32 tasks)
+      os --> busy: READABLE event
+      busy -> reg: wake(readiness)
       reg -> sched: waker.wake(): task back into a queue
-      drv -> drv: process expired timers
+
+      == The task runs again ==
       sched -> app: an async worker polls the task again
       app -> net: read(buf)
+      net -> os: non-blocking read
+      os --> net: n bytes
       net --> app: Poll::Ready(n bytes)
       @enduml
 
@@ -258,26 +325,37 @@ worker takes over the error handling of a safety task.
 
       @startuml
       participant "Parent task\n(async worker)" as parent
-      participant "kyron::safety::spawn" as api
+      participant "kyron::safety" as api
+      participant "Async scheduler" as sched
       participant "Async worker" as aw
       participant "Safety task" as child
       participant "Safety queue\n(kyron-foundation TriggerQueue)" as sq
       participant "Safety worker" as sw
 
+      opt the application needs the safety worker
+         parent -> api: ensure_safety_enabled()
+         note right of api: non-recoverable error\nwithout a safety worker
+      end
       parent -> api: spawn(future returning SafetyResult)
+      alt called on a dedicated worker
+         api -> api: non-recoverable error
+      end
+      api -> sched: create safety task, push into a queue
       api --> parent: JoinHandle
-      parent -> parent: JoinHandle.await (Poll::Pending)
+      parent -> parent: JoinHandle.await: store waker,\nPoll::Pending
       aw -> child: poll
       child --> aw: Poll::Ready(result)
       alt Err, safety worker enabled, parent waiting and not running
-         aw -> sq: push(parent task)
+         aw -> sq: push(parent task) through the safety waker
          alt safety queue full
             aw -> aw: non-recoverable error
          end
          sw -> sq: pop (waits up to 100 ms per try)
+         sq --> sw: parent task
          sw -> parent: poll: parent handles the error\non the safety worker thread
-      else Ok, or any condition above not met
-         aw -> parent: parent continues on an async worker
+      else Ok, or any condition above not met\n(for example no safety worker: regular path)
+         aw -> sched: wake parent: back into a queue
+         sched -> parent: parent continues on an async worker
       end
       @enduml
 
