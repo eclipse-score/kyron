@@ -322,8 +322,7 @@ impl<T: Send> SpmcStealQueue<T> {
         let head = self.head.load(Ordering::Relaxed); // Write only from current thread
         let tail = self.tail.load(Ordering::Acquire); // Access by multiple threads, so we want to make sure other threads have made visible all operations prior to Release
 
-        // Free space is measured from the steal cursor, not from the real tail: slots in [steal, real_tail) were
-        // already claimed by a stealer that may still be copying them, so they must not be overwritten.
+        // Free space is measured from the steal cursor, as slots in [steal, real_tail) may still be copied by a stealer.
         let (steal, _) = Self::unpack_tail(tail);
         let num_possible = mpmc.len().min((self.capacity - head.wrapping_sub(steal)) as usize);
         let mut num_items = 0;
