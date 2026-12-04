@@ -477,7 +477,7 @@
                   
   <section id="kyron-foundation-component-architecture">
 <span id="kyron-foundation-architecture"></span><h1>Kyron Foundation Component Architecture<a class="headerlink" href="#kyron-foundation-component-architecture" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-571febcc">
+<div class="need_container docutils container" id="SNCB-606a4de2">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__kyron_foundation_architecture">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -520,7 +520,7 @@
 </table>
 </div>
 </div>
-<div class="need_container docutils container" id="SNCB-e6396cd3">
+<div class="need_container docutils container" id="SNCB-012a9591">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp table" id="comp__kyron_foundation">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -577,7 +577,7 @@ for vectors, lock-free structures and memory allocation.</p>
 </section>
 <section id="static-architecture">
 <h2>Static Architecture<a class="headerlink" href="#static-architecture" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-d08c1e26">
+<div class="need_container docutils container" id="SNCB-ac59ed57">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_sta table" id="comp_arc_sta__kyron_foundation__static_view">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -607,7 +607,7 @@ for vectors, lock-free structures and memory allocation.</p>
 <tr class="content row-odd"><td class="content" colspan="6"><p class="plantuml" id="needarch-components/kyron_foundation/architecture/component_architecture-0">
 <object data="../../../_images/plantuml-01045bb175042d7ea94b855a60aeba1ae4ef0ef1.svg" type="image/svg+xml" style="width:184px;height:67px;background:#FFFFFF;"></object></p>
 <p class="plantuml">
-<object data="../../../_images/plantuml-6852ddd0ecf9ace3c47841768d14763f3d0dca1f.svg" type="image/svg+xml" style="width:547px;height:385px;background:#FFFFFF;"></object></p>
+<object data="../../../_images/plantuml-2920e55ccd019bd99bd6b695ccf07e0e92ff2c23.svg" type="image/svg+xml" style="width:862px;height:537px;background:#FFFFFF;"></object></p>
 </td>
 </tr>
 <tr class="footer row-even"><td class="footer_left" colspan="2"><div class="needs_footer_left line-block">
@@ -664,7 +664,7 @@ macros.</p></td>
 </section>
 <section id="dynamic-architecture">
 <h2>Dynamic Architecture<a class="headerlink" href="#dynamic-architecture" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-19e14243">
+<div class="need_container docutils container" id="SNCB-c86b080b">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_comp_arc_dyn table" id="comp_arc_dyn__kyron_foundation__task_queues">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -694,8 +694,8 @@ macros.</p></td>
 <tr class="content row-odd"><td class="content" colspan="6"><p>How the runtime uses the foundation task queues. Each async worker owns one
 <code class="docutils literal notranslate"><span class="pre">SpmcStealQueue</span></code>; the execution engine owns one <code class="docutils literal notranslate"><span class="pre">MpmcQueue</span></code>.</p>
 <p class="plantuml">
-<object data="../../../_images/plantuml-719e75749f44f8ced8d2460eb4ef6d13fd4f4e28.svg" type="image/svg+xml" style="width:822px;height:630px;background:#FFFFFF;"></object></p>
-<p>The runtime reports <code class="docutils literal notranslate"><span class="pre">Err(task)</span></code> as a non-recoverable error, see
+<object data="../../../_images/plantuml-03072eb73e2bc64797a508561b4f1c2af372ccc2.svg" type="image/svg+xml" style="width:775px;height:904px;background:#FFFFFF;"></object></p>
+<p>The runtime panics on <code class="docutils literal notranslate"><span class="pre">Err(task)</span></code> (queue overflow), see
 <a class="reference internal" href="../../kyron_runtime/architecture/component_architecture.html#comp_arc_dyn__kyron_runtime__task_lifecycle" title="comp_arc_dyn__kyron_runtime__task_lifecycle"><em class="xref need">Task Life Cycle (comp_arc_dyn__kyron_runtime__task_lifecycle)</em></a>.</p>
 </td>
 </tr>
@@ -716,7 +716,7 @@ macros.</p></td>
 </section>
 <section id="interfaces">
 <h2>Interfaces<a class="headerlink" href="#interfaces" title="Link to this heading">#</a></h2>
-<div class="need_container docutils container" id="SNCB-87296fbf">
+<div class="need_container docutils container" id="SNCB-0f628a4d">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_real_arc_int table" id="real_arc_int__kyron_foundation__api">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
