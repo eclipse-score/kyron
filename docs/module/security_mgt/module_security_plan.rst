@@ -257,7 +257,7 @@ One set of work products for the module and one set for each component of the mo
      - :need:`gd_temp__arch_comp`
      - :ndf:`copy('status', need_id='gd_temp__arch_comp')`
      - none yet
-     - :need:`doc__kyron_runtime_architecture` (static view and runtime API interface for the executor core; further areas pending)
+     - :need:`doc__kyron_runtime_architecture` (static view, three dynamic views and an interface for each runtime part; requirement links and interface operations for the executor core only)
      - :ndf:`copy('status', need_id='doc__kyron_runtime_architecture')`
 
    * - :need:`wp__sw_component_security_analysis`
@@ -338,7 +338,7 @@ One set of work products for the module and one set for each component of the mo
      - :need:`gd_temp__arch_comp`
      - :ndf:`copy('status', need_id='gd_temp__arch_comp')`
      - none yet
-     - :need:`doc__kyron_foundation_architecture` (component need only, no static view yet)
+     - :need:`doc__kyron_foundation_architecture` (static view, dynamic view and interface; no requirement links yet)
      - :ndf:`copy('status', need_id='doc__kyron_foundation_architecture')`
 
    * - :need:`wp__sw_component_security_analysis`
