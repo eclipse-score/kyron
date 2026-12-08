@@ -53,16 +53,27 @@ _EXAMPLE_DEPS = _COMMON_DEPS + [
     "@score_crates//:tracing_subscriber",
 ]
 
+_KYRON_FEATURES = selects.with_or({
+    "//src/flags:runtime_disable_time_correction": ["disable_vm_correction"],
+    "//src/flags:enable_ipc": ["iceoryx2-ipc"],
+}) + [
+    "bazel_build_iceoryx2_qnx8",
+    "tracing",
+]
+
+# Test support, compiled only for tests and the runtime-api-mock feature
+# (`#[cfg(any(test, feature = "runtime-api-mock"))] mod testing`). It is kept
+# out of the production crate's sources so that it stays out of the coverage
+# scope (//tools/coverage:coverage_scope). :tests builds the crate with it.
+_TESTING_SRCS = glob(["src/testing/**/*.rs"])
+
 rust_library(
     name = "libkyron",
-    srcs = glob(["src/**/*.rs"]),
-    crate_features = selects.with_or({
-        "//src/flags:runtime_disable_time_correction": ["disable_vm_correction"],
-        "//src/flags:enable_ipc": ["iceoryx2-ipc"],
-    }) + [
-        "bazel_build_iceoryx2_qnx8",
-        "tracing",
-    ],
+    srcs = glob(
+        ["src/**/*.rs"],
+        exclude = _TESTING_SRCS,
+    ),
+    crate_features = _KYRON_FEATURES,
     crate_name = "kyron",
     proc_macro_deps = [
         "//src/kyron-macros:runtime_macros",
@@ -89,13 +100,21 @@ rust_library(
     deps = _COMMON_DEPS,
 )
 
+# Same crate as :libkyron (features, macros, flags), plus the test support.
 rust_test(
     name = "tests",
-    crate = ":libkyron",
-    deps = [
+    srcs = glob(["src/**/*.rs"]),
+    crate_features = _KYRON_FEATURES,
+    crate_name = "kyron",
+    crate_root = "src/lib.rs",
+    proc_macro_deps = [
+        "//src/kyron-macros:runtime_macros",
+    ],
+    rustc_flags = _MIRI_RUSTC_FLAGS,
+    deps = _KYRON_DEPS + [
         "//src/kyron:libkyron",
         "//src/kyron-testing:test_utils",
-    ] + _COMMON_DEPS,
+    ],
 )
 
 miri_test(

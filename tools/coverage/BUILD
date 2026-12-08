@@ -18,6 +18,10 @@ load("@score_coverage//:defs.bzl", "score_coverage_reporter", "score_coverage_sc
 # testonly targets (libkyron_mocked) and the xtask dev tool are out.
 # When a crate is added under //src/..., add it here - otherwise its files
 # are silently absent from the coverage report (no 0% baseline).
+# The released element (docs/module/safety_mgt/module_safety_plan.rst):
+# kyron, kyron-foundation and kyron-macros. Test and development support
+# (kyron-testing, kyron-testing-macros, logging_tracing and kyron's own
+# src/testing, see //src/kyron:libkyron) is not in scope.
 score_coverage_scope(
     name = "coverage_scope",
     testonly = True,
@@ -26,9 +30,6 @@ score_coverage_scope(
         "//src/kyron:libkyron",
         "//src/kyron-foundation:libkyron_foundation",
         "//src/kyron-macros:runtime_macros",
-        "//src/kyron-testing:test_utils",
-        "//src/kyron-testing-macros:test_macro_utils",
-        "//src/logging_tracing:liblogging_tracing",
     ],
 )
 
