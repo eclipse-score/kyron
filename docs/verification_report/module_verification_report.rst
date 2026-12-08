@@ -65,7 +65,7 @@ Verification Methods
      - LLVM source-based coverage (``@score_coverage``), lines and branches
      - ``rust_coverage.yml`` (gate), ``coverage_report.yml`` (archive for documentation and
        release)
-     - line coverage gate of 72 %, with justifications in
+     - line coverage gate of 75 %, with justifications in
        ``tools/coverage/coverage_justifications.yaml``
    * - Static code analysis
      - clippy (``-D warnings``), rustfmt

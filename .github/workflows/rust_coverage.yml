@@ -34,11 +34,12 @@ jobs:
       test-command: coverage
       bazel-configs: llvm_cov
       test-args: --build_tests_only
-      # Effective line coverage measured by @score_coverage on main f21d63d:
-      # 74.45% (8040 of 10798 lines, no justifications; untested files count
+      # Effective line coverage measured by @score_coverage on main fc37a09,
+      # with the scope limited to the released element (tools/coverage/BUILD):
+      # 77.52% (7864 of 10144 lines, no justifications; untested files count
       # as 0%). The gate keeps about 2.5 points of headroom below that.
       # Raise it when coverage grows; justify lines in the YAML below
       # instead of lowering it.
-      coverage-threshold: 72
+      coverage-threshold: 75
       coverage-justifications: tools/coverage/coverage_justifications.yaml
       cache-key: rust-coverage
