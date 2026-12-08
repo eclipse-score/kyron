@@ -464,7 +464,7 @@
                   
   <section id="kyron-release-note">
 <span id="id1"></span><h1>Kyron Release Note<a class="headerlink" href="#kyron-release-note" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-c96101bf">
+<div class="need_container docutils container" id="SNCB-07d640d8">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__kyron_release_note">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -591,6 +591,10 @@ expression is reported as a compile error on that expression. Before, the macro 
 <li><p><strong>ci:</strong> the Miri run is part of the Bazel test workflow (#79).</p></li>
 <li><p><strong>dependencies:</strong> <code class="docutils literal notranslate"><span class="pre">score_qnx_unit_tests</span></code> 0.3.0 and <code class="docutils literal notranslate"><span class="pre">score_rules_imagefs</span></code> 0.0.3 are new
 development dependencies for the QNX unit tests (#111).</p></li>
+<li><p><strong>dependencies:</strong> <code class="docutils literal notranslate"><span class="pre">kyron-foundation</span></code> no longer lists <code class="docutils literal notranslate"><span class="pre">tracing_subscriber</span></code> in its Bazel
+dependencies: it never used it, and it brought <code class="docutils literal notranslate"><span class="pre">serde_json</span></code> and ten other crates into
+the product SBOM. The application chooses and installs the <code class="docutils literal notranslate"><span class="pre">tracing</span></code> subscriber.
+<code class="docutils literal notranslate"><span class="pre">serde_json</span></code> in <code class="docutils literal notranslate"><span class="pre">Cargo.lock</span></code> is updated to 1.0.157 (RUSTSEC-2026-0649, -0650, -0659).</p></li>
 </ul>
 </section>
 </section>
