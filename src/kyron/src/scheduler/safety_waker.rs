@@ -12,6 +12,7 @@
 // *******************************************************************************
 
 use super::task::async_task::*;
+use super::waker::is_task_waker;
 use core::task::{RawWaker, RawWakerVTable, Waker};
 
 fn clone_waker(data: *const ()) -> RawWaker {
@@ -53,14 +54,23 @@ fn drop_waker(data: *const ()) {
 static VTABLE: RawWakerVTable = RawWakerVTable::new(clone_waker, wake, wake_by_ref, drop_waker);
 
 ///
-/// Waker will store internally a pointer to the ref counted Task.
+/// Turns the waker of a kyron task into a waker that schedules the task into the safety worker. The returned waker takes
+/// over the reference to the task.
 ///
-pub(crate) unsafe fn create_safety_waker(waker: Waker) -> Waker {
+/// Returns `waker` unchanged as `Err` if it does not belong to a kyron task, ie. it comes from another executor. Only a
+/// kyron task can be scheduled into the safety worker.
+///
+pub(crate) fn into_safety_waker(waker: Waker) -> Result<Waker, Waker> {
+    let is_kyron_task = is_task_waker(&waker) || ::core::ptr::eq(waker.vtable(), &VTABLE);
+    if !is_kyron_task {
+        return Err(waker);
+    }
+
     let raw_waker = RawWaker::new(waker.data(), &VTABLE);
 
     // Forget original as we took over the ownership, so ref count
     ::core::mem::forget(waker);
 
-    // Convert RawWaker to Waker
-    unsafe { Waker::from_raw(raw_waker) }
+    // SAFETY: the data of a task waker and of a safety waker is a reference counted TaskHeader, as VTABLE expects
+    Ok(unsafe { Waker::from_raw(raw_waker) })
 }
