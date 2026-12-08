@@ -17,16 +17,16 @@
     },
     {
       "branches": {
-        "percent": 67,
-        "total": 454
+        "percent": 66,
+        "total": 444
       },
       "files": {
-        "measured": 52,
-        "total": 66
+        "measured": 50,
+        "total": 64
       },
       "lines": {
-        "percent": 74,
-        "total": 7893
+        "percent": 76,
+        "total": 7551
       },
       "primary_need_id": "comp__kyron_runtime"
     }
