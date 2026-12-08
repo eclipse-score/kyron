@@ -14,7 +14,7 @@
 use proc_macro::TokenStream;
 use quote::quote;
 use syn::parse::{Parse, ParseStream, Result};
-use syn::{braced, bracketed, parse_macro_input, Expr, Ident, ItemFn, LitBool, LitStr, Token};
+use syn::{braced, bracketed, Expr, Ident, ItemFn, LitBool, LitStr, Token};
 
 // MacroArgs holds the parsed attribute parameters.
 struct MacroArgs {
@@ -296,30 +296,37 @@ fn expr_to_usize(expr: &Expr) -> Result<usize> {
 ///
 #[proc_macro_attribute]
 pub fn main(attr: TokenStream, item: TokenStream) -> TokenStream {
+    expand_main(attr.into(), item.into()).into()
+}
+
+// The expansion of `#[kyron::main]`. It works on `proc_macro2` tokens, so that unit tests can
+// call it outside of a procedural macro. Errors are returned as `compile_error!` tokens.
+fn expand_main(attr: proc_macro2::TokenStream, item: proc_macro2::TokenStream) -> proc_macro2::TokenStream {
     // parse the attribute
-    let args = parse_macro_input!(attr as MacroArgs);
+    let args: MacroArgs = match syn::parse2(attr) {
+        Ok(args) => args,
+        Err(err) => return err.to_compile_error(),
+    };
     // parse the input function
-    let input_fn = parse_macro_input!(item as ItemFn);
+    let input_fn: ItemFn = match syn::parse2(item) {
+        Ok(input_fn) => input_fn,
+        Err(err) => return err.to_compile_error(),
+    };
 
     // function name must be main
     if input_fn.sig.ident != "main" {
-        return syn::Error::new_spanned(&input_fn.sig.ident, "Function name must be 'main'")
-            .to_compile_error()
-            .into();
+        return syn::Error::new_spanned(&input_fn.sig.ident, "Function name must be 'main'").to_compile_error();
     }
 
     // require async
     if input_fn.sig.asyncness.is_none() {
-        return syn::Error::new_spanned(input_fn.sig.fn_token, "main() function must be async")
-            .to_compile_error()
-            .into();
+        return syn::Error::new_spanned(input_fn.sig.fn_token, "main() function must be async").to_compile_error();
     }
 
     // input args must be empty
     if !input_fn.sig.inputs.is_empty() {
         return syn::Error::new_spanned(&input_fn.sig.inputs, "main() function must not have arguments.")
-            .to_compile_error()
-            .into();
+            .to_compile_error();
     }
 
     // original items preserved for the generated fn
@@ -343,11 +350,13 @@ pub fn main(attr: TokenStream, item: TokenStream) -> TokenStream {
     let safety_worker_tokens = if sw_enabled {
         let safety_worker_task_queue_size_ts = match args.safety_worker_task_queue_size {
             Some(e) => {
-                let queue_size = expr_to_usize(&e).unwrap();
+                let queue_size = match expr_to_usize(&e) {
+                    Ok(queue_size) => queue_size,
+                    Err(err) => return err.to_compile_error(),
+                };
                 if !queue_size.is_power_of_two() {
                     return syn::Error::new_spanned(e, "'safety_worker_task_queue_size' must be a power of two.")
-                        .to_compile_error()
-                        .into();
+                        .to_compile_error();
                 }
                 quote! { #e }
             },
@@ -378,8 +387,7 @@ pub fn main(attr: TokenStream, item: TokenStream) -> TokenStream {
                 args.safety_worker_task_queue_size.unwrap(),
                 "Safety worker is not enabled, but queue size is configured.",
             )
-            .to_compile_error()
-            .into();
+            .to_compile_error();
         }
         quote! {/* safety worker not enabled */}
     };
@@ -389,8 +397,7 @@ pub fn main(attr: TokenStream, item: TokenStream) -> TokenStream {
     for dw in args.dedicated_workers.iter() {
         if !ids.insert(dw.id.value()) {
             return syn::Error::new_spanned(&dw.id, format!("Duplicate dedicated worker id: {}", dw.id.value()))
-                .to_compile_error()
-                .into();
+                .to_compile_error();
         }
     }
     // dedicated workers tokens
@@ -417,11 +424,13 @@ pub fn main(attr: TokenStream, item: TokenStream) -> TokenStream {
     // base numeric args: task_queue_size, worker_threads
     let task_queue_size_ts = match args.task_queue_size {
         Some(e) => {
-            let queue_size = expr_to_usize(&e).unwrap();
+            let queue_size = match expr_to_usize(&e) {
+                Ok(queue_size) => queue_size,
+                Err(err) => return err.to_compile_error(),
+            };
             if queue_size < 2 || !queue_size.is_power_of_two() {
                 return syn::Error::new_spanned(e, "'task_queue_size' must be a power of two and at least 2.")
-                    .to_compile_error()
-                    .into();
+                    .to_compile_error();
             }
             quote! { #e }
         },
@@ -430,11 +439,12 @@ pub fn main(attr: TokenStream, item: TokenStream) -> TokenStream {
 
     let worker_threads_ts = match args.worker_threads {
         Some(e) => {
-            let cnt = expr_to_usize(&e).unwrap();
+            let cnt = match expr_to_usize(&e) {
+                Ok(cnt) => cnt,
+                Err(err) => return err.to_compile_error(),
+            };
             if !(1..=128).contains(&cnt) {
-                return syn::Error::new_spanned(e, "'worker_threads' must be between 1 and 128.")
-                    .to_compile_error()
-                    .into();
+                return syn::Error::new_spanned(e, "'worker_threads' must be between 1 and 128.").to_compile_error();
             }
             quote! { #e }
         },
@@ -470,13 +480,16 @@ pub fn main(attr: TokenStream, item: TokenStream) -> TokenStream {
         }
     };
 
-    TokenStream::from(expanded)
+    expanded
 }
 
 // Convert ThreadParams struct into tokens
 fn thread_parameters_to_tokens(tp: &ThreadParams, is_async_worker: bool) -> proc_macro2::TokenStream {
     let priority_token = if let Some(priority) = &tp.priority {
-        let pri = expr_to_usize(priority).unwrap();
+        let pri = match expr_to_usize(priority) {
+            Ok(pri) => pri,
+            Err(err) => return err.to_compile_error(),
+        };
         if pri > 255 {
             return syn::Error::new_spanned(priority, "'priority' must be between 0 and 255.").to_compile_error();
         }
@@ -533,5 +546,277 @@ fn thread_parameters_to_tokens(tp: &ThreadParams, is_async_worker: bool) -> proc
         #scheduler_type_token
         #affinity_token
         #stack_size_token
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::expand_main;
+
+    // Expands `#[kyron::main(<attr>)] <item>` and returns the tokens without whitespace, so the
+    // assertions do not depend on how proc_macro2 spaces its output.
+    fn expand(attr: &str, item: &str) -> String {
+        let attr = attr.parse().expect("attribute tokens");
+        let item = item.parse().expect("item tokens");
+        expand_main(attr, item).to_string().split_whitespace().collect()
+    }
+
+    fn expand_main_fn(attr: &str) -> String {
+        expand(attr, "async fn main() {}")
+    }
+
+    #[track_caller]
+    fn assert_contains(expanded: &str, expected: &str) {
+        let expected: String = expected.split_whitespace().collect();
+        assert!(expanded.contains(&expected), "`{expected}` not in `{expanded}`");
+    }
+
+    #[track_caller]
+    fn assert_error(expanded: &str, message: &str) {
+        // Errors in thread parameters are emitted in place, inside the generated builder chain.
+        let message: String = message.split_whitespace().collect();
+        let expected = format!("::core::compile_error!{{\"{message}\"}}");
+        assert!(expanded.contains(&expected), "`{expected}` not in `{expanded}`");
+    }
+
+    #[test]
+    fn defaults() {
+        let expanded = expand_main_fn("");
+        assert_contains(&expanded, "use kyron::prelude::*;");
+        assert_contains(&expanded, "fn main() {");
+        assert_contains(&expanded, ".task_queue_size(256)");
+        assert_contains(&expanded, ".workers(2)");
+        assert_contains(&expanded, "builder.build().expect(\"Failed to build runtime.\")");
+        assert_contains(&expanded, "runtime.block_on(async { {} })");
+        assert!(!expanded.contains("enable_safety_worker"));
+        assert!(!expanded.contains("with_dedicated_worker"));
+    }
+
+    #[test]
+    fn keeps_visibility_return_type_and_body() {
+        let expanded = expand("", "pub async fn main() -> Result<(), String> { work().await; Ok(()) }");
+        assert_contains(&expanded, "pub fn main() -> Result<(), String> {");
+        assert_contains(&expanded, "runtime.block_on(async { { work().await; Ok(()) } })");
+    }
+
+    #[test]
+    fn engine_and_worker_parameters() {
+        let expanded = expand_main_fn(
+            r#"task_queue_size = 128, worker_threads = 4,
+               worker_thread_parameters = { priority = 10, scheduler_type = "Fifo", affinity = [0, 1], stack_size = 4096 }"#,
+        );
+        assert_contains(&expanded, ".task_queue_size(128)");
+        assert_contains(&expanded, ".workers(4)");
+        assert_contains(&expanded, ".thread_priority(10)");
+        assert_contains(&expanded, ".thread_scheduler(kyron::scheduler::SchedulerType::Fifo)");
+        assert_contains(&expanded, ".thread_affinity(&[0, 1])");
+        assert_contains(&expanded, ".thread_stack_size(4096)");
+    }
+
+    #[test]
+    fn scheduler_types() {
+        for (name, path) in [("Fifo", "Fifo"), ("RoundRobin", "RoundRobin"), ("Other", "Other")] {
+            let expanded = expand_main_fn(&format!(
+                "worker_thread_parameters = {{ priority = 1, scheduler_type = \"{name}\" }}"
+            ));
+            assert_contains(
+                &expanded,
+                &format!(".thread_scheduler(kyron::scheduler::SchedulerType::{path})"),
+            );
+        }
+    }
+
+    #[test]
+    fn thread_parameters_without_priority_or_scheduler_type() {
+        // Only one of priority and scheduler_type is set: the macro warns and still expands.
+        let expanded = expand_main_fn(r#"worker_thread_parameters = { scheduler_type = "Other" }"#);
+        assert_contains(&expanded, ".thread_scheduler(kyron::scheduler::SchedulerType::Other)");
+        assert!(!expanded.contains("thread_priority"));
+
+        let expanded = expand_main_fn("worker_thread_parameters = { affinity = [], }");
+        assert_contains(&expanded, ".thread_affinity(&[])");
+    }
+
+    #[test]
+    fn safety_worker_with_defaults() {
+        let expanded = expand_main_fn("safety_worker = true");
+        assert_contains(
+            &expanded,
+            ".enable_safety_worker(ThreadParameters::default()) .safety_worker_task_queue_size(64)",
+        );
+    }
+
+    #[test]
+    fn safety_worker_with_parameters() {
+        let expanded = expand_main_fn(
+            r#"safety_worker = true, safety_worker_task_queue_size = 32,
+               safety_worker_thread_parameters = { priority = 20, scheduler_type = "RoundRobin", affinity = [2], stack_size = 8192 }"#,
+        );
+        assert_contains(
+            &expanded,
+            ".enable_safety_worker(ThreadParameters::new()
+                .priority(20)
+                .scheduler_type(kyron::scheduler::SchedulerType::RoundRobin)
+                .affinity(&[2])
+                .stack_size(8192))
+             .safety_worker_task_queue_size(32)",
+        );
+    }
+
+    #[test]
+    fn safety_worker_disabled() {
+        let expanded = expand_main_fn("safety_worker = false");
+        assert!(!expanded.contains("enable_safety_worker"));
+    }
+
+    #[test]
+    fn safety_worker_parameters_warn_when_incomplete() {
+        let expanded = expand_main_fn("safety_worker = true, safety_worker_thread_parameters = { priority = 5 }");
+        assert_contains(&expanded, ".enable_safety_worker(ThreadParameters::new() .priority(5))");
+    }
+
+    #[test]
+    fn dedicated_workers() {
+        let expanded = expand_main_fn(
+            r#"dedicated_workers = [
+                   { id = "dw1", thread_parameters = { priority = 30, scheduler_type = "Fifo" } },
+                   { id = "dw2", thread_parameters = { stack_size = 1024 }, },
+                   { id = "dw3" },
+               ]"#,
+        );
+        assert_contains(
+            &expanded,
+            r#".with_dedicated_worker("dw1".into(), ThreadParameters::new()
+                .priority(30)
+                .scheduler_type(kyron::scheduler::SchedulerType::Fifo))"#,
+        );
+        assert_contains(
+            &expanded,
+            r#".with_dedicated_worker("dw2".into(), ThreadParameters::new() .stack_size(1024))"#,
+        );
+        assert_contains(
+            &expanded,
+            r#".with_dedicated_worker("dw3".into(), ThreadParameters::default())"#,
+        );
+    }
+
+    #[test]
+    fn leading_and_trailing_commas() {
+        let expanded = expand_main_fn(", worker_threads = 3,");
+        assert_contains(&expanded, ".workers(3)");
+    }
+
+    #[test]
+    fn rejects_invalid_functions() {
+        assert_error(&expand("", "async fn start() {}"), "Function name must be 'main'");
+        assert_error(&expand("", "fn main() {}"), "main() function must be async");
+        assert_error(
+            &expand("", "async fn main(x: u32) {}"),
+            "main() function must not have arguments.",
+        );
+        assert_error(&expand("", "struct Main;"), "expected `fn`");
+    }
+
+    #[test]
+    fn rejects_invalid_task_queue_size() {
+        for size in ["0", "1", "3", "100"] {
+            assert_error(
+                &expand_main_fn(&format!("task_queue_size = {size}")),
+                "'task_queue_size' must be a power of two and at least 2.",
+            );
+        }
+        assert_contains(&expand_main_fn("task_queue_size = 2"), ".task_queue_size(2)");
+    }
+
+    #[test]
+    fn rejects_invalid_worker_threads() {
+        for count in ["0", "129"] {
+            assert_error(
+                &expand_main_fn(&format!("worker_threads = {count}")),
+                "'worker_threads' must be between 1 and 128.",
+            );
+        }
+        assert_contains(&expand_main_fn("worker_threads = 1"), ".workers(1)");
+        assert_contains(&expand_main_fn("worker_threads = 128"), ".workers(128)");
+    }
+
+    #[test]
+    fn rejects_invalid_safety_worker_task_queue_size() {
+        assert_error(
+            &expand_main_fn("safety_worker = true, safety_worker_task_queue_size = 30"),
+            "'safety_worker_task_queue_size' must be a power of two.",
+        );
+        assert_error(
+            &expand_main_fn("safety_worker_task_queue_size = 32"),
+            "Safety worker is not enabled, but queue size is configured.",
+        );
+        assert_error(
+            &expand_main_fn("safety_worker = false, safety_worker_task_queue_size = 32"),
+            "Safety worker is not enabled, but queue size is configured.",
+        );
+    }
+
+    #[test]
+    fn rejects_non_literal_integers() {
+        for attr in [
+            "task_queue_size = N",
+            "worker_threads = 2 * 2",
+            "safety_worker = true, safety_worker_task_queue_size = SIZE",
+            "worker_thread_parameters = { priority = PRIO }",
+        ] {
+            assert_error(&expand_main_fn(attr), "Expected integer literal.");
+        }
+    }
+
+    #[test]
+    fn rejects_invalid_thread_parameters() {
+        assert_error(
+            &expand_main_fn("worker_thread_parameters = { priority = 256 }"),
+            "'priority' must be between 0 and 255.",
+        );
+        assert_contains(
+            &expand_main_fn("worker_thread_parameters = { priority = 255 }"),
+            ".thread_priority(255)",
+        );
+        assert_error(
+            &expand_main_fn(r#"worker_thread_parameters = { scheduler_type = "Batch" }"#),
+            "Invalid scheduler_type: Batch",
+        );
+        assert_error(
+            &expand_main_fn("worker_thread_parameters = { nice = 1 }"),
+            "Unknown key in thread parameters: nice",
+        );
+        assert_error(
+            &expand_main_fn("dedicated_workers = [{ id = \"dw\", thread_parameters = { priority = 300 } }]"),
+            "'priority' must be between 0 and 255.",
+        );
+    }
+
+    #[test]
+    fn rejects_invalid_dedicated_workers() {
+        assert_error(
+            &expand_main_fn(r#"dedicated_workers = [{ id = "dw" }, { id = "dw" }]"#),
+            "Duplicate dedicated worker id: dw",
+        );
+        assert_error(
+            &expand_main_fn("dedicated_workers = [{ thread_parameters = { priority = 1 } }]"),
+            "dedicated_worker missing required `id`",
+        );
+        assert_error(
+            &expand_main_fn(r#"dedicated_workers = [{ id = "dw", name = "x" }]"#),
+            "Unknown key in dedicated_worker: name",
+        );
+    }
+
+    #[test]
+    fn rejects_malformed_attributes() {
+        assert_error(&expand_main_fn("threads = 4"), "Unknown attribute key: threads");
+        assert_error(&expand_main_fn("worker_threads 4"), "expected `=`");
+        assert_error(&expand_main_fn("safety_worker = 1"), "expected boolean literal");
+        assert_error(&expand_main_fn("worker_thread_parameters = 4"), "expected curly braces");
+        assert_error(
+            &expand_main_fn("dedicated_workers = { id = \"dw\" }"),
+            "expected square brackets",
+        );
     }
 }

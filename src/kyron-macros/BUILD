@@ -10,7 +10,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
-load("@rules_rust//rust:defs.bzl", "rust_proc_macro")
+load("@rules_rust//rust:defs.bzl", "rust_proc_macro", "rust_test")
 
 rust_proc_macro(
     name = "runtime_macros",
@@ -23,4 +23,12 @@ rust_proc_macro(
         "@score_crates//:quote",
         "@score_crates//:syn",
     ],
+)
+
+# Unit tests of the expansion (expand_main). A procedural macro runs on the build
+# host, so its tests do too: QNX builds skip them.
+rust_test(
+    name = "tests",
+    crate = ":runtime_macros",
+    target_compatible_with = ["@platforms//os:linux"],
 )

@@ -65,10 +65,10 @@ Improvements
 - **Component integration tests:** stronger checks for engine isolation, dedicated worker
   locality and tasks that yield. Test cases linked to requirements go from 83 to 103
   (#202, #206).
-- **Coverage gate:** the unit test line coverage gate is raised from 44% to 75% (#206). The
+- **Coverage gate:** the unit test line coverage gate is raised from 44% to 78% (#206). The
   coverage scope is the released element: test support code (``kyron-testing``,
   ``kyron-testing-macros``, ``logging_tracing`` and ``kyron``'s ``src/testing``) is no
-  longer counted.
+  longer counted. ``kyron-macros`` has unit tests of the ``#[kyron::main]`` expansion.
 - **QNX unit tests:** the unit tests of ``kyron``, ``kyron-foundation`` and ``kyron-testing``
   run on QNX 8 (x86_64, aarch64) in a QEMU microVM, in CI and in the release verification
   (#111).
@@ -99,6 +99,9 @@ Bug Fixes
 - **Bazel integration:** Kyron loads as a dependency module when it is not the root module.
   The product SBOM moves to ``//tools/sbom:sbom_product``; ``//:sbom_product`` stays as an
   alias (#201).
+- **``#[kyron::main]``:** a setting that must be an integer literal (``task_queue_size``,
+  ``worker_threads``, ``safety_worker_task_queue_size``, ``priority``) but is given as another
+  expression is reported as a compile error on that expression. Before, the macro panicked.
 
 Other changes by Label
 ----------------------
