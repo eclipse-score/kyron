@@ -191,3 +191,32 @@ macro_rules! impl_io_source_proxy {
         }
     };
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn io_id_round_trips_its_value() {
+        assert_eq!(IoId::new(42).as_u64(), 42);
+    }
+
+    #[test]
+    fn io_event_interest_bit_operations() {
+        let both = IoEventInterest::READABLE | IoEventInterest::WRITABLE;
+        assert!(both.is_readable() && both.is_writable());
+        assert_eq!(both & IoEventInterest::READABLE, IoEventInterest::READABLE);
+        assert_eq!(both & !IoEventInterest::READABLE, IoEventInterest::WRITABLE);
+        assert!(!(IoEventInterest::READABLE & IoEventInterest::WRITABLE).is_readable());
+        assert!(!(!IoEventInterest::WRITABLE).is_writable());
+    }
+
+    #[test]
+    fn io_event_reports_its_id_and_interest() {
+        let event = IoEvent::new(IoId::new(7), IoEventInterest::WRITABLE);
+        assert_eq!(event.id(), IoId::new(7));
+        assert_eq!(event.interest(), IoEventInterest::WRITABLE);
+        assert!(event.is_writable());
+        assert!(!event.is_readable());
+    }
+}

@@ -133,3 +133,35 @@ impl Clock {
         Self::now().elapsed()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn instant_arithmetic() {
+        let start = Clock::now();
+        let later = start + Duration::from_millis(10);
+
+        assert_eq!(later - start, Duration::from_millis(10));
+        assert_eq!(later.duration_since(start), Duration::from_millis(10));
+        assert_eq!(later.saturating_duration_since(start), Duration::from_millis(10));
+        assert_eq!(start.saturating_duration_since(later), Duration::ZERO);
+        assert_eq!(later.checked_duration_since(start), Some(Duration::from_millis(10)));
+        assert_eq!(start.checked_duration_since(later), None);
+        assert_eq!(start.checked_add(Duration::from_millis(10)), Some(later));
+        assert_eq!(later - Duration::from_millis(10), start);
+        assert!(start < later);
+    }
+
+    #[test]
+    fn clock_never_goes_backward() {
+        let first = Clock::now();
+        let second = Clock::now();
+        assert!(second >= first);
+        let third = Clock::now();
+        assert!(third - first >= third - second);
+        assert!(first.elapsed() >= third - first);
+        let _ = Clock::now_duration();
+    }
+}
