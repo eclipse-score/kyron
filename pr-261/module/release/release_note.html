@@ -464,7 +464,7 @@
                   
   <section id="kyron-release-note">
 <span id="id1"></span><h1>Kyron Release Note<a class="headerlink" href="#kyron-release-note" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-0ef18b9f">
+<div class="need_container docutils container" id="SNCB-959625d2">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__kyron_release_note">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -597,9 +597,7 @@ awaiting task through the regular wake-up, and a warning is logged (#259).</p></
 </ul>
 </li>
 <li><p><strong>Dependencies:</strong> the product no longer depends on <code class="docutils literal notranslate"><span class="pre">tracing_subscriber</span></code>. Applications
-choose and install their <code class="docutils literal notranslate"><span class="pre">tracing</span></code> subscriber, as before. Rust 1.90.0 for Cargo builds and
-for Bazel builds without a platform configuration; the platform configurations use the
-Ferrocene toolchains.</p></li>
+choose and install their <code class="docutils literal notranslate"><span class="pre">tracing</span></code> subscriber, as before.</p></li>
 </ul>
 </section>
 <section id="performed-verification">
@@ -612,9 +610,6 @@ vulnerability scan results, SBOM and the documentation.</p>
 <section id="known-issues">
 <h3>Known Issues<a class="headerlink" href="#known-issues" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><strong>Safety wake-up through foreign wakers:</strong> a <code class="docutils literal notranslate"><span class="pre">JoinHandle</span></code> of a safety task that is
-awaited through a waker not created by the runtime does not get the <code class="docutils literal notranslate"><span class="pre">SafetyWorker</span></code>
-wake-up on an error. Await such handles directly from a task.</p></li>
 <li><p><strong>Safety spawn after a safety error:</strong> a task that awaited a failed safety task continues
 on the safety worker. If that task then calls a <code class="docutils literal notranslate"><span class="pre">safety::spawn*</span></code> function, the call fails
 with the non-recoverable error “Cannot do safety spawn on dedicated worker”, because the
@@ -642,11 +637,7 @@ not use <code class="docutils literal notranslate"><span class="pre">heapless</s
 <li><p><strong>Bazel users:</strong> update <code class="docutils literal notranslate"><span class="pre">bazel_dep(name</span> <span class="pre">=</span> <span class="pre">&quot;score_kyron&quot;,</span> <span class="pre">...)</span></code>. No code changes are
 needed. If a target of yours uses <code class="docutils literal notranslate"><span class="pre">tracing_subscriber</span></code>, it must list
 <code class="docutils literal notranslate"><span class="pre">&#64;score_crates//:tracing_subscriber</span></code> in its own <code class="docutils literal notranslate"><span class="pre">deps</span></code>, as Bazel already requires.</p></li>
-<li><p><strong>Cargo users:</strong> no change to the dependencies. Kyron needs Rust 1.87.0 or newer; it is
-tested with 1.90.0.</p></li>
-<li><p><strong>Safety API users:</strong> if you await safety <code class="docutils literal notranslate"><span class="pre">JoinHandle</span></code> values through combinators such
-as <code class="docutils literal notranslate"><span class="pre">FuturesUnordered</span></code> or <code class="docutils literal notranslate"><span class="pre">join_all</span></code>, await them directly from a task to keep the
-<code class="docutils literal notranslate"><span class="pre">SafetyWorker</span></code> wake-up on errors.</p></li>
+<li><p><strong>Cargo users:</strong> no change to the dependencies.</p></li>
 </ol>
 <p>For any questions or support, please contact the <em>Project lead</em> or raise an issue/discussion.</p>
 </section>
