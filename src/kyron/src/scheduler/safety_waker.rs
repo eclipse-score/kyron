@@ -74,3 +74,37 @@ pub(crate) fn into_safety_waker(waker: Waker) -> Result<Waker, Waker> {
     // SAFETY: the data of a task waker and of a safety waker is a reference counted TaskHeader, as VTABLE expects
     Ok(unsafe { Waker::from_raw(raw_waker) })
 }
+
+#[cfg(test)]
+#[cfg(not(loom))]
+mod tests {
+    use super::*;
+    use crate::common::types::box_future;
+    use crate::scheduler::waker::create_waker;
+    use crate::testing::*;
+    use std::sync::Arc;
+
+    #[test]
+    fn safety_waker_reschedules_the_task_into_the_safety_worker_once() {
+        let scheduler = create_mock_scheduler();
+        let task = Arc::new(AsyncTask::new(
+            box_future(async {}),
+            &create_mock_worker_id(0, 0),
+            scheduler.clone(),
+        ));
+        let safety_waker = unsafe { create_safety_waker(create_waker(TaskRef::new(task.clone()))) };
+
+        let cloned = safety_waker.clone();
+        assert_eq!(cloned.data(), safety_waker.data());
+        cloned.wake_by_ref();
+        assert_eq!(scheduler.safety_spawn_count(), 1);
+        assert_eq!(scheduler.spawn_count(), 0);
+
+        // The task is already marked as safety notified: later wakes do not schedule it again.
+        cloned.wake_by_ref();
+        drop(cloned);
+        safety_waker.wake();
+        assert_eq!(scheduler.safety_spawn_count(), 1);
+        assert_eq!(scheduler.spawn_count(), 0);
+    }
+}

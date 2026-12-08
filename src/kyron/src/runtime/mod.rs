@@ -17,3 +17,7 @@ pub use runtime_impl::*;
 
 // Re-export scheduler component for runtime configuration purposes
 pub use crate::scheduler::execution_engine::*;
+
+// Real threads: not under Miri (unsupported foreign functions) or Loom.
+#[cfg(all(test, not(miri), not(loom)))]
+mod api_tests;

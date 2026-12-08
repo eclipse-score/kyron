@@ -65,10 +65,12 @@ Improvements
 - **Component integration tests:** stronger checks for engine isolation, dedicated worker
   locality and tasks that yield. Test cases linked to requirements go from 83 to 103
   (#202, #206).
-- **Coverage gate:** the unit test line coverage gate is raised from 44% to 78% (#206). The
+- **Coverage gate:** the unit test line coverage gate is raised from 44% to 86% (#206). The
   coverage scope is the released element: test support code (``kyron-testing``,
   ``kyron-testing-macros``, ``logging_tracing`` and ``kyron``'s ``src/testing``) is no
-  longer counted. ``kyron-macros`` has unit tests of the ``#[kyron::main]`` expansion.
+  longer counted. ``kyron-macros`` has unit tests of the ``#[kyron::main]`` expansion, and the
+  public runtime and safety API is unit-tested on a real runtime with async, dedicated and
+  safety workers.
 - **QNX unit tests:** the unit tests of ``kyron``, ``kyron-foundation`` and ``kyron-testing``
   run on QNX 8 (x86_64, aarch64) in a QEMU microVM, in CI and in the release verification
   (#111).
