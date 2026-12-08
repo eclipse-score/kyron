@@ -65,6 +65,13 @@ pub(crate) fn create_waker(ptr: TaskRef) -> Waker {
     unsafe { Waker::from_raw(raw_waker) }
 }
 
+///
+/// Returns true if `waker` was created by [`create_waker`], so its data is a reference counted kyron task.
+///
+pub(crate) fn is_task_waker(waker: &Waker) -> bool {
+    ::core::ptr::eq(waker.vtable(), &VTABLE)
+}
+
 pub(crate) struct AtomicWakerStore {
     data: FoundationAtomicPtr<TaskHeader>,
 }

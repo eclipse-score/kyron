@@ -13,7 +13,7 @@
 
 use super::task_state::*;
 use crate::common::types::*;
-use crate::scheduler::safety_waker::create_safety_waker;
+use crate::scheduler::safety_waker::into_safety_waker;
 use crate::scheduler::scheduler_mt::SchedulerTrait;
 use crate::scheduler::workers::worker_types::WorkerId;
 use ::core::future::Future;
@@ -329,8 +329,15 @@ where
                         .with_mut(|ptr: *mut Option<Waker>| match unsafe { (*ptr).take() } {
                             Some(v) => {
                                 if is_safety_err && self.is_with_safety {
-                                    unsafe {
-                                        create_safety_waker(v).wake();
+                                    match into_safety_waker(v) {
+                                        Ok(safety_waker) => safety_waker.wake(),
+                                        Err(waker) => {
+                                            // A waker of another executor cannot be scheduled into the safety worker
+                                            warn!(
+                                                "JoinHandle of a safety task is not awaited in a kyron task, the error is reported without the safety worker"
+                                            );
+                                            waker.wake();
+                                        },
                                     }
                                 } else {
                                     v.wake();
@@ -894,6 +901,76 @@ mod tests {
 
         assert_eq!(sched.safety_spawn_count(), 0);
         assert_eq!(sched.spawn_count(), 1);
+    }
+
+    /// Waker that only counts its wakeups, as an executor other than kyron would provide
+    struct CountingWaker(::core::sync::atomic::AtomicUsize);
+
+    impl std::task::Wake for CountingWaker {
+        fn wake(self: std::sync::Arc<Self>) {
+            self.wake_by_ref();
+        }
+
+        fn wake_by_ref(self: &std::sync::Arc<Self>) {
+            self.0.fetch_add(1, ::core::sync::atomic::Ordering::SeqCst);
+        }
+    }
+
+    // A JoinHandle can be awaited with a waker that does not belong to a kyron task. Such a task cannot be scheduled into
+    // the safety worker, so its waker is woken as is.
+    #[test]
+    fn test_safety_task_error_wakes_join_handle_waker_of_other_executor() {
+        let sched = create_mock_scheduler();
+        let worker_id = create_mock_worker_id(0, 1);
+        let safety_task = ArcInternal::new(AsyncTask::new_safety(
+            true,
+            box_future(dummy_safety_ret(true)),
+            &worker_id,
+            sched.clone(),
+        ));
+        let safety_task_ref = TaskRef::new(safety_task.clone());
+
+        let counter = std::sync::Arc::new(CountingWaker(::core::sync::atomic::AtomicUsize::new(0)));
+        let waker = Waker::from(counter.clone());
+        safety_task_ref.set_join_handle_waker(waker.clone()); // Mimic that JoinHandler is set
+
+        let mut ctx = Context::from_waker(&waker);
+        assert_eq!(safety_task_ref.poll(&mut ctx), TaskPollResult::Done);
+
+        let mut result: SafetyResult<bool, bool> = Ok(true);
+        let ret_as_ptr = &mut result as *mut _;
+        safety_task_ref.get_return_val(ret_as_ptr as *mut u8);
+        assert!(result.is_err());
+
+        assert_eq!(counter.0.load(::core::sync::atomic::Ordering::SeqCst), 1);
+        assert_eq!(sched.safety_spawn_count(), 0);
+        assert_eq!(sched.spawn_count(), 0);
+    }
+
+    // A task polled in the safety worker awaits the JoinHandle with a safety waker, which is scheduled into the safety
+    // worker again.
+    #[test]
+    fn test_safety_task_error_does_respawn_safety_if_join_handle_waker_is_safety_waker() {
+        let sched = create_mock_scheduler();
+        let worker_id = create_mock_worker_id(0, 1);
+        let safety_task_parent = ArcInternal::new(AsyncTask::new(box_future(dummy()), &worker_id, sched.clone()));
+        let safety_task = ArcInternal::new(AsyncTask::new_safety(
+            true,
+            box_future(dummy_safety_ret(true)),
+            &worker_id,
+            sched.clone(),
+        ));
+        let safety_task_ref = TaskRef::new(safety_task.clone());
+
+        let waker = crate::scheduler::safety_waker::into_safety_waker(get_waker_from_task(&safety_task_parent))
+            .unwrap_or_else(|_| panic!("a kyron task waker converts into a safety waker"));
+        safety_task_ref.set_join_handle_waker(waker.clone()); // Mimic that JoinHandler is set
+
+        let mut ctx = Context::from_waker(&waker);
+        assert_eq!(safety_task_ref.poll(&mut ctx), TaskPollResult::Done);
+
+        assert_eq!(sched.safety_spawn_count(), 1);
+        assert_eq!(sched.spawn_count(), 0);
     }
 
     #[test]
