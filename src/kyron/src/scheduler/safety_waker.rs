@@ -92,7 +92,7 @@ mod tests {
             &create_mock_worker_id(0, 0),
             scheduler.clone(),
         ));
-        let safety_waker = unsafe { create_safety_waker(create_waker(TaskRef::new(task.clone()))) };
+        let safety_waker = into_safety_waker(create_waker(TaskRef::new(task.clone()))).expect("kyron task waker");
 
         let cloned = safety_waker.clone();
         assert_eq!(cloned.data(), safety_waker.data());
