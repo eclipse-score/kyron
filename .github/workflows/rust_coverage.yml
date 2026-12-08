@@ -34,12 +34,7 @@ jobs:
       test-command: coverage
       bazel-configs: llvm_cov
       test-args: --build_tests_only
-      # Effective line coverage measured by @score_coverage on main fc37a09,
-      # with the scope limited to the released element (tools/coverage/BUILD)
-      # and the kyron-macros and runtime API unit tests:
-      # 88.79% (9484 of 10681 lines, no justifications; untested files count
-      # as 0%). The gate keeps about 2.5 points of headroom below that.
-      # Raise it when coverage grows; justify lines in the YAML below
+      # Raise the gate when coverage grows; justify lines in the YAML below
       # instead of lowering it.
       coverage-threshold: 86
       coverage-justifications: tools/coverage/coverage_justifications.yaml
