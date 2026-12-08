@@ -113,9 +113,7 @@ Compatibility
     awaiting task through the regular wake-up, and a warning is logged (#259).
 
 - **Dependencies:** the product no longer depends on ``tracing_subscriber``. Applications
-  choose and install their ``tracing`` subscriber, as before. Rust 1.90.0 for Cargo builds and
-  for Bazel builds without a platform configuration; the platform configurations use the
-  Ferrocene toolchains.
+  choose and install their ``tracing`` subscriber, as before.
 
 Performed Verification
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -129,9 +127,6 @@ vulnerability scan results, SBOM and the documentation.
 Known Issues
 ------------
 
-- **Safety wake-up through foreign wakers:** a ``JoinHandle`` of a safety task that is
-  awaited through a waker not created by the runtime does not get the ``SafetyWorker``
-  wake-up on an error. Await such handles directly from a task.
 - **Safety spawn after a safety error:** a task that awaited a failed safety task continues
   on the safety worker. If that task then calls a ``safety::spawn*`` function, the call fails
   with the non-recoverable error "Cannot do safety spawn on dedicated worker", because the
@@ -157,10 +152,6 @@ Upgrade Instructions
 1. **Bazel users:** update ``bazel_dep(name = "score_kyron", ...)``. No code changes are
    needed. If a target of yours uses ``tracing_subscriber``, it must list
    ``@score_crates//:tracing_subscriber`` in its own ``deps``, as Bazel already requires.
-2. **Cargo users:** no change to the dependencies. Kyron needs Rust 1.87.0 or newer; it is
-   tested with 1.90.0.
-3. **Safety API users:** if you await safety ``JoinHandle`` values through combinators such
-   as ``FuturesUnordered`` or ``join_all``, await them directly from a task to keep the
-   ``SafetyWorker`` wake-up on errors.
+2. **Cargo users:** no change to the dependencies.
 
 For any questions or support, please contact the *Project lead* or raise an issue/discussion.
