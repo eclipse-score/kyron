@@ -110,6 +110,10 @@ Other changes by Label
 - **ci:** the Miri run is part of the Bazel test workflow (#79).
 - **dependencies:** ``score_qnx_unit_tests`` 0.3.0 and ``score_rules_imagefs`` 0.0.3 are new
   development dependencies for the QNX unit tests (#111).
+- **dependencies:** ``kyron-foundation`` no longer lists ``tracing_subscriber`` in its Bazel
+  dependencies: it never used it, and it brought ``serde_json`` and ten other crates into
+  the product SBOM. The application chooses and installs the ``tracing`` subscriber.
+  ``serde_json`` in ``Cargo.lock`` is updated to 1.0.157 (RUSTSEC-2026-0649, -0650, -0659).
 
 Compatibility
 ^^^^^^^^^^^^^

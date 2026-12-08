@@ -46,7 +46,6 @@ rust_library(
         "@score_crates//:iceoryx2_bb_threadsafe_qnx8",
         "@score_crates//:iceoryx2_pal_concurrency_sync_qnx8",
         "@score_crates//:tracing",
-        "@score_crates//:tracing_subscriber",
     ],
 )
 
