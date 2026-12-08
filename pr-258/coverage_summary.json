@@ -18,7 +18,7 @@
     {
       "branches": {
         "percent": 77,
-        "total": 474
+        "total": 478
       },
       "files": {
         "measured": 51,
@@ -26,7 +26,7 @@
       },
       "lines": {
         "percent": 87,
-        "total": 7853
+        "total": 7906
       },
       "primary_need_id": "comp__kyron_runtime"
     }
