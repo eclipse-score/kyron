@@ -24,7 +24,6 @@ use crate::scheduler::context::{ctx_get_worker_id, ctx_is_with_safety};
 use crate::scheduler::execution_engine::ExecutionEngineBuilder;
 use crate::scheduler::workers::worker_types::WorkerType;
 use crate::scheduler::workers::ThreadParameters;
-use crate::scheduler::SchedulerType;
 use core::time::Duration;
 
 const DEDICATED: &str = "dedicated";
@@ -309,13 +308,19 @@ fn runtime_spawn_and_shutdown() {
     rt.shutdown();
 }
 
+// sched_getcpu is Linux only (not in QNX libc).
+#[cfg(target_os = "linux")]
 fn current_cpu() -> i32 {
     // SAFETY: sched_getcpu has no preconditions.
     unsafe { libc::sched_getcpu() }
 }
 
+// Linux only: the CPU check needs sched_getcpu, and priority 0 is valid for SCHED_OTHER on Linux.
+#[cfg(target_os = "linux")]
 #[test]
 fn thread_parameters_apply_to_all_worker_types() {
+    use crate::scheduler::SchedulerType;
+
     // SCHED_OTHER with priority 0 does not need privileges. Pinning to CPU 0 is observable.
     let params = || {
         ThreadParameters::new()
