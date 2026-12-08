@@ -226,5 +226,10 @@
     "version": "pr-255",
     "url": "https://eclipse-score.github.io/kyron/pr-255/",
     "name": "pr-255 (ecb64b1)"
+  },
+  {
+    "version": "pr-259",
+    "url": "https://eclipse-score.github.io/kyron/pr-259/",
+    "name": "pr-259 (5538c3d)"
   }
 ]
