@@ -119,7 +119,7 @@ Performed Verification
 ^^^^^^^^^^^^^^^^^^^^^^
 
 This release note is based on the verification documented in the module verification report
-:need:`doc__kyron_verification_report`. The release run also runs the unit tests on QNX 8
+:need:`mod_vrep__kyron__report`. The release run also runs the unit tests on QNX 8
 (x86_64, aarch64). Its results are attached to the GitHub release: coverage archive with the
 unit test results, component integration test results, Miri report, static analysis report,
 vulnerability scan results, SBOM and the documentation.

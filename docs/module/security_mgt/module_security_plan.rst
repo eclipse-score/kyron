@@ -197,8 +197,8 @@ One set of work products for the module and one set for each component of the mo
      - :need:`gd_temp__mod_ver_report`
      - :ndf:`copy('status', need_id='gd_temp__mod_ver_report')`
      - none yet
-     - :need:`doc__kyron_verification_report`
-     - :ndf:`copy('status', need_id='doc__kyron_verification_report')`
+     - :need:`mod_vrep__kyron__report`
+     - :ndf:`copy('status', need_id='mod_vrep__kyron__report')`
 
    * - :need:`wp__module_sw_release_note`
      - :need:`gd_temp__rel_mod_rel_note`

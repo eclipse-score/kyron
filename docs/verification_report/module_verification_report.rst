@@ -17,12 +17,14 @@
 Kyron Module Verification Report
 ================================
 
-.. document:: Kyron Module Verification Report
-   :id: doc__kyron_verification_report
-   :status: draft
+.. mod_ver_report:: Kyron Module Verification Report
+   :id: mod_vrep__kyron__report
+   :status: valid
    :version: 1
    :safety: QM
    :security: YES
+   :verification_method: test_and_inspection
+   :applies_to_module_version: v1.0
    :realizes: wp__verification_module_ver_report
    :belongs_to: mod__kyron[version==1]
    :post_template: module_verification_report
