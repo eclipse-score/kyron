@@ -20,25 +20,23 @@ Kyron Release Note
 .. document:: Kyron Release Note
    :id: doc__kyron_release_note
    :status: valid
-   :version: 3
+   :version: 4
    :safety: QM
    :security: YES
    :realizes: wp__module_sw_release_note
 
 | **Module Name:** Kyron
-| **Release Tag:** v1.0.0
-| **Origin Release Tag:** v0.2.1
+| **Release Tag:** v1.0.1
+| **Origin Release Tag:** v1.0.0
 | **Release Date:** the date of the GitHub release
 
 Overview
 ^^^^^^^^
 
-This document lists the changes in Kyron v1.0.0 compared with the origin release v0.2.1.
-It fixes two lost or wrong wake-ups of a ``JoinHandle``: a handle moved to another task, and a
-safety task error awaited through a waker of another executor. It completes the architecture
-with dynamic views and interfaces, adds component requirements for the remaining runtime
-areas, raises the unit test coverage and removes an unused dependency from the product. The
-public API is unchanged. Updating is recommended for all users.
+This document lists the changes in Kyron v1.0.1 compared with the origin release v1.0.0.
+It is a documentation release: the module verification report is declared as the module's
+verification report work product, so that tools looking for it find it. The source code, the
+public API and the behaviour are unchanged. Updating is optional.
 
 Disclaimer
 ----------
@@ -59,61 +57,30 @@ None.
 Improvements
 ------------
 
-- **Architecture:** the runtime and the foundation have static, dynamic and interface views.
-  The dynamic views cover the task life cycle, the I/O wait and wake-up, the safety worker
-  error handling and the task queues (#204).
-- **Component requirements:** ten requirements for the runtime areas that the component
-  integration tests exercise: sleep, SPSC and broadcast channels, dedicated worker affinity,
-  worker thread parameters, reusable spawn, TCP, UDP, the safety API and the safety worker
-  error handling. Six have no platform parent yet, which the module safety plan records as a
-  deviation. Test cases linked to requirements go from 103 to 311 of 340 (#207).
-- **Unit test coverage:** the coverage scope is the released element (``kyron``,
-  ``kyron-foundation``, ``kyron-macros``); test support code is no longer counted (#254).
-  ``kyron-macros`` has unit tests of the ``#[kyron::main]`` expansion (#255), and the public
-  runtime and safety API is unit-tested on a real runtime with async, dedicated and safety
-  workers (#258). The line coverage gate goes from 72% to 86%.
+- **Module verification report:** the report is a ``mod_ver_report`` Need with the ID
+  ``mod_vrep__kyron__report``, status ``valid`` and ``applies_to_module_version`` v1.0, like
+  the reports of the other modules. Before, it was a generic document Need, so the
+  verification overview of the platform did not find it. The module safety plan, the module
+  security plan and this release note reference the new ID (#262).
 
 Bug Fixes
 ---------
 
-- **JoinHandle wake-up:** a ``JoinHandle`` registers the waker of every poll. Before, it kept
-  the waker of its first poll, so a handle moved to another task after a ``Pending`` poll
-  woke the first task and the new owner was never woken (#215, closes #39).
-- **Safety worker:** when a safety task finishes with an error and its ``JoinHandle`` is
-  awaited through a waker not created by the runtime (for example ``FuturesUnordered``,
-  ``join_all`` over more than 30 handles, or another executor), that waker is woken through
-  its own implementation and a warning is logged. Before, the waker was read as a Kyron task
-  and the worker that completed the task could crash (#259).
-- **``#[kyron::main]``:** a setting that must be an integer literal (``task_queue_size``,
-  ``worker_threads``, ``safety_worker_task_queue_size``, ``priority``) but is given as another
-  expression is reported as a compile error on that expression. Before, the macro panicked
-  (#255).
+None.
 
 Other changes by Label
 ----------------------
 
-- **ci:** the shared Rust setup action no longer checks out the repository a second time,
-  which failed with two authorization headers, and the gitlint workflow is removed (#214).
-- **ci:** the unit test coverage gate is 86% (#254, #255, #258).
-- **dependencies:** ``kyron-foundation`` no longer lists ``tracing_subscriber`` in its Bazel
-  dependencies: it never used it, and it brought ``serde_json`` and ten other crates into
-  the product SBOM. ``serde_json`` in ``Cargo.lock`` is updated to 1.0.157
-  (RUSTSEC-2026-0649, -0650, -0659) (#260).
-- **repository:** a ``CODEOWNERS`` file assigns the reviewers (#192).
+None.
 
 Compatibility
 ^^^^^^^^^^^^^
 
-- **Public API:** unchanged since v0.2.1.
-- **Behaviour:**
-
-  - A ``JoinHandle`` wakes the task that polled it last (#215).
-  - The ``SafetyWorker`` wake-up for a safety task error applies only when the
-    ``JoinHandle`` is awaited with a waker of the runtime. Otherwise the error reaches the
-    awaiting task through the regular wake-up, and a warning is logged (#259).
-
-- **Dependencies:** the product no longer depends on ``tracing_subscriber``. Applications
-  choose and install their ``tracing`` subscriber, as before.
+- **Public API:** unchanged since v1.0.0.
+- **Behaviour:** unchanged since v1.0.0.
+- **Dependencies:** unchanged since v1.0.0.
+- **Documentation:** links to the old Need ID ``doc__kyron_verification_report`` must use
+  ``mod_vrep__kyron__report``.
 
 Performed Verification
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -150,8 +117,7 @@ Upgrade Instructions
 ^^^^^^^^^^^^^^^^^^^^
 
 1. **Bazel users:** update ``bazel_dep(name = "score_kyron", ...)``. No code changes are
-   needed. If a target of yours uses ``tracing_subscriber``, it must list
-   ``@score_crates//:tracing_subscriber`` in its own ``deps``, as Bazel already requires.
+   needed.
 2. **Cargo users:** no change to the dependencies.
 
 For any questions or support, please contact the *Project lead* or raise an issue/discussion.
