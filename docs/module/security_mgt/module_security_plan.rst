@@ -20,7 +20,7 @@ Kyron Security Plan
 .. document:: Kyron Security Plan
    :id: doc__kyron_security_plan
    :status: valid
-   :version: 2
+   :version: 3
    :safety: QM
    :security: YES
    :realizes: wp__module_security_plan
@@ -56,7 +56,7 @@ Security Management Roles
      - :need:`rl__security_manager` of the S-CORE project (no module-specific assignment yet)
 
    * - Project Manager
-     - Philipp Meyer
+     - :need:`rl__project_lead` of the S-CORE project (no module-specific assignment yet)
 
 Tailoring
 =========
