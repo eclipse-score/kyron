@@ -264,5 +264,10 @@
   {
     "version": "v1.0.1",
     "url": "https://eclipse-score.github.io/kyron/v1.0.1/"
+  },
+  {
+    "version": "pr-264",
+    "url": "https://eclipse-score.github.io/kyron/pr-264/",
+    "name": "pr-264 (80d3808)"
   }
 ]
